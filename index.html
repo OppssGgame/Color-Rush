@@ -5,14 +5,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#101329">
-<title>Color Rush V3</title>
+<title>Color Rush V4</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101329;color:white;font-family:system-ui;touch-action:none}
 #wrap{position:relative;width:100%;height:100%;display:grid;place-items:center}
 canvas{width:100vw;height:100dvh;max-width:520px;background:linear-gradient(#171b3b,#101329);display:block}
-.hud{position:absolute;top:15px;left:0;right:0;display:flex;justify-content:space-between;padding:0 12px;pointer-events:none;font-weight:850;z-index:2}
+.hud{position:absolute;top:15px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 12px;pointer-events:none;font-weight:850;z-index:2}
 .pill{background:#ffffff18;border:1px solid #ffffff25;border-radius:999px;padding:8px 12px}
+#pauseBtn{width:auto;margin:0;padding:9px 14px;pointer-events:auto;background:#ffffff20;border:1px solid #ffffff35}
 .overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;background:#090c1dcc;z-index:5;overflow:auto}
 .panel{width:min(410px,100%);text-align:center;padding:22px 17px;border-radius:25px;background:linear-gradient(145deg,#242a55,#171b38);border:1px solid #ffffff26;max-height:95dvh;overflow:auto}
 h1{font-size:37px;line-height:1;margin:0 0 12px}
@@ -41,15 +42,19 @@ button:disabled{opacity:.4}
 <body>
 <div id="wrap">
 <canvas id="game"></canvas>
+
 <div class="hud hidden" id="hud">
-<div class="pill">⭐ <span id="score">0</span> · BEST <span id="bestHud">0</span></div>
-<div class="pill">🪙 <span id="coinsHud">0</span></div>
+ <div class="pill">⭐ <span id="score">0</span> · BEST <span id="bestHud">0</span></div>
+ <div class="row" style="align-items:center">
+  <div class="pill">🪙 <span id="coinsHud">0</span></div>
+  <button id="pauseBtn">Ⅱ</button>
+ </div>
 </div>
 
 <div class="overlay" id="home">
 <div class="panel">
 <h1>COLOR<br><span style="color:#ff6ba8">RUSH</span></h1>
-<div class="tag">VERSION 3 · NEW GENERATION</div>
+<div class="tag">VERSION 4 · PAUSE UPDATE</div>
 <p>Évite les obstacles, récupère des pièces et deviens le meilleur !</p>
 <div class="stats">
 <div class="stat">MEILLEUR SCORE<b id="bestHome">0</b></div>
@@ -66,6 +71,20 @@ button:disabled{opacity:.4}
 </div>
 <button class="secondary" id="soundToggle">🔊 Son : ON</button>
 <p class="small">Glisse ton doigt pour déplacer la balle.</p>
+</div>
+</div>
+
+<div class="overlay hidden" id="pause">
+<div class="panel">
+<h1>⏸️ PAUSE</h1>
+<p>Ta partie est mise en pause. Ton score et tes pièces sont conservés.</p>
+<div class="stats">
+<div class="stat">SCORE<b id="pauseScore">0</b></div>
+<div class="stat">PIÈCES GAGNÉES<b id="pauseCoins">0</b></div>
+</div>
+<button id="resume">▶️ REPRENDRE</button>
+<button class="secondary" id="pauseSound">🔊 Son : ON</button>
+<button class="secondary" id="quitGame">🏠 QUITTER LA PARTIE</button>
 </div>
 </div>
 
@@ -146,10 +165,9 @@ const palette=[
 '#f06dff','#b6d7ff','#ffdf5d','#ff9e9e','#8be9fd'
 ];
 
-const colors=Array.from({length:100},(_,i)=>{
-if(i<20)return palette[i];
-return `hsl(${(i*47)%360},85%,${48+(i%4)*9}%)`;
-});
+const colors=Array.from({length:100},(_,i)=>
+i<20?palette[i]:`hsl(${(i*47)%360},85%,${48+(i%4)*9}%)`
+);
 
 const labels=['Rose','Cyan','Soleil','Violet','Menthe','Corail','Neige','Rouge','Bleu','Lilas','Bonbon','Citron','Pêche','Lagune','Lavande','Néon','Glace','Or','Pastel','Azur'];
 const names=Array.from({length:100},(_,i)=>i<20?labels[i]:'Couleur '+(i+1));
@@ -165,7 +183,8 @@ let daily=read('cr3_daily',{date:'',streak:0});
 let missionData=read('cr3_missions',{date:'',claimed:[],progress:[0,0,0]});
 
 let w,h,dpr,player,obstacles,coins,score,earned,frame,speed;
-let running=false,audioCtx=null;
+let running=false,paused=false,audioCtx=null;
+let animationId=null;
 
 const today=()=>new Date().toLocaleDateString('en-CA');
 
@@ -187,13 +206,14 @@ $('bestHud').textContent=best;
 $('coinsHud').textContent=bank;
 $('shopCoins').textContent=bank;
 $('soundToggle').textContent=sound?'🔊 Son : ON':'🔇 Son : OFF';
+$('pauseSound').textContent=sound?'🔊 Son : ON':'🔇 Son : OFF';
 }
 
 function show(id){
-['home','shop','missions','daily','ranking','over'].forEach(x=>{
+['home','shop','missions','daily','ranking','over','pause'].forEach(x=>{
 $(x).classList.toggle('hidden',x!==id);
 });
-$('hud').classList.toggle('hidden',id!=='game');
+$('hud').classList.toggle('hidden',id!=='game'&&id!=='pause');
 }
 
 function resize(){
@@ -211,6 +231,7 @@ function beep(freq=520,duration=.07){
 if(!sound)return;
 try{
 audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+if(audioCtx.state==='suspended')audioCtx.resume();
 let o=audioCtx.createOscillator(),g=audioCtx.createGain();
 o.frequency.value=freq;
 g.gain.setValueAtTime(.05,audioCtx.currentTime);
@@ -231,21 +252,58 @@ function pointer(e){
 const r=canvas.getBoundingClientRect();
 player.x=Math.max(18,Math.min(w-18,(e.clientX-r.left)*w/r.width));
 }
-canvas.addEventListener('pointermove',e=>{if(running)pointer(e)});
-canvas.addEventListener('pointerdown',e=>{if(running)pointer(e)});
+canvas.addEventListener('pointermove',e=>{if(running&&!paused)pointer(e)});
+canvas.addEventListener('pointerdown',e=>{if(running&&!paused)pointer(e)});
 
 function startGame(){
-reset();running=true;show('game');requestAnimationFrame(loop);
+if(animationId!==null)cancelAnimationFrame(animationId);
+animationId=null;
+reset();
+paused=false;
+running=true;
+show('game');
+animationId=requestAnimationFrame(loop);
+}
+
+function pauseGame(){
+if(!running||paused)return;
+paused=true;
+$('pauseScore').textContent=Math.floor(score/5);
+$('pauseCoins').textContent=earned;
+refresh();
+show('pause');
+}
+
+function resumeGame(){
+if(!running||!paused)return;
+paused=false;
+show('game');
+animationId=requestAnimationFrame(loop);
+beep(520);
+}
+
+function quitGame(){
+running=false;
+paused=false;
+if(animationId!==null)cancelAnimationFrame(animationId);
+animationId=null;
+bank+=earned;
+save();
+refresh();
+show('home');
 }
 
 function endGame(){
 running=false;
+paused=false;
+animationId=null;
 const points=Math.floor(score/5);
 if(points>best)best=points;
 bank+=earned;
 ranks.push(points);
 ranks.sort((a,b)=>b-a);
 ranks=ranks.slice(0,10);
+checkDaily();
 missionData.progress[0]+=points;
 missionData.progress[1]+=earned;
 missionData.progress[2]++;
@@ -267,11 +325,15 @@ coins.push({x:Math.max(15,Math.min(w-15,x+(Math.random()-.5)*115)),y:-100,r:8,vy
 }
 
 function circle(x,y,r,color){
-ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+ctx.beginPath();
+ctx.arc(x,y,r,0,Math.PI*2);
+ctx.fillStyle=color;
+ctx.fill();
 }
 
 function loop(){
-if(!running)return;
+if(!running||paused)return;
+
 frame++;
 speed=3.4+Math.min(score/260,4.6);
 ctx.clearRect(0,0,w,h);
@@ -279,19 +341,26 @@ ctx.clearRect(0,0,w,h);
 for(let i=0;i<30;i++){
 circle((i*83+frame*.25)%w,(i*137+frame*.7)%h,1,'#ffffff25');
 }
+
 if(frame%Math.max(19,Math.floor(58-score/35))===0)spawn();
 
 for(let o of obstacles){
 o.y+=o.vy;
-ctx.save();ctx.translate(o.x,o.y);
+ctx.save();
+ctx.translate(o.x,o.y);
 ctx.rotate(Math.sin(frame/18+o.x)*.12);
 ctx.fillStyle=o.hue===330?'#ff5b9a':'#49d9e8';
-ctx.shadowBlur=18;ctx.shadowColor=ctx.fillStyle;
-ctx.beginPath();ctx.roundRect(-o.size/2,-o.size/2,o.size,o.size,7);
-ctx.fill();ctx.restore();
+ctx.shadowBlur=18;
+ctx.shadowColor=ctx.fillStyle;
+ctx.beginPath();
+ctx.roundRect(-o.size/2,-o.size/2,o.size,o.size,7);
+ctx.fill();
+ctx.restore();
 
 if(Math.hypot(player.x-o.x,player.y-o.y)<player.r+o.size*.42){
-beep(140,.18);endGame();return;
+beep(140,.18);
+endGame();
+return;
 }
 }
 obstacles=obstacles.filter(o=>o.y<h+50);
@@ -301,7 +370,8 @@ c.y+=c.vy;
 circle(c.x,c.y,c.r+3,'#ffca55');
 circle(c.x,c.y,c.r,'#fff0a6');
 if(Math.hypot(player.x-c.x,player.y-c.y)<player.r+c.r+3){
-c.taken=true;earned++;
+c.taken=true;
+earned++;
 $('coinsHud').textContent=bank+earned;
 beep(760,.05);
 }
@@ -315,9 +385,13 @@ circle(player.x-4,player.y-4,4,'#ffffffcc');
 
 score++;
 $('score').textContent=Math.floor(score/5);
-ctx.fillStyle='#ffffff80';ctx.font='12px system-ui';ctx.textAlign='center';
+
+ctx.fillStyle='#ffffff80';
+ctx.font='12px system-ui';
+ctx.textAlign='center';
 ctx.fillText('GLISSE POUR BOUGER',w/2,h-28);
-requestAnimationFrame(loop);
+
+animationId=requestAnimationFrame(loop);
 }
 
 const missionDefs=[
@@ -389,12 +463,14 @@ save();refresh();renderDaily();beep(850);
 };
 
 function renderShop(){
-refresh();$('skins').innerHTML='';
+refresh();
+$('skins').innerHTML='';
 colors.forEach((c,i)=>{
 const item=document.createElement('div');
 item.className='skin';
 const dot=document.createElement('div');
-dot.className='dot';dot.style.background=c;
+dot.className='dot';
+dot.style.background=c;
 const label=document.createElement('div');
 label.textContent=names[i];
 const btn=document.createElement('button');
@@ -402,8 +478,12 @@ const has=owned.includes(i);
 btn.textContent=selected===i?'ÉQUIPÉ':has?'CHOISIR':prices[i]+' 🪙';
 btn.disabled=selected===i||(!has&&bank<prices[i]);
 btn.onclick=()=>{
-if(!owned.includes(i)){bank-=prices[i];owned.push(i);}
-selected=i;save();renderShop();beep(600);
+if(!owned.includes(i)){
+bank-=prices[i];
+owned.push(i);
+}
+selected=i;
+save();renderShop();beep(600);
 };
 item.append(dot,label,btn);
 $('skins').append(item);
@@ -430,16 +510,70 @@ $('rankList').append(row);
 
 $('play').onclick=startGame;
 $('again').onclick=startGame;
-$('homeBtn').onclick=()=>{show('home');refresh()};
-$('shopOpen').onclick=()=>{renderShop();show('shop')};
-$('shopClose').onclick=()=>{show('home');refresh()};
-$('missionOpen').onclick=()=>{renderMissions();show('missions')};
-$('missionClose').onclick=()=>{show('home');refresh()};
-$('dailyOpen').onclick=()=>{renderDaily();show('daily')};
-$('dailyClose').onclick=()=>{show('home');refresh()};
-$('rankOpen').onclick=()=>{renderRanks();show('ranking')};
-$('rankClose').onclick=()=>{show('home');refresh()};
-$('soundToggle').onclick=()=>{sound=!sound;save();refresh();beep(600)};
+$('pauseBtn').onclick=pauseGame;
+$('resume').onclick=resumeGame;
+$('quitGame').onclick=quitGame;
+
+$('homeBtn').onclick=()=>{
+show('home');
+refresh();
+};
+
+$('shopOpen').onclick=()=>{
+renderShop();
+show('shop');
+};
+$('shopClose').onclick=()=>{
+show('home');
+refresh();
+};
+
+$('missionOpen').onclick=()=>{
+renderMissions();
+show('missions');
+};
+$('missionClose').onclick=()=>{
+show('home');
+refresh();
+};
+
+$('dailyOpen').onclick=()=>{
+renderDaily();
+show('daily');
+};
+$('dailyClose').onclick=()=>{
+show('home');
+refresh();
+};
+
+$('rankOpen').onclick=()=>{
+renderRanks();
+show('ranking');
+};
+$('rankClose').onclick=()=>{
+show('home');
+refresh();
+};
+
+function toggleSound(){
+sound=!sound;
+save();
+refresh();
+beep(600);
+}
+$('soundToggle').onclick=toggleSound;
+$('pauseSound').onclick=toggleSound;
+
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape'){
+if(running&&!paused)pauseGame();
+else if(running&&paused)resumeGame();
+}
+});
+
+document.addEventListener('visibilitychange',()=>{
+if(document.hidden&&running&&!paused)pauseGame();
+});
 
 checkDaily();
 refresh();
