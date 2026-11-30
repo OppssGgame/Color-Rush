@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#101329">
-<title>Color Rush V4</title>
+<title>Color Rush V4.1</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101329;color:white;font-family:system-ui;touch-action:none}
@@ -54,7 +54,7 @@ button:disabled{opacity:.4}
 <div class="overlay" id="home">
 <div class="panel">
 <h1>COLOR<br><span style="color:#ff6ba8">RUSH</span></h1>
-<div class="tag">VERSION 4 · PAUSE UPDATE</div>
+<div class="tag">VERSION 4.1 · SUCCÈS UPDATE</div>
 <p>Évite les obstacles, récupère des pièces et deviens le meilleur !</p>
 <div class="stats">
 <div class="stat">MEILLEUR SCORE<b id="bestHome">0</b></div>
@@ -69,6 +69,7 @@ button:disabled{opacity:.4}
 <button class="secondary" id="dailyOpen">🎁 Cadeau</button>
 <button class="secondary" id="rankOpen">🏆 Classement</button>
 </div>
+<button class="secondary" id="achievementsOpen">🏅 Succès & Statistiques</button>
 <button class="secondary" id="soundToggle">🔊 Son : ON</button>
 <p class="small">Glisse ton doigt pour déplacer la balle.</p>
 </div>
@@ -129,6 +130,26 @@ button:disabled{opacity:.4}
 </div>
 </div>
 
+<div class="overlay hidden" id="achievements">
+<div class="panel">
+<h1>🏅 SUCCÈS</h1>
+<p>Débloque des récompenses en jouant !</p>
+<div class="stats">
+<div class="stat">PARTIES<b id="totalGames">0</b></div>
+<div class="stat">PIÈCES RÉCOLTÉES<b id="totalCollected">0</b></div>
+</div>
+<div class="stats">
+<div class="stat">MEILLEUR SCORE<b id="achievementBest">0</b></div>
+<div class="stat">SUCCÈS<b id="achievementCount">0/5</b></div>
+</div>
+<div class="stats">
+<div class="stat">TEMPS DE JEU<b id="totalPlayTime">0 min</b></div>
+</div>
+<div id="achievementList"></div>
+<button class="secondary" id="achievementsClose">RETOUR</button>
+</div>
+</div>
+
 <div class="overlay hidden" id="over">
 <div class="panel">
 <h1>PARTIE TERMINÉE</h1>
@@ -182,9 +203,18 @@ let ranks=read('cr3_ranks',[]);
 let daily=read('cr3_daily',{date:'',streak:0});
 let missionData=read('cr3_missions',{date:'',claimed:[],progress:[0,0,0]});
 
+let stats=read('cr4_stats',{
+games:0,
+totalCoins:0,
+playMs:0
+});
+let achievements=read('cr4_achievements',[]);
+
 let w,h,dpr,player,obstacles,coins,score,earned,frame,speed;
 let running=false,paused=false,audioCtx=null;
 let animationId=null;
+let gameStartedAt=0;
+let sessionElapsed=0;
 
 const today=()=>new Date().toLocaleDateString('en-CA');
 
@@ -197,6 +227,8 @@ store('cr3_sound',sound);
 store('cr3_ranks',ranks);
 store('cr3_daily',daily);
 store('cr3_missions',missionData);
+store('cr4_stats',stats);
+store('cr4_achievements',achievements);
 }
 
 function refresh(){
@@ -210,7 +242,7 @@ $('pauseSound').textContent=sound?'🔊 Son : ON':'🔇 Son : OFF';
 }
 
 function show(id){
-['home','shop','missions','daily','ranking','over','pause'].forEach(x=>{
+['home','shop','missions','daily','ranking','over','pause','achievements'].forEach(x=>{
 $(x).classList.toggle('hidden',x!==id);
 });
 $('hud').classList.toggle('hidden',id!=='game'&&id!=='pause');
@@ -261,12 +293,15 @@ animationId=null;
 reset();
 paused=false;
 running=true;
+sessionElapsed=0;
+gameStartedAt=Date.now();
 show('game');
 animationId=requestAnimationFrame(loop);
 }
 
 function pauseGame(){
 if(!running||paused)return;
+sessionElapsed+=Date.now()-gameStartedAt;
 paused=true;
 $('pauseScore').textContent=Math.floor(score/5);
 $('pauseCoins').textContent=earned;
@@ -277,37 +312,113 @@ show('pause');
 function resumeGame(){
 if(!running||!paused)return;
 paused=false;
+gameStartedAt=Date.now();
 show('game');
 animationId=requestAnimationFrame(loop);
 beep(520);
 }
 
 function quitGame(){
+if(!running)return;
+if(!paused)sessionElapsed+=Date.now()-gameStartedAt;
 running=false;
 paused=false;
 if(animationId!==null)cancelAnimationFrame(animationId);
 animationId=null;
 bank+=earned;
+stats.totalCoins+=earned;
+stats.playMs+=sessionElapsed;
 save();
 refresh();
 show('home');
+}
+
+const achievementDefs=[
+{id:'first',name:'Première partie',desc:'Terminer ta première partie',reward:20},
+{id:'score100',name:'Centenaire',desc:'Atteindre 100 points',reward:50},
+{id:'collector',name:'Collectionneur',desc:'Récolter 50 pièces au total',reward:75},
+{id:'games10',name:'Accro du jeu',desc:'Terminer 10 parties',reward:100},
+{id:'legend',name:'Légende',desc:'Atteindre 250 points',reward:200}
+];
+
+function checkAchievements(points){
+const checks={
+first:stats.games>=1,
+score100:points>=100,
+collector:stats.totalCoins>=50,
+games10:stats.games>=10,
+legend:points>=250
+};
+achievementDefs.forEach(a=>{
+if(checks[a.id]&&!achievements.includes(a.id)){
+achievements.push(a.id);
+bank+=a.reward;
+}
+});
+save();
+}
+
+function renderAchievements(){
+$('totalGames').textContent=stats.games;
+$('totalCollected').textContent=stats.totalCoins;
+$('achievementBest').textContent=best;
+$('achievementCount').textContent=achievements.length+'/5';
+
+const totalSeconds=Math.floor(stats.playMs/1000);
+const hours=Math.floor(totalSeconds/3600);
+const minutes=Math.floor((totalSeconds%3600)/60);
+$('totalPlayTime').textContent=hours>0?hours+' h '+minutes+' min':minutes+' min';
+
+$('achievementList').innerHTML='';
+achievementDefs.forEach(a=>{
+const unlocked=achievements.includes(a.id);
+const box=document.createElement('div');
+box.className='mission';
+
+const title=document.createElement('b');
+title.textContent=(unlocked?'🏆 ':'🔒 ')+a.name;
+
+const desc=document.createElement('div');
+desc.className='small';
+desc.textContent=a.desc+' · Récompense : '+a.reward+' pièces';
+
+const status=document.createElement('div');
+status.className='tag';
+status.textContent=unlocked?'SUCCÈS DÉBLOQUÉ':'À DÉBLOQUER';
+
+box.append(title,desc,status);
+$('achievementList').append(box);
+});
 }
 
 function endGame(){
 running=false;
 paused=false;
 animationId=null;
+
 const points=Math.floor(score/5);
 if(points>best)best=points;
+
 bank+=earned;
+stats.games++;
+stats.totalCoins+=earned;
+stats.playMs+=sessionElapsed+(Date.now()-gameStartedAt);
+
+checkAchievements(points);
+
 ranks.push(points);
 ranks.sort((a,b)=>b-a);
 ranks=ranks.slice(0,10);
+
 checkDaily();
 missionData.progress[0]+=points;
 missionData.progress[1]+=earned;
 missionData.progress[2]++;
-save();refresh();renderMissions();
+
+save();
+refresh();
+renderMissions();
+
 $('final').textContent=points;
 $('earned').textContent=earned;
 $('bestEnd').textContent=best;
@@ -419,16 +530,20 @@ const done=progress>=m.goal;
 const claimed=missionData.claimed.includes(i);
 const box=document.createElement('div');
 box.className='mission';
+
 const title=document.createElement('b');
 title.textContent=m.name;
+
 const info=document.createElement('div');
 info.className='small';
 info.textContent=progress+' / '+m.goal+' · Récompense : '+m.reward+' pièces';
+
 const bar=document.createElement('div');
 bar.className='progress';
 const fill=document.createElement('span');
 fill.style.width=(progress/m.goal*100)+'%';
 bar.append(fill);
+
 const btn=document.createElement('button');
 btn.textContent=claimed?'RÉCOMPENSE RÉCUPÉRÉE':done?'RÉCUPÉRER +'+m.reward+' 🪙':'EN COURS';
 btn.disabled=!done||claimed;
@@ -439,6 +554,7 @@ missionData.claimed.push(i);
 save();refresh();renderMissions();beep(700);
 }
 };
+
 box.append(title,info,bar,btn);
 $('missionList').append(box);
 });
@@ -468,15 +584,19 @@ $('skins').innerHTML='';
 colors.forEach((c,i)=>{
 const item=document.createElement('div');
 item.className='skin';
+
 const dot=document.createElement('div');
 dot.className='dot';
 dot.style.background=c;
+
 const label=document.createElement('div');
 label.textContent=names[i];
+
 const btn=document.createElement('button');
 const has=owned.includes(i);
 btn.textContent=selected===i?'ÉQUIPÉ':has?'CHOISIR':prices[i]+' 🪙';
 btn.disabled=selected===i||(!has&&bank<prices[i]);
+
 btn.onclick=()=>{
 if(!owned.includes(i)){
 bank-=prices[i];
@@ -485,6 +605,7 @@ owned.push(i);
 selected=i;
 save();renderShop();beep(600);
 };
+
 item.append(dot,label,btn);
 $('skins').append(item);
 });
@@ -499,10 +620,13 @@ return;
 ranks.forEach((r,i)=>{
 const row=document.createElement('div');
 row.className='rank';
+
 const left=document.createElement('span');
 left.textContent=['🥇','🥈','🥉'][i]||'#'+(i+1);
+
 const right=document.createElement('b');
 right.textContent=r+' points';
+
 row.append(left,right);
 $('rankList').append(row);
 });
@@ -551,6 +675,15 @@ renderRanks();
 show('ranking');
 };
 $('rankClose').onclick=()=>{
+show('home');
+refresh();
+};
+
+$('achievementsOpen').onclick=()=>{
+renderAchievements();
+show('achievements');
+};
+$('achievementsClose').onclick=()=>{
 show('home');
 refresh();
 };
