@@ -934,7 +934,7 @@ const supabaseClient = window.supabase.createClient(
  window.loadWorldRanking = async function() {
   const { data, error } = await supabaseClient
     .from('scores')
-    .select('score')
+    .select('score, username')
     .order('score', { ascending: false })
     .limit(10);
 
