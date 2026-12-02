@@ -966,10 +966,12 @@ const supabaseClient = window.supabase.createClient(
     let username = localStorage.getItem('cr_username');
 
     if (!username) {
-      username = prompt("Choisis ton pseudo pour le classement mondial :");
+      username = prompt("Choisis ton pseudo :");
+
       if (!username || !username.trim()) {
         username = "Joueur";
       }
+
       username = username.trim().slice(0, 20);
       localStorage.setItem('cr_username', username);
     }
@@ -984,7 +986,31 @@ const supabaseClient = window.supabase.createClient(
 
     if (insertError) throw insertError;
 
-    console.log("Score enregistré sur Supabase !");
+    const { data: profile } = await supabaseClient
+      .from('profiles')
+      .select('best_score, games_played')
+      .eq('user_id', session.user.id)
+      .maybeSingle();
+
+    const bestScore = Math.max(
+      points,
+      profile?.best_score || 0
+    );
+
+    const gamesPlayed = (profile?.games_played || 0) + 1;
+
+    const { error: profileError } = await supabaseClient
+      .from('profiles')
+      .upsert({
+        user_id: session.user.id,
+        username: username,
+        best_score: bestScore,
+        games_played: gamesPlayed
+      }, { onConflict: 'user_id' });
+
+    if (profileError) throw profileError;
+
+    console.log("Score et profil enregistrés !");
   } catch (error) {
     console.error("Erreur Supabase :", error);
     alert("Erreur d'envoi du score : " + error.message);
