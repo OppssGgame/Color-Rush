@@ -901,6 +901,24 @@ const supabaseClient = window.supabase.createClient(
     alert("Erreur d'envoi du score : " + error.message);
   }
 };
+ window.loadWorldRanking = async function() {
+  const { data, error } = await supabaseClient
+    .from('scores')
+    .select('score')
+    .order('score', { ascending: false })
+    .limit(10);
+
+  if (error) {
+    console.error("Erreur classement :", error);
+    return [];
+  }
+
+  return data;
+};
+ window.testWorldRanking = async function() {
+  const scores = await window.loadWorldRanking();
+  alert("Scores récupérés : " + JSON.stringify(scores));
+};
 async function testConnexion() {
   const { data, error } =
     await supabaseClient.auth.getSession();
