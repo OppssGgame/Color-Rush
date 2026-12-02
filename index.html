@@ -526,6 +526,7 @@ paused=false;
 animationId=null;
 stopMusic();
 const points=Math.floor(score/5);
+if(window.saveColorRushScore) window.saveColorRushScore(points);
 if(points>best)best=points;
 bank+=earned;
 stats.games++;
@@ -870,6 +871,36 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+ window.saveColorRushScore = async function(points) {
+  try {
+    let { data: { session }, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    if (!session) {
+      const { data, error } =
+        await supabaseClient.auth.signInAnonymously();
+
+      if (error) throw error;
+      session = data.session;
+    }
+
+    const { error: insertError } = await supabaseClient
+      .from('scores')
+      .insert({
+        user_id: session.user.id,
+        score: points
+      });
+
+    if (insertError) throw insertError;
+
+    console.log("Score enregistré sur Supabase !");
+  } catch (error) {
+    console.error("Erreur Supabase :", error);
+    alert("Erreur d'envoi du score : " + error.message);
+  }
+};
 async function testConnexion() {
   const { data, error } =
     await supabaseClient.auth.getSession();
