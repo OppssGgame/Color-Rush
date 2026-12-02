@@ -797,8 +797,10 @@ $('skins').append(item);
  
 async function renderRanks(){
   const list = $('rankList');
+  const podium = $('podium');
 
-  list.innerHTML = '<p>Chargement du classement mondial...</p>';
+  list.innerHTML = 'Chargement du classement mondial...';
+  podium.innerHTML = '';
 
   if (!window.loadWorldRanking) {
     list.textContent = 'Classement indisponible.';
@@ -810,24 +812,50 @@ async function renderRanks(){
   list.innerHTML = '';
 
   if (!scores || scores.length === 0) {
-    list.textContent = 'Aucun score enregistré pour le moment.';
+    list.textContent = 'Aucun score enregistré.';
     return;
   }
 
-  scores.forEach((item, i) => {
+  const positions = [
+    {index: 1, medal: '🥈', className: 'podium-second'},
+    {index: 0, medal: '🥇', className: 'podium-first'},
+    {index: 2, medal: '🥉', className: 'podium-third'}
+  ];
+
+  positions.forEach(pos => {
+    const item = scores[pos.index];
+    if (!item) return;
+
+    const card = document.createElement('div');
+    card.className = 'podium-player ' + pos.className;
+
+    const medal = document.createElement('span');
+    medal.textContent = pos.medal;
+
+    const name = document.createElement('b');
+    name.textContent = item.username || 'Joueur';
+
+    const points = document.createElement('small');
+    points.textContent = item.score + ' points';
+
+    card.append(medal, name, points);
+    podium.append(card);
+  });
+
+  scores.slice(3).forEach((item, i) => {
     const row = document.createElement('div');
     row.className = 'rank';
 
     const left = document.createElement('span');
-    left.textContent = ['🥇','🥈','🥉'][i] || '#' + (i + 1);
+    left.textContent = '#' + (i + 4) + ' · ' + (item.username || 'Joueur');
 
     const right = document.createElement('b');
-    right.textContent = (item.username || 'Joueur') + ' — ' + item.score + ' points';
+    right.textContent = item.score + ' points';
+
     row.append(left, right);
     list.append(row);
   });
 }
-
 console.log('Bouton JOUER trouvé :', $('play'));
 $('play').addEventListener('click', startGame);
 $('again').onclick=startGame;
