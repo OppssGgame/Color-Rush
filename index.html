@@ -870,23 +870,30 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
- async function testConnexion() {
-  const { data: sessionData } =
+async function testConnexion() {
+  const { data, error } =
     await supabaseClient.auth.getSession();
 
-  if (sessionData.session) {
-    alert("Connexion Supabase réussie !");
+  if (error) {
+    alert(error.message);
     return;
   }
 
-  const { data, error } =
-    await supabaseClient.auth.signInAnonymously();
+  let user = data.session?.user;
 
-  if (error) {
-    alert("Erreur Supabase : " + error.message);
-  } else {
-    alert("Compte anonyme créé avec succès !");
+  if (!user) {
+    const result =
+      await supabaseClient.auth.signInAnonymously();
+
+    if (result.error) {
+      alert(result.error.message);
+      return;
+    }
+
+    user = result.data.user;
   }
+
+  alert("TON UID : " + user.id);
 }
 
 testConnexion();
