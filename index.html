@@ -761,9 +761,6 @@ save();renderShop();beep(600);
 item.append(dot,label,btn);
 $('skins').append(item);
 });
-}
-
-function renderRanks(){
 async function renderRanks(){
   const list = $('rankList');
 
@@ -796,18 +793,6 @@ async function renderRanks(){
     row.append(left, right);
     list.append(row);
   });
-}
-}
-ranks.forEach((r,i)=>{
-const row=document.createElement('div');
-row.className='rank';
-const left=document.createElement('span');
-left.textContent=['🥇','🥈','🥉'][i]||'#'+(i+1);
-const right=document.createElement('b');
-right.textContent=r+' points';
-row.append(left,right);
-$('rankList').append(row);
-});
 }
 
 console.log('Bouton JOUER trouvé :', $('play'));
