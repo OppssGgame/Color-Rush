@@ -903,6 +903,48 @@ const supabaseClient = window.supabase.createClient(
       session = data.session;
     }
 
+    let username = localStorage.getItem('cr_username');
+
+    if (!username) {
+      username = prompt("Choisis ton pseudo pour le classement mondial :");
+      if (!username || !username.trim()) {
+        username = "Joueur";
+      }
+      username = username.trim().slice(0, 20);
+      localStorage.setItem('cr_username', username);
+    }
+
+    const { error: insertError } = await supabaseClient
+      .from('scores')
+      .insert({
+        user_id: session.user.id,
+        score: points,
+        username: username
+      });
+
+    if (insertError) throw insertError;
+
+    console.log("Score enregistré sur Supabase !");
+  } catch (error) {
+    console.error("Erreur Supabase :", error);
+    alert("Erreur d'envoi du score : " + error.message);
+  }
+};
+
+  try {
+    let { data: { session }, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    if (!session) {
+      const { data, error } =
+        await supabaseClient.auth.signInAnonymously();
+
+      if (error) throw error;
+      session = data.session;
+    }
+
     const { error: insertError } = await supabaseClient
       .from('scores')
       .insert({
