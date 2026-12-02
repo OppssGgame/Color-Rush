@@ -789,8 +789,7 @@ async function renderRanks(){
     left.textContent = ['🥇','🥈','🥉'][i] || '#' + (i + 1);
 
     const right = document.createElement('b');
-    right.textContent = item.score + ' points';
-
+    right.textContent = (item.username || 'Joueur') + ' — ' + item.score + ' points';
     row.append(left, right);
     list.append(row);
   });
