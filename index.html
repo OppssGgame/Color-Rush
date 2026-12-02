@@ -931,35 +931,6 @@ const supabaseClient = window.supabase.createClient(
   }
 };
 
-  try {
-    let { data: { session }, error } =
-      await supabaseClient.auth.getSession();
-
-    if (error) throw error;
-
-    if (!session) {
-      const { data, error } =
-        await supabaseClient.auth.signInAnonymously();
-
-      if (error) throw error;
-      session = data.session;
-    }
-
-    const { error: insertError } = await supabaseClient
-      .from('scores')
-      .insert({
-        user_id: session.user.id,
-        score: points
-      });
-
-    if (insertError) throw insertError;
-
-    console.log("Score enregistré sur Supabase !");
-  } catch (error) {
-    console.error("Erreur Supabase :", error);
-    alert("Erreur d'envoi du score : " + error.message);
-  }
-};
  window.loadWorldRanking = async function() {
   const { data, error } = await supabaseClient
     .from('scores')
