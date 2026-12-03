@@ -1018,17 +1018,34 @@ const supabaseClient = window.supabase.createClient(
   }
 };
 
- window.loadWorldRanking = async function() {
+window.loadWorldRanking = async function() {
   const { data, error } = await supabaseClient
     .from('scores')
-    .select('score, username')
-    .order('score', { ascending: false })
-    .limit(10);
+    .select('score, username, user_id')
+    .order('score', { ascending: false });
 
   if (error) {
     console.error("Erreur classement :", error);
     return [];
   }
+
+  const bestPlayers = new Map();
+
+  data.forEach(item => {
+    if (!item.user_id) return;
+
+    const previous = bestPlayers.get(item.user_id);
+
+    if (!previous || item.score > previous.score) {
+      bestPlayers.set(item.user_id, item);
+    }
+  });
+
+  return Array.from(bestPlayers.values())
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 10);
+};
+ 
 
   return data;
 };
