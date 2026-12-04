@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#101329">
-<title>Color Rush V4.3</title>
+<title>Color Rush V4.4</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101329;color:white;font-family:system-ui;touch-action:none}
@@ -35,36 +35,12 @@ button:disabled{opacity:.4}
 .progress{height:8px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:8px 0}
 .progress span{display:block;height:100%;background:#ff6ba8;border-radius:20px}
 .tag{font-size:11px;color:#bfc6ee}
-.rank{display:flex;justify-content:space-between;padding:11px;background:#ffffff12;border-radius:10px;margin:6px 0}
-#podium{
-display:flex;
-align-items:flex-end;
-justify-content:center;
-gap:8px;
-margin:25px 0;
-text-align:center;
-}
-.podium-player{
-flex:1;
-padding:12px 4px;
-border-radius:14px 14px 5px 5px;
-background:#ffffff18;
-overflow:hidden;
-}
-.podium-player b{
-display:block;
-font-size:13px;
-overflow-wrap:anywhere;
-}
-.podium-player span{
-display:block;
-font-size:25px;
-margin-bottom:8px;
-}
-.podium-player small{
-font-size:11px;
-color:#d5d9f7;
-}
+.rank{display:flex;justify-content:space-between;padding:11px;background:#ffffff12;border-radius:10px;margin:6px 0;gap:8px}
+#podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:25px 0;text-align:center}
+.podium-player{flex:1;padding:12px 4px;border-radius:14px 14px 5px 5px;background:#ffffff18;overflow:hidden}
+.podium-player b{display:block;font-size:13px;overflow-wrap:anywhere}
+.podium-player span{display:block;font-size:25px;margin-bottom:8px}
+.podium-player small{font-size:11px;color:#d5d9f7}
 .podium-first{min-height:130px;border:1px solid #ffd166}
 .podium-second{min-height:105px}
 .podium-third{min-height:85px}
@@ -75,6 +51,10 @@ color:#d5d9f7;
 .musicline button{width:auto;min-width:100px;margin:0;padding:9px}
 .levelbar{height:7px;background:#ffffff20;border-radius:20px;overflow:hidden;margin-top:5px}
 .levelbar span{display:block;height:100%;background:#49d9e8;width:0}
+.difficulty-card{background:#ffffff12;border:1px solid #ffffff20;border-radius:15px;padding:12px;margin:9px 0;text-align:left}
+.difficulty-card button{margin:7px 0 0}
+.difficulty-card .small{line-height:1.5}
+#rankModes button{font-size:11px;padding:9px 4px}
 </style>
 </head>
 <body>
@@ -91,7 +71,7 @@ color:#d5d9f7;
 <div class="overlay" id="home">
 <div class="panel">
 <h1>COLOR<br><span style="color:#ff6ba8">RUSH</span></h1>
-<div class="tag">VERSION 4.3 · ARCADE UPDATE</div>
+<div class="tag">VERSION 4.4 · DIFFICULTY UPDATE</div>
 <p>Évite les obstacles, récupère des pièces et deviens le meilleur !</p>
 <div class="stats">
 <div class="stat">MEILLEUR SCORE<b id="bestHome">0</b></div>
@@ -112,7 +92,6 @@ NIVEAU <b id="homeLevel">1</b>
 <button class="secondary" id="rankOpen">🏆 Classement</button>
 </div>
 <button class="secondary" id="achievementsOpen">🏅 Succès & Statistiques</button>
-
 <div class="musicbox">
 <div class="musicline">
 <b>🎵 Musique arcade</b>
@@ -123,6 +102,15 @@ NIVEAU <b id="homeLevel">1</b>
 </div>
 <button class="secondary" id="soundToggle">🔊 Effets sonores : ON</button>
 <p class="small">Glisse ton doigt pour déplacer la balle.</p>
+</div>
+</div>
+
+<div class="overlay hidden" id="difficulty">
+<div class="panel">
+<h1>⚡ DIFFICULTÉ</h1>
+<p>Choisis ton mode avant de commencer.</p>
+<div id="difficultyList"></div>
+<button class="secondary" id="difficultyBack">RETOUR</button>
 </div>
 </div>
 
@@ -176,7 +164,13 @@ NIVEAU <b id="homeLevel">1</b>
 <div class="overlay hidden" id="ranking">
 <div class="panel">
 <h1>🏆 CLASSEMENT</h1>
-<p>🌍 Les 10 meilleurs scores de tous les joueurs !</p>
+<p id="rankingSubtitle">Classement mondial par difficulté.</p>
+<div class="row" id="rankModes">
+<button data-rank="facile">FACILE</button>
+<button data-rank="normal">NORMAL</button>
+<button data-rank="difficile">DIFFICILE</button>
+<button data-rank="impossible">IMPOSSIBLE</button>
+</div>
 <div id="podium"></div>
 <div id="rankList"></div>
 <button class="secondary" id="rankClose">RETOUR</button>
@@ -208,12 +202,13 @@ NIVEAU <b id="homeLevel">1</b>
 <h1>PARTIE TERMINÉE</h1>
 <p>Score : <b id="final">0</b><br>Pièces gagnées : <b id="earned">0</b></p>
 <div class="stats">
-<div class="stat">MEILLEUR SCORE<b id="bestEnd">0</b></div>
+<div class="stat">RECORD DU MODE<b id="bestEnd">0</b></div>
 <div class="stat">TOTAL PIÈCES<b id="coinsEnd">0</b></div>
 </div>
 <div class="stat">
 XP GAGNÉE <b id="xpEarned">0</b>
 </div>
+<p class="small" id="endDifficulty"></p>
 <button id="again">🚀 REJOUER</button>
 <button class="secondary" id="homeBtn">MENU</button>
 </div>
@@ -253,19 +248,30 @@ let owned=read('cr3_owned',[0,1]);
 let selected=read('cr3_skin',0);
 let bank=read('cr3_coins',0);
 let best=read('cr3_best',0);
+let bestByDifficulty=read('cr44_best_by_difficulty',{
+facile:0,normal:0,difficile:0,impossible:0
+});
 let sound=read('cr3_sound',true);
 let ranks=read('cr3_ranks',[]);
 let daily=read('cr3_daily',{date:'',streak:0});
 let missionData=read('cr3_missions',{date:'',claimed:[],progress:[0,0,0]});
-
 let stats=read('cr4_stats',{games:0,totalCoins:0,playMs:0});
 let achievements=read('cr4_achievements',[]);
-
-/* Progression V4.3 : nouvelles clés, anciennes sauvegardes conservées */
 let levelData=read('cr43_levels',{level:1,xp:0});
 if(!levelData||typeof levelData!=='object')levelData={level:1,xp:0};
 let musicOn=read('cr43_musicOn',true);
 let musicVolume=read('cr43_musicVolume',35)/100;
+
+const difficulties={
+facile:{name:'Facile',unlock:1,speed:2.8,spawn:72,reward:1,score:1},
+normal:{name:'Normal',unlock:5,speed:3.5,spawn:58,reward:1.5,score:1},
+difficile:{name:'Difficile',unlock:15,speed:4.2,spawn:46,reward:2,score:1.2},
+impossible:{name:'Impossible',unlock:30,speed:4.9,spawn:37,reward:3,score:1.4}
+};
+let selectedDifficulty=read('cr44_difficulty','facile');
+if(!difficulties[selectedDifficulty])selectedDifficulty='facile';
+let rankingDifficulty='facile';
+let currentStage=1;
 
 let w,h,dpr,player,obstacles,coins,particles,score,earned,frame,speed;
 let running=false,paused=false,audioCtx=null;
@@ -291,12 +297,14 @@ store('cr4_achievements',achievements);
 store('cr43_levels',levelData);
 store('cr43_musicOn',musicOn);
 store('cr43_musicVolume',musicVolume*100);
+store('cr44_best_by_difficulty',bestByDifficulty);
+store('cr44_difficulty',selectedDifficulty);
 }
 
 function refresh(){
 $('bestHome').textContent=best;
 $('coinsHome').textContent=bank;
-$('bestHud').textContent=best;
+$('bestHud').textContent=bestByDifficulty[selectedDifficulty]||0;
 $('coinsHud').textContent=bank;
 $('shopCoins').textContent=bank;
 $('soundToggle').textContent=sound?'🔊 Effets sonores : ON':'🔇 Effets sonores : OFF';
@@ -311,7 +319,7 @@ $('multHud').textContent=multiplier;
 }
 
 function show(id){
-['home','shop','missions','daily','ranking','over','pause','achievements'].forEach(x=>{
+['home','difficulty','shop','missions','daily','ranking','over','pause','achievements'].forEach(x=>{
 $(x).classList.toggle('hidden',x!==id);
 });
 $('hud').classList.toggle('hidden',id!=='game'&&id!=='pause');
@@ -330,7 +338,7 @@ ctx.setTransform(dpr,0,0,dpr,0,0);
 addEventListener('resize',resize);
 resize();
 
-/* Audio : effets sonores et musique originale générée par le jeu */
+/* Audio */
 function getAudio(){
 try{
 if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
@@ -402,9 +410,8 @@ if(musicTimer){clearInterval(musicTimer);musicTimer=null}
 function toggleMusic(){
 musicOn=!musicOn;
 save();
-if(musicOn){
-startMusic(running&&!paused?'game':'menu');
-}else stopMusic();
+if(musicOn)startMusic(running&&!paused?'game':'menu');
+else stopMusic();
 refresh();
 }
 $('musicToggle').onclick=toggleMusic;
@@ -414,10 +421,46 @@ musicVolume=Number(e.target.value)/100;
 save();
 };
 
+function renderDifficulties(){
+const list=$('difficultyList');
+list.innerHTML='';
+Object.entries(difficulties).forEach(([key,mode])=>{
+const unlocked=levelData.level>=mode.unlock;
+const card=document.createElement('div');
+card.className='difficulty-card';
+const title=document.createElement('b');
+title.textContent=(key==='facile'?'🟢 ':key==='normal'?'🔵 ':key==='difficile'?'🟠 ':'🔴 ')+mode.name;
+const info=document.createElement('div');
+info.className='small';
+info.textContent=unlocked
+?`Récompense : x${mode.reward} · Score : x${mode.score}`
+:`🔒 Débloqué au niveau ${mode.unlock} · Ton niveau : ${levelData.level}`;
+const btn=document.createElement('button');
+btn.textContent=unlocked
+?(selectedDifficulty===key?'MODE SÉLECTIONNÉ':'JOUER EN '+mode.name.toUpperCase())
+:'NIVEAU '+mode.unlock+' REQUIS';
+btn.disabled=!unlocked;
+btn.onclick=()=>{
+selectedDifficulty=key;
+save();
+startGame();
+};
+card.append(title,info,btn);
+list.append(card);
+});
+}
+
+function openDifficulty(){
+renderDifficulties();
+show('difficulty');
+}
+
 function reset(){
 player={x:w/2,y:h*.78,r:13};
 obstacles=[];coins=[];particles=[];
-score=0;earned=0;frame=0;speed=3.4;
+score=0;earned=0;frame=0;
+speed=difficulties[selectedDifficulty].speed;
+currentStage=1;
 multiplier=1;multTimer=0;
 $('score').textContent='0';
 refresh();
@@ -431,6 +474,10 @@ canvas.addEventListener('pointermove',e=>{if(running&&!paused)pointer(e)});
 canvas.addEventListener('pointerdown',e=>{if(running&&!paused)pointer(e)});
 
 function startGame(){
+if(levelData.level<difficulties[selectedDifficulty].unlock){
+openDifficulty();
+return;
+}
 if(animationId!==null)cancelAnimationFrame(animationId);
 animationId=null;
 reset();
@@ -472,8 +519,10 @@ paused=false;
 if(animationId!==null)cancelAnimationFrame(animationId);
 animationId=null;
 stopMusic();
-bank+=earned;
-stats.totalCoins+=earned;
+const mode=difficulties[selectedDifficulty];
+const reward=Math.floor(earned*mode.reward);
+bank+=reward;
+stats.totalCoins+=reward;
 stats.playMs+=sessionElapsed;
 save();
 refresh();
@@ -558,33 +607,58 @@ running=false;
 paused=false;
 animationId=null;
 stopMusic();
+
 const points=Math.floor(score/5);
-if(window.saveColorRushScore) window.saveColorRushScore(points);
+const mode=difficulties[selectedDifficulty];
+const reward=Math.floor(earned*mode.reward);
+const xpGain=Math.floor((points+earned*5)*mode.reward);
+
+if(points>(bestByDifficulty[selectedDifficulty]||0)){
+bestByDifficulty[selectedDifficulty]=points;
+}
 if(points>best)best=points;
-bank+=earned;
+
+bank+=reward;
 stats.games++;
-stats.totalCoins+=earned;
+stats.totalCoins+=reward;
 stats.playMs+=sessionElapsed+(Date.now()-gameStartedAt);
+
 checkAchievements(points);
 ranks.push(points);
 ranks.sort((a,b)=>b-a);
 ranks=ranks.slice(0,10);
+
 checkDaily();
 missionData.progress[0]+=points;
 missionData.progress[1]+=earned;
 missionData.progress[2]++;
-const xpGain=points+earned*5;
+
 addXP(xpGain);
 checkAchievements(points);
 save();
 refresh();
 renderMissions();
+
 $('final').textContent=points;
-$('earned').textContent=earned;
-$('bestEnd').textContent=best;
+$('earned').textContent=reward;
+$('bestEnd').textContent=bestByDifficulty[selectedDifficulty];
 $('coinsEnd').textContent=bank;
 $('xpEarned').textContent=xpGain;
+$('endDifficulty').textContent='Mode '+mode.name+' · Récompense x'+mode.reward;
+
+if(window.saveColorRushScore){
+window.saveColorRushScore(points,selectedDifficulty);
+}
 show('over');
+}
+
+function getStage(points){
+if(points<30)return 1;
+if(points<70)return 2;
+if(points<120)return 3;
+if(points<180)return 4;
+if(points<250)return 5;
+return 6;
 }
 
 function spawn(){
@@ -632,17 +706,28 @@ particles=particles.filter(p=>p.life>0);
 function loop(){
 if(!running||paused)return;
 frame++;
+
 if(multTimer>0){
 multTimer--;
 if(multTimer===0)multiplier=1;
 }
-speed=3.4+Math.min(score/260,4.6);
+
+const mode=difficulties[selectedDifficulty];
+const pointsNow=Math.floor(score/5);
+currentStage=getStage(pointsNow);
+
+const speedStages=[1,1.12,1.25,1.4,1.58,1.78];
+const spawnStages=[1,.91,.82,.73,.64,.56];
+speed=mode.speed*speedStages[currentStage-1];
+
 ctx.clearRect(0,0,w,h);
 
 for(let i=0;i<30;i++){
 circle((i*83+frame*.25)%w,(i*137+frame*.7)%h,1,'#ffffff25');
 }
-if(frame%Math.max(19,Math.floor(58-score/35))===0)spawn();
+
+const spawnInterval=Math.max(13,Math.floor(mode.spawn*spawnStages[currentStage-1]));
+if(frame%spawnInterval===0)spawn();
 
 for(let o of obstacles){
 o.y+=o.vy;
@@ -656,6 +741,7 @@ ctx.beginPath();
 ctx.roundRect(-o.size/2,-o.size/2,o.size,o.size,7);
 ctx.fill();
 ctx.restore();
+
 if(Math.hypot(player.x-o.x,player.y-o.y)<player.r+o.size*.42){
 beep(140,.18);
 endGame();
@@ -674,7 +760,7 @@ earned++;
 multiplier=Math.min(5,multiplier+1);
 multTimer=300;
 burst(c.x,c.y,'#ffcf65');
-$('coinsHud').textContent=bank+earned;
+$('coinsHud').textContent=bank+Math.floor(earned*mode.reward);
 $('multHud').textContent=multiplier;
 beep(760,.05);
 }
@@ -688,14 +774,16 @@ circle(player.x,player.y,23,color+'33');
 circle(player.x,player.y,14,color);
 circle(player.x-4,player.y-4,4,'#ffffffcc');
 
-score+=multiplier;
+score+=multiplier*mode.score;
 $('score').textContent=Math.floor(score/5);
 $('multHud').textContent=multiplier;
 
 ctx.fillStyle='#ffffff80';
 ctx.font='12px system-ui';
 ctx.textAlign='center';
+ctx.fillText(mode.name.toUpperCase()+' · ÉTAPE '+currentStage,w/2,h-48);
 ctx.fillText('GLISSE POUR BOUGER',w/2,h-28);
+
 animationId=requestAnimationFrame(loop);
 }
 
@@ -794,71 +882,67 @@ item.append(dot,label,btn);
 $('skins').append(item);
 });
 }
- 
+
 async function renderRanks(){
-  const list = $('rankList');
-  const podium = $('podium');
+const list=$('rankList');
+const podium=$('podium');
+list.innerHTML='Chargement du classement mondial...';
+podium.innerHTML='';
+$('rankingSubtitle').textContent='Classement mondial · '+difficulties[rankingDifficulty].name;
 
-  list.innerHTML = 'Chargement du classement mondial...';
-  podium.innerHTML = '';
+document.querySelectorAll('#rankModes button').forEach(btn=>{
+btn.style.opacity=btn.dataset.rank===rankingDifficulty?'1':'.55';
+});
 
-  if (!window.loadWorldRanking) {
-    list.textContent = 'Classement indisponible.';
-    return;
-  }
-
-  const scores = await window.loadWorldRanking();
-
-  list.innerHTML = '';
-
-  if (!scores || scores.length === 0) {
-    list.textContent = 'Aucun score enregistré.';
-    return;
-  }
-
-  const positions = [
-    {index: 1, medal: '🥈', className: 'podium-second'},
-    {index: 0, medal: '🥇', className: 'podium-first'},
-    {index: 2, medal: '🥉', className: 'podium-third'}
-  ];
-
-  positions.forEach(pos => {
-    const item = scores[pos.index];
-    if (!item) return;
-
-    const card = document.createElement('div');
-    card.className = 'podium-player ' + pos.className;
-
-    const medal = document.createElement('span');
-    medal.textContent = pos.medal;
-
-    const name = document.createElement('b');
-    name.textContent = item.username || 'Joueur';
-
-    const points = document.createElement('small');
-    points.textContent = item.score + ' points';
-
-    card.append(medal, name, points);
-    podium.append(card);
-  });
-
-  scores.slice(3).forEach((item, i) => {
-    const row = document.createElement('div');
-    row.className = 'rank';
-
-    const left = document.createElement('span');
-    left.textContent = '#' + (i + 4) + ' · ' + (item.username || 'Joueur');
-
-    const right = document.createElement('b');
-    right.textContent = item.score + ' points';
-
-    row.append(left, right);
-    list.append(row);
-  });
+if(!window.loadWorldRanking){
+list.textContent='Classement indisponible.';
+return;
 }
-console.log('Bouton JOUER trouvé :', $('play'));
-$('play').addEventListener('click', startGame);
-$('again').onclick=startGame;
+
+const scores=await window.loadWorldRanking(rankingDifficulty);
+list.innerHTML='';
+
+if(!scores||scores.length===0){
+list.textContent='Aucun score enregistré dans ce mode.';
+return;
+}
+
+const positions=[
+{index:1,medal:'🥈',className:'podium-second'},
+{index:0,medal:'🥇',className:'podium-first'},
+{index:2,medal:'🥉',className:'podium-third'}
+];
+
+positions.forEach(pos=>{
+const item=scores[pos.index];
+if(!item)return;
+const card=document.createElement('div');
+card.className='podium-player '+pos.className;
+const medal=document.createElement('span');
+medal.textContent=pos.medal;
+const name=document.createElement('b');
+name.textContent=item.username||'Joueur';
+const points=document.createElement('small');
+points.textContent=item.score+' points';
+card.append(medal,name,points);
+podium.append(card);
+});
+
+scores.slice(3).forEach((item,i)=>{
+const row=document.createElement('div');
+row.className='rank';
+const left=document.createElement('span');
+left.textContent='#'+(i+4)+' · '+(item.username||'Joueur');
+const right=document.createElement('b');
+right.textContent=item.score+' points';
+row.append(left,right);
+list.append(row);
+});
+}
+
+$('play').onclick=openDifficulty;
+$('again').onclick=openDifficulty;
+$('difficultyBack').onclick=()=>show('home');
 $('pauseBtn').onclick=pauseGame;
 $('resume').onclick=resumeGame;
 $('quitGame').onclick=quitGame;
@@ -896,9 +980,16 @@ refresh();
 };
 
 $('rankOpen').onclick=()=>{
+rankingDifficulty=selectedDifficulty;
 renderRanks();
 show('ranking');
 };
+document.querySelectorAll('#rankModes button').forEach(btn=>{
+btn.onclick=()=>{
+rankingDifficulty=btn.dataset.rank;
+renderRanks();
+};
+});
 $('rankClose').onclick=()=>{
 show('home');
 refresh();
@@ -939,144 +1030,103 @@ renderDaily();
 show('home');
 })();
 </script>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://gzknkgqkpjzdutjbailx.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Gkj4xVRGA2yD_bLTvcYhng_hFOQWnC8";
+const SUPABASE_URL="https://gzknkgqkpjzdutjbailx.supabase.co";
+const SUPABASE_KEY="sb_publishable_Gkj4xVRGA2Y_D_bLTvcYhng_hFOQWnC8";
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+const supabaseClient=window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
 );
- window.saveColorRushScore = async function(points) {
-  try {
-    let { data: { session }, error } =
-      await supabaseClient.auth.getSession();
 
-    if (error) throw error;
+window.saveColorRushScore=async function(points,difficulty='facile'){
+try{
+let {data:{session},error}=await supabaseClient.auth.getSession();
+if(error)throw error;
 
-    if (!session) {
-      const { data, error } =
-        await supabaseClient.auth.signInAnonymously();
-
-      if (error) throw error;
-      session = data.session;
-    }
-
-    let username = localStorage.getItem('cr_username');
-
-    if (!username) {
-      username = prompt("Choisis ton pseudo :");
-
-      if (!username || !username.trim()) {
-        username = "Joueur";
-      }
-
-      username = username.trim().slice(0, 20);
-      localStorage.setItem('cr_username', username);
-    }
-
-    const { error: insertError } = await supabaseClient
-      .from('scores')
-      .insert({
-        user_id: session.user.id,
-        score: points,
-        username: username
-      });
-
-    if (insertError) throw insertError;
-
-    const { data: profile } = await supabaseClient
-      .from('profiles')
-      .select('best_score, games_played')
-      .eq('user_id', session.user.id)
-      .maybeSingle();
-
-    const bestScore = Math.max(
-      points,
-      profile?.best_score || 0
-    );
-
-    const gamesPlayed = (profile?.games_played || 0) + 1;
-
-    const { error: profileError } = await supabaseClient
-      .from('profiles')
-      .upsert({
-        id: session.user.id,
-        user_id: session.user.id,
-        username: username,
-        best_score: bestScore,
-        games_played: gamesPlayed
-      }, { onConflict: 'user_id' });
-
-    if (profileError) throw profileError;
-
-    console.log("Score et profil enregistrés !");
-  } catch (error) {
-    console.error("Erreur Supabase :", error);
-    alert("Erreur d'envoi du score : " + error.message);
-  }
-};
-
-window.loadWorldRanking = async function() {
-  const { data, error } = await supabaseClient
-    .from('scores')
-    .select('score, username, user_id')
-    .order('score', { ascending: false });
-
-  if (error) {
-    console.error("Erreur classement :", error);
-    return [];
-  }
-
-  const bestPlayers = new Map();
-
-  data.forEach(item => {
-    if (!item.user_id) return;
-
-    const previous = bestPlayers.get(item.user_id);
-
-    if (!previous || item.score > previous.score) {
-      bestPlayers.set(item.user_id, item);
-    }
-  });
-
-  return Array.from(bestPlayers.values())
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 10);
-};
- 
- window.testWorldRanking = async function() {
-  const scores = await window.loadWorldRanking();
-  alert("Scores récupérés : " + JSON.stringify(scores));
-};
-async function testConnexion() {
-  const { data, error } =
-    await supabaseClient.auth.getSession();
-
-  if (error) {
-    alert(error.message);
-    return;
-  }
-
-  let user = data.session?.user;
-
-  if (!user) {
-    const result =
-      await supabaseClient.auth.signInAnonymously();
-
-    if (result.error) {
-      alert(result.error.message);
-      return;
-    }
-
-    user = result.data.user;
-  }
-
-  alert("TON UID : " + user.id);
+if(!session){
+const {data,error}=await supabaseClient.auth.signInAnonymously();
+if(error)throw error;
+session=data.session;
 }
 
-testConnexion();
+let username=localStorage.getItem('cr_username');
+if(!username){
+username=prompt("Choisis ton pseudo :");
+if(!username||!username.trim())username='Joueur';
+username=username.trim().slice(0,20);
+localStorage.setItem('cr_username',username);
+}
+
+const {error:insertError}=await supabaseClient
+.from('scores')
+.insert({
+user_id:session.user.id,
+score:points,
+username:username,
+difficulty:difficulty
+});
+
+if(insertError)throw insertError;
+
+const {data:profile,error:profileReadError}=await supabaseClient
+.from('profiles')
+.select('best_score,games_played')
+.eq('user_id',session.user.id)
+.maybeSingle();
+
+if(profileReadError)throw profileReadError;
+
+const bestScore=Math.max(points,profile?.best_score||0);
+const gamesPlayed=(profile?.games_played||0)+1;
+
+const {error:profileError}=await supabaseClient
+.from('profiles')
+.upsert({
+id:session.user.id,
+user_id:session.user.id,
+username:username,
+best_score:bestScore,
+games_played:gamesPlayed
+},{onConflict:'user_id'});
+
+if(profileError)throw profileError;
+
+console.log('Score enregistré en mode '+difficulty);
+}catch(error){
+console.error('Erreur Supabase :',error);
+alert("Erreur d'envoi du score : "+error.message);
+}
+};
+
+window.loadWorldRanking=async function(difficulty='facile'){
+const {data,error}=await supabaseClient
+.from('scores')
+.select('score,username,user_id,difficulty')
+.eq('difficulty',difficulty)
+.order('score',{ascending:false});
+
+if(error){
+console.error('Erreur classement :',error);
+return [];
+}
+
+const bestPlayers=new Map();
+
+(data||[]).forEach(item=>{
+if(!item.user_id)return;
+const previous=bestPlayers.get(item.user_id);
+if(!previous||item.score>previous.score){
+bestPlayers.set(item.user_id,item);
+}
+});
+
+return Array.from(bestPlayers.values())
+.sort((a,b)=>b.score-a.score)
+.slice(0,10);
+};
 </script>
 </body>
 </html>
