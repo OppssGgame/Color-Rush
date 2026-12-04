@@ -1046,9 +1046,6 @@ window.loadWorldRanking = async function() {
     .slice(0, 10);
 };
  
-
-  return data;
-};
  window.testWorldRanking = async function() {
   const scores = await window.loadWorldRanking();
   alert("Scores récupérés : " + JSON.stringify(scores));
