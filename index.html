@@ -1034,7 +1034,7 @@ show('home');
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://gzknkgqkpjzdutjbailx.supabase.co";
-const SUPABASE_KEY="sb_publishable_Gkj4xVRGA2yD_bLTvcYhng_hFOQWnC8";
+const SUPABASE_KEY="sb_publishable_Gkj4xVRGA2Y_D_bLTvcYhng_hFOQWnC8";
 
 const supabaseClient=window.supabase.createClient(
 SUPABASE_URL,
@@ -1042,23 +1042,35 @@ SUPABASE_KEY
 );
 
 window.saveColorRushScore=async function(points,difficulty='facile'){
+let stage='connexion Supabase';
+
 try{
+stage='récupération de la session';
+
 let {data:{session},error}=await supabaseClient.auth.getSession();
 if(error)throw error;
 
 if(!session){
+stage='connexion anonyme';
+
 const {data,error}=await supabaseClient.auth.signInAnonymously();
 if(error)throw error;
+
 session=data.session;
 }
 
+if(!session)throw new Error('Aucune session utilisateur disponible.');
+
 let username=localStorage.getItem('cr_username');
+
 if(!username){
 username=prompt("Choisis ton pseudo :");
 if(!username||!username.trim())username='Joueur';
 username=username.trim().slice(0,20);
 localStorage.setItem('cr_username',username);
 }
+
+stage='enregistrement du score';
 
 const {error:insertError}=await supabaseClient
 .from('scores')
@@ -1071,33 +1083,13 @@ difficulty:difficulty
 
 if(insertError)throw insertError;
 
-const {data:profile,error:profileReadError}=await supabaseClient
-.from('profiles')
-.select('best_score,games_played')
-.eq('user_id',session.user.id)
-.maybeSingle();
+console.log('Score enregistré avec succès :',points,difficulty);
+return true;
 
-if(profileReadError)throw profileReadError;
-
-const bestScore=Math.max(points,profile?.best_score||0);
-const gamesPlayed=(profile?.games_played||0)+1;
-
-const {error:profileError}=await supabaseClient
-.from('profiles')
-.upsert({
-id:session.user.id,
-user_id:session.user.id,
-username:username,
-best_score:bestScore,
-games_played:gamesPlayed
-},{onConflict:'user_id'});
-
-if(profileError)throw profileError;
-
-console.log('Score enregistré en mode '+difficulty);
 }catch(error){
-console.error('Erreur Supabase :',error);
-alert("Erreur d'envoi du score : "+error.message);
+console.error('Erreur Supabase à l’étape '+stage,error);
+alert("Erreur Supabase ("+stage+") : "+error.message);
+return false;
 }
 };
 
