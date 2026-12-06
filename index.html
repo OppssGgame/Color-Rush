@@ -5,56 +5,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080b1c">
-<title>Color Rush V4.5 – Neon Evolution</title>
+<title>Color Rush – Neon Evolution</title>
 <style>
 :root{
- --bg:#080b1c;--panel:#111832;--panel2:#192344;
- --pink:#ff4fa3;--cyan:#45e7ff;--purple:#9b70ff;
- --gold:#ffd166;--text:#f7f8ff;--muted:#aab4d6;
+ --bg:#080b1c;--panel:#111832;--pink:#ff4fa3;
+ --cyan:#45e7ff;--purple:#9b70ff;--gold:#ffd166;
+ --text:#f7f8ff;--muted:#aab4d6;
 }
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;touch-action:none}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% 10%,#572c9b40,transparent 42%),radial-gradient(ellipse at 90% 80%,#087eaa35,transparent 40%)}
 #wrap{position:relative;width:100%;height:100%;display:grid;place-items:center}
 canvas{width:100vw;height:100dvh;max-width:520px;display:block;background:linear-gradient(180deg,#111a39,#080b1c)}
-.overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:13px;background:#050817d9;backdrop-filter:blur(12px);overflow:auto}
+.overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:13px;background:#050817dc;backdrop-filter:blur(12px);overflow:auto}
 .hidden{display:none!important}
-.panel{width:min(430px,100%);max-height:96dvh;overflow:auto;padding:23px 17px;border-radius:27px;text-align:center;background:linear-gradient(145deg,#1c2850f5,#10172ff7);border:1px solid #8da7ff30;box-shadow:0 20px 70px #0009,0 0 35px #765aff12;position:relative}
+.panel{width:min(440px,100%);max-height:96dvh;overflow:auto;padding:22px 16px;border-radius:27px;text-align:center;background:linear-gradient(145deg,#1c2850f5,#10172ff7);border:1px solid #8da7ff30;box-shadow:0 20px 70px #0009,0 0 35px #765aff12;position:relative}
 .panel:before{content:"";position:absolute;inset:0;border-radius:27px;padding:1px;background:linear-gradient(130deg,#ff4fa355,#45e7ff22,#9b70ff55);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;pointer-events:none}
-h1{font-size:34px;line-height:1.02;letter-spacing:1px;margin:0 0 9px;font-weight:1000}
-h2{font-size:19px;margin:8px 0}
+h1{font-size:30px;line-height:1.05;margin:0 0 9px;font-weight:1000}
+h2{font-size:18px;margin:8px 0}
 p{color:#c6cfea;line-height:1.45;margin:10px 0 16px}
 .brand{font-size:42px;font-weight:1000;line-height:.91;letter-spacing:2px;text-shadow:0 0 25px #ff4fa366}
 .brand span{display:block;color:var(--pink);text-shadow:0 0 22px #ff4fa3aa}
 .tag{font-size:10px;letter-spacing:3px;color:var(--cyan);font-weight:900;margin:13px 0}
-button{border:1px solid #ffffff20;border-radius:15px;padding:13px 12px;color:white;font-size:14px;font-weight:900;width:100%;margin:5px 0;background:linear-gradient(100deg,#ff4fa3,#a35cff);box-shadow:0 7px 22px #a33fff30;cursor:pointer;transition:transform .15s,filter .15s}
+button{border:1px solid #ffffff20;border-radius:15px;padding:13px 12px;color:white;font-size:13px;font-weight:900;width:100%;margin:5px 0;background:linear-gradient(100deg,#ff4fa3,#a35cff);box-shadow:0 7px 22px #a33fff30;cursor:pointer}
 button:active{transform:scale(.97);filter:brightness(1.2)}
 button:disabled{opacity:.38;box-shadow:none}
 .secondary{background:linear-gradient(120deg,#ffffff12,#ffffff08);border:1px solid #ffffff22;box-shadow:none}
-.cyanbtn{background:linear-gradient(100deg,#087dba,#35cce8);box-shadow:0 7px 22px #35cce833}
+.cyanbtn{background:linear-gradient(100deg,#087dba,#35cce8)}
 .goldbtn{background:linear-gradient(100deg,#bd8128,#f5c85a);color:#20152a}
 .row{display:flex;gap:8px}
 .row button{flex:1}
 .stats{display:flex;gap:8px;margin:12px 0}
-.stat{background:#ffffff0b;border:1px solid #ffffff12;border-radius:15px;padding:11px 6px;flex:1;font-size:10px;color:var(--muted);letter-spacing:.5px}
-.stat b{display:block;color:white;font-size:22px;margin-top:3px}
+.stat{background:#ffffff0b;border:1px solid #ffffff12;border-radius:15px;padding:11px 6px;flex:1;font-size:10px;color:var(--muted)}
+.stat b{display:block;color:white;font-size:21px;margin-top:3px}
 .small{font-size:11px;color:var(--muted);line-height:1.5}
 .pill{display:inline-block;background:#ffffff10;border:1px solid #ffffff20;border-radius:99px;padding:8px 12px;font-size:12px}
-.glowline{height:1px;background:linear-gradient(90deg,transparent,#45e7ff88,#ff4fa388,transparent);margin:16px 0}
+.glowline{height:1px;background:linear-gradient(90deg,transparent,#45e7ff88,#ff4fa388,transparent);margin:15px 0}
 .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .menu-grid button{margin:0}
-.hero{padding:21px 12px 17px;border-radius:22px;background:radial-gradient(ellipse at 50% 100%,#ff4fa322,transparent 65%),linear-gradient(135deg,#ffffff0d,#ffffff03);border:1px solid #ffffff15;margin:12px 0}
+.hero{padding:20px 12px;border-radius:22px;background:radial-gradient(ellipse at 50% 100%,#ff4fa322,transparent 65%),linear-gradient(135deg,#ffffff0d,#ffffff03);border:1px solid #ffffff15;margin:12px 0}
 .hero-orb{width:78px;height:78px;border-radius:50%;margin:0 auto 13px;background:radial-gradient(circle at 35% 30%,white,#ff8ec8 22%,#a14bff 60%,#3bcbff);box-shadow:0 0 22px #ff4fa3aa,0 0 55px #a35cff66;animation:float 3s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-7px)}}
 .levelbar,.progress{height:8px;border-radius:20px;background:#ffffff18;overflow:hidden;margin:7px 0}
-.levelbar span,.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--cyan));border-radius:20px;box-shadow:0 0 12px #45e7ff66}
+.levelbar span,.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--cyan));border-radius:20px}
 .musicbox,.mission,.difficulty-card{background:#ffffff0b;border:1px solid #ffffff16;border-radius:15px;padding:12px;margin:9px 0;text-align:left}
 .musicline{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .musicline button{width:auto;min-width:105px;margin:0;padding:9px;font-size:11px}
 .musicbox input{width:100%;accent-color:var(--pink);margin-top:8px}
-.hud{position:absolute;z-index:2;top:13px;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 9px;pointer-events:none;font-weight:900}
-.hud .pill{padding:8px 9px;background:#0a1028c9;border-color:#ffffff20;font-size:11px;box-shadow:0 4px 18px #0005}
-#pauseBtn{width:auto;margin:0;padding:8px 13px;pointer-events:auto;background:#ffffff20;box-shadow:none}
+.hud{position:absolute;z-index:2;top:13px;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 7px;pointer-events:none;font-weight:900;flex-wrap:wrap}
+.hud .pill{padding:7px;background:#0a1028e8;border-color:#ffffff20;font-size:10px;box-shadow:0 4px 18px #0005}
+#pauseBtn{width:auto;margin:0;padding:8px 12px;pointer-events:auto;background:#ffffff20;box-shadow:none}
 .shopgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}
 .skin{border:1px solid #ffffff20;border-radius:13px;padding:8px 3px;background:#ffffff09;font-size:10px;overflow:hidden}
 .dot{width:28px;height:28px;border-radius:50%;margin:0 auto 6px;border:2px solid #ffffffaa;box-shadow:0 0 12px #ffffff30}
@@ -65,15 +65,20 @@ button:disabled{opacity:.38;box-shadow:none}
 .podium-player b{display:block;font-size:12px;overflow-wrap:anywhere}
 .podium-player span{display:block;font-size:25px;margin-bottom:7px}
 .podium-player small{font-size:10px;color:var(--muted)}
-.podium-first{min-height:120px;border:1px solid #ffd16688;box-shadow:0 0 20px #ffd16618}
-.podium-second{min-height:98px}
-.podium-third{min-height:82px}
+.podium-first{min-height:120px;border:1px solid #ffd16688}
+.podium-second{min-height:98px}.podium-third{min-height:82px}
 #rankModes button{font-size:10px;padding:9px 3px}
-.profile-avatar{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;font-size:34px;background:linear-gradient(135deg,#ff4fa3,#825cff,#45e7ff);box-shadow:0 0 30px #a35cff66}
+.profile-avatar{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;font-size:34px;background:linear-gradient(135deg,#ff4fa3,#825cff,#45e7ff)}
 input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff2a;background:#080e25;color:white;font-size:15px;outline:none}
 #profileName{margin:10px 0}
-#toast{position:absolute;z-index:20;bottom:25px;left:50%;transform:translateX(-50%);padding:11px 17px;border-radius:30px;background:#1a2850;border:1px solid #45e7ff66;box-shadow:0 0 25px #45e7ff22;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast{position:absolute;z-index:20;bottom:25px;left:50%;transform:translateX(-50%);padding:11px 17px;border-radius:30px;background:#1a2850;border:1px solid #45e7ff66;box-shadow:0 0 25px #45e7ff22;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
 #toast.show{opacity:1}
+.currencyline{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:10px 0}
+.currency{padding:9px 13px;border-radius:13px;background:#ffffff0d;border:1px solid #ffffff20;font-weight:900}
+.gem{color:#6beaff;text-shadow:0 0 12px #45e7ff88}
+.coin{color:#ffd166}
+.shopitem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;background:#ffffff0b;border:1px solid #ffffff18;border-radius:14px;margin:8px 0;text-align:left}
+.shopitem button{width:115px;margin:0}
 </style>
 </head>
 <body>
@@ -81,22 +86,26 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 <canvas id="game"></canvas>
 
 <div class="hud hidden" id="hud">
- <div class="pill">⭐ <span id="score">0</span> · BEST <span id="bestHud">0</span></div>
+ <div class="pill">⭐ <span id="score">0</span></div>
  <div class="pill">🪙 <span id="coinsHud">0</span></div>
+ <div class="pill">💎 <span id="gemsHud">0</span></div>
  <div class="pill">⚡ x<span id="multHud">1</span></div>
  <button id="pauseBtn">Ⅱ</button>
 </div>
 
-<div class="overlay" id="home">
-<div class="panel">
+<div class="overlay" id="home"><div class="panel">
  <div class="tag">✦ NEON ARCADE EXPERIENCE ✦</div>
  <div class="brand">COLOR<span>RUSH</span></div>
  <p>Esquive. Survis. Domine le classement.</p>
- <div class="hero"><div class="hero-orb"></div><div class="pill">VERSION 4.5 · NEON EVOLUTION</div></div>
+ <div class="hero"><div class="hero-orb"></div><div class="pill">NEON EVOLUTION</div></div>
+ <div class="currencyline">
+  <div class="currency coin">🪙 <span id="coinsHome">0</span></div>
+  <div class="currency gem">💎 <span id="gemsHome">0</span></div>
+ </div>
  <div class="stats">
   <div class="stat">MEILLEUR SCORE<b id="bestHome">0</b></div>
-  <div class="stat">PIÈCES<b id="coinsHome">0</b></div>
   <div class="stat">NIVEAU<b id="homeLevel">1</b></div>
+  <div class="stat">PARTIES<b id="homeGames">0</b></div>
  </div>
  <div class="levelbar"><span id="homeXP"></span></div>
  <div class="small" id="homeXPText">0 / 100 XP</div>
@@ -116,66 +125,54 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
   <input id="volume" type="range" min="0" max="100" value="35">
  </div>
  <button class="secondary" id="soundToggle">🔊 Effets sonores : ON</button>
- <p class="small">Glisse ton doigt pour déplacer la balle.</p>
-</div>
-</div>
+ <p class="small">Glisse ton doigt pour déplacer la balle. Les projectiles de ta couleur peuvent être récupérés !</p>
+</div></div>
 
-<div class="overlay hidden" id="profile">
-<div class="panel">
- <h1>👤 MON PROFIL</h1>
- <div class="profile-avatar">⚡</div>
+<div class="overlay hidden" id="profile"><div class="panel">
+ <h1>👤 MON PROFIL</h1><div class="profile-avatar">⚡</div>
  <div class="pill">JOUEUR COLOR RUSH</div>
  <input id="profileName" type="text" maxlength="20" placeholder="Ton pseudo">
  <button id="saveProfile">ENREGISTRER MON PSEUDO</button>
- <div class="stats">
-  <div class="stat">NIVEAU<b id="profileLevel">1</b></div>
-  <div class="stat">PARTIES<b id="profileGames">0</b></div>
-  <div class="stat">RECORD<b id="profileBest">0</b></div>
- </div>
- <div class="small">Ton pseudo sera utilisé pour les prochains scores envoyés au classement mondial.</div>
+ <div class="stats"><div class="stat">NIVEAU<b id="profileLevel">1</b></div><div class="stat">PARTIES<b id="profileGames">0</b></div><div class="stat">RECORD<b id="profileBest">0</b></div></div>
  <button class="secondary" id="profileClose">RETOUR</button>
-</div>
-</div>
+</div></div>
 
-<div class="overlay hidden" id="difficulty">
-<div class="panel">
+<div class="overlay hidden" id="difficulty"><div class="panel">
  <h1>⚡ DIFFICULTÉ</h1><p>Choisis ton défi.</p>
- <div id="difficultyList"></div>
- <button class="secondary" id="difficultyBack">RETOUR</button>
-</div>
-</div>
+ <div id="difficultyList"></div><button class="secondary" id="difficultyBack">RETOUR</button>
+</div></div>
 
-<div class="overlay hidden" id="pause">
-<div class="panel">
+<div class="overlay hidden" id="pause"><div class="panel">
  <h1>⏸️ PAUSE</h1><p>Reprends quand tu es prêt.</p>
  <div class="stats"><div class="stat">SCORE<b id="pauseScore">0</b></div><div class="stat">PIÈCES<b id="pauseCoins">0</b></div></div>
  <button id="resume">▶️ REPRENDRE</button>
  <button class="secondary" id="pauseSound">🔊 Effets sonores : ON</button>
  <button class="secondary" id="pauseMusic">🎵 Musique : ON</button>
  <button class="secondary" id="quitGame">🏠 QUITTER LA PARTIE</button>
-</div>
-</div>
+</div></div>
 
-<div class="overlay hidden" id="shop">
-<div class="panel"><h1>🛍️ BOUTIQUE</h1><p>Choisis ton apparence parmi 100 couleurs.</p>
- <div class="pill">🪙 <span id="shopCoins">0</span> pièces</div>
- <div class="shopgrid" id="skins"></div>
+<div class="overlay hidden" id="shop"><div class="panel">
+ <h1>🛍️ BOUTIQUE</h1><p>Des apparences et des effets à débloquer.</p>
+ <div class="currencyline"><div class="currency coin">🪙 <span id="shopCoins">0</span></div><div class="currency gem">💎 <span id="shopGems">0</span></div></div>
+ <h2>Couleurs</h2><div class="shopgrid" id="skins"></div>
+ <div class="glowline"></div><h2>Objets spéciaux</h2><div id="specialShop"></div>
  <button class="secondary" id="shopClose">RETOUR</button>
 </div></div>
 
-<div class="overlay hidden" id="missions">
-<div class="panel"><h1>🎯 MISSIONS</h1><p>Complète les objectifs du jour.</p>
- <div id="missionList"></div><button class="secondary" id="missionClose">RETOUR</button>
+<div class="overlay hidden" id="missions"><div class="panel">
+ <h1>🎯 MISSIONS & QUÊTES</h1><p>Relève les défis pour gagner des pièces et des diamants.</p>
+ <div id="missionList"></div><div class="glowline"></div><h2>Quête hebdomadaire</h2><div id="weeklyQuest"></div>
+ <button class="secondary" id="missionClose">RETOUR</button>
 </div></div>
 
-<div class="overlay hidden" id="daily">
-<div class="panel"><h1>🎁 CADEAU QUOTIDIEN</h1><p>Une récompense t'attend chaque jour.</p>
- <div class="stats"><div class="stat">RÉCOMPENSE<b>🪙 30</b></div><div class="stat">SÉRIE<b id="streak">1 jour</b></div></div>
+<div class="overlay hidden" id="daily"><div class="panel">
+ <h1>🎁 CADEAU QUOTIDIEN</h1><p>Une petite récompense t'attend chaque jour.</p>
+ <div class="stats"><div class="stat">RÉCOMPENSE<b>🪙 5</b></div><div class="stat">SÉRIE<b id="streak">1 jour</b></div></div>
  <button id="claimDaily">RÉCUPÉRER MON CADEAU</button><button class="secondary" id="dailyClose">RETOUR</button>
 </div></div>
 
-<div class="overlay hidden" id="ranking">
-<div class="panel"><h1>🏆 CLASSEMENT MONDIAL</h1><p id="rankingSubtitle">Les meilleurs joueurs.</p>
+<div class="overlay hidden" id="ranking"><div class="panel">
+ <h1>🏆 CLASSEMENT MONDIAL</h1><p id="rankingSubtitle">Les meilleurs joueurs.</p>
  <div class="row" id="rankModes">
   <button data-rank="facile">FACILE</button><button data-rank="normal">NORMAL</button>
   <button data-rank="difficile">DIFFICILE</button><button data-rank="impossible">IMPOSSIBLE</button>
@@ -184,19 +181,20 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
  <button class="secondary" id="rankClose">RETOUR</button>
 </div></div>
 
-<div class="overlay hidden" id="achievements">
-<div class="panel"><h1>🏅 SUCCÈS</h1><p>Débloque des récompenses en jouant.</p>
+<div class="overlay hidden" id="achievements"><div class="panel">
+ <h1>🏅 SUCCÈS</h1><p>Débloque des récompenses en jouant.</p>
  <div class="stats"><div class="stat">PARTIES<b id="totalGames">0</b></div><div class="stat">PIÈCES GAGNÉES<b id="totalCollected">0</b></div></div>
  <div class="stats"><div class="stat">RECORD<b id="achievementBest">0</b></div><div class="stat">SUCCÈS<b id="achievementCount">0/5</b></div></div>
  <div class="stat">TEMPS DE JEU<b id="totalPlayTime">0 min</b></div>
  <div id="achievementList"></div><button class="secondary" id="achievementsClose">RETOUR</button>
 </div></div>
 
-<div class="overlay hidden" id="over">
-<div class="panel"><div class="tag">✦ RUN TERMINÉE ✦</div><h1>BIEN JOUÉ !</h1>
+<div class="overlay hidden" id="over"><div class="panel">
+ <div class="tag">✦ RUN TERMINÉE ✦</div><h1>BIEN JOUÉ !</h1>
  <p>Score : <b id="final">0</b><br>Pièces gagnées : <b id="earned">0</b></p>
  <div class="stats"><div class="stat">RECORD DU MODE<b id="bestEnd">0</b></div><div class="stat">TOTAL PIÈCES<b id="coinsEnd">0</b></div></div>
- <div class="stat">XP GAGNÉE<b id="xpEarned">0</b></div><p class="small" id="endDifficulty"></p>
+ <div class="stats"><div class="stat">DIAMANTS GAGNÉS<b id="gemsEarned">0</b></div><div class="stat">XP GAGNÉE<b id="xpEarned">0</b></div></div>
+ <p class="small" id="endDifficulty"></p>
  <button id="again">🚀 REJOUER</button><button class="secondary" id="homeBtn">MENU PRINCIPAL</button>
 </div></div>
 <div id="toast"></div>
@@ -210,13 +208,15 @@ const $=id=>document.getElementById(id);
 const canvas=$('game'),ctx=canvas.getContext('2d');
 function read(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch(e){return fallback}}
 function store(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}}
+
 const palette=['#ff6ba8','#49d9e8','#ffd166','#9b8cff','#7cf29a','#ff875e','#f4f4f4','#ff4f4f','#52a7ff','#d58cff','#f7a8c8','#a7e36d','#ffbf69','#62e0c1','#c4a1ff','#f06dff','#b6d7ff','#ffdf5d','#ff9e9e','#8be9fd'];
 const colors=Array.from({length:100},(_,i)=>i<20?palette[i]:`hsl(${(i*47)%360},85%,${48+(i%4)*9}%)`);
 const labels=['Rose','Cyan','Soleil','Violet','Menthe','Corail','Neige','Rouge','Bleu','Lilas','Bonbon','Citron','Pêche','Lagune','Lavande','Néon','Glace','Or','Pastel','Azur'];
 const names=Array.from({length:100},(_,i)=>i<20?labels[i]:'Couleur '+(i+1));
-const prices=Array.from({length:100},(_,i)=>i<2?0:Math.floor(15+i*8));
+const prices=Array.from({length:100},(_,i)=>i<2?0:Math.floor(250+i*45));
 
-let owned=read('cr3_owned',[0,1]),selected=read('cr3_skin',0),bank=read('cr3_coins',0),best=read('cr3_best',0);
+let owned=read('cr3_owned',[0,1]),selected=read('cr3_skin',0);
+let bank=read('cr3_coins',0),gems=read('cr45_gems',0),best=read('cr3_best',0);
 let bestByDifficulty=read('cr44_best_by_difficulty',{facile:0,normal:0,difficile:0,impossible:0});
 let sound=read('cr3_sound',true),ranks=read('cr3_ranks',[]);
 let daily=read('cr3_daily',{date:'',streak:0});
@@ -227,31 +227,38 @@ let levelData=read('cr43_levels',{level:1,xp:0});
 if(!levelData||typeof levelData!=='object')levelData={level:1,xp:0};
 let musicOn=read('cr43_musicOn',true),musicVolume=read('cr43_musicVolume',35)/100;
 let username=localStorage.getItem('cr_username')||'';
+let weekly=read('cr45_weekly',{week:'',progress:0,claimed:false});
 const difficulties={
- facile:{name:'Facile',unlock:1,speed:2.8,spawn:72,reward:1,score:1},
- normal:{name:'Normal',unlock:5,speed:3.5,spawn:58,reward:1.5,score:1},
- difficile:{name:'Difficile',unlock:15,speed:4.2,spawn:46,reward:2,score:1.2},
- impossible:{name:'Impossible',unlock:30,speed:4.9,spawn:37,reward:3,score:1.4}
+ facile:{name:'Facile',unlock:1,speed:2.8,spawn:94,reward:1,score:1},
+ normal:{name:'Normal',unlock:5,speed:3.5,spawn:76,reward:1.5,score:1},
+ difficile:{name:'Difficile',unlock:15,speed:4.2,spawn:61,reward:2,score:1.2},
+ impossible:{name:'Impossible',unlock:30,speed:4.9,spawn:48,reward:3,score:1.4}
 };
 let selectedDifficulty=read('cr44_difficulty','facile');
 if(!difficulties[selectedDifficulty])selectedDifficulty='facile';
 let rankingDifficulty='facile',currentStage=1;
-let w,h,dpr,player,obstacles,coins,particles,score,earned,frame,speed;
+let w,h,dpr,player,obstacles,coins,bullets,drones,particles;
+let score=0,earned=0,gemEarned=0,frame=0,speed=0;
 let running=false,paused=false,audioCtx=null,animationId=null;
 let gameStartedAt=0,sessionElapsed=0,multiplier=1,multTimer=0;
 let lastMusicStep=0,musicTimer=null,musicMode='menu';
 const today=()=>new Date().toLocaleDateString('en-CA');
+function weekCode(){const d=new Date();const first=new Date(d.getFullYear(),0,1);return d.getFullYear()+'-'+Math.floor(((d-first)/86400000+first.getDay()+6)/7)}
 function toast(message){const t=$('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
 function save(){
-store('cr3_owned',owned);store('cr3_skin',selected);store('cr3_coins',bank);store('cr3_best',best);
-store('cr3_sound',sound);store('cr3_ranks',ranks);store('cr3_daily',daily);store('cr3_missions',missionData);
-store('cr4_stats',stats);store('cr4_achievements',achievements);store('cr43_levels',levelData);
+store('cr3_owned',owned);store('cr3_skin',selected);store('cr3_coins',bank);store('cr45_gems',gems);
+store('cr3_best',best);store('cr3_sound',sound);store('cr3_ranks',ranks);
+store('cr3_daily',daily);store('cr3_missions',missionData);store('cr4_stats',stats);
+store('cr4_achievements',achievements);store('cr43_levels',levelData);
 store('cr43_musicOn',musicOn);store('cr43_musicVolume',musicVolume*100);
 store('cr44_best_by_difficulty',bestByDifficulty);store('cr44_difficulty',selectedDifficulty);
+store('cr45_weekly',weekly);
 }
 function refresh(){
-$('bestHome').textContent=best;$('coinsHome').textContent=bank;$('bestHud').textContent=bestByDifficulty[selectedDifficulty]||0;
-$('coinsHud').textContent=bank;$('shopCoins').textContent=bank;
+$('bestHome').textContent=best;$('coinsHome').textContent=bank;$('gemsHome').textContent=gems;
+$('bestHud').textContent=bestByDifficulty[selectedDifficulty]||0;
+$('coinsHud').textContent=bank;$('gemsHud').textContent=gems;
+$('shopCoins').textContent=bank;$('shopGems').textContent=gems;
 $('soundToggle').textContent=sound?'🔊 Effets sonores : ON':'🔇 Effets sonores : OFF';
 $('pauseSound').textContent=sound?'🔊 Effets sonores : ON':'🔇 Effets sonores : OFF';
 $('musicToggle').textContent=musicOn?'MUSIQUE : ON':'MUSIQUE : OFF';
@@ -260,6 +267,7 @@ $('volume').value=Math.round(musicVolume*100);
 $('homeLevel').textContent=levelData.level;$('homeXP').style.width=levelData.xp+'%';
 $('homeXPText').textContent=levelData.xp+' / 100 XP';
 $('profileLevel').textContent=levelData.level;$('profileGames').textContent=stats.games;$('profileBest').textContent=best;
+$('homeGames').textContent=stats.games;
 }
 function show(id){
 ['home','profile','difficulty','shop','missions','daily','ranking','over','pause','achievements'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
@@ -273,9 +281,7 @@ canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
 addEventListener('resize',resize);resize();
 
 /* Audio */
-function getAudio(){
-try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}catch(e){return null}
-}
+function getAudio(){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}catch(e){return null}}
 function beep(freq=520,duration=.07){
 if(!sound)return;const ac=getAudio();if(!ac)return;
 try{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.045,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+duration);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+duration)}catch(e){}
@@ -317,7 +323,8 @@ card.append(title,info,btn);list.append(card);
 }
 function openDifficulty(){renderDifficulties();show('difficulty')}
 function reset(){
-player={x:w/2,y:h*.78,r:13};obstacles=[];coins=[];particles=[];score=0;earned=0;frame=0;
+player={x:w/2,y:h*.78,r:13};obstacles=[];coins=[];bullets=[];drones=[];particles=[];
+score=0;earned=0;gemEarned=0;frame=0;
 speed=difficulties[selectedDifficulty].speed;currentStage=1;multiplier=1;multTimer=0;
 $('score').textContent='0';refresh();
 }
@@ -344,17 +351,80 @@ running=false;paused=false;if(animationId!==null)cancelAnimationFrame(animationI
 stats.playMs+=sessionElapsed;save();refresh();show('home');
 }
 
-/* Succès */
+/* Effets */
+function circle(x,y,r,color){
+ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+}
+function burst(x,y,color){
+for(let i=0;i<14;i++){const angle=Math.random()*Math.PI*2,force=1+Math.random()*3;
+particles.push({x,y,vx:Math.cos(angle)*force,vy:Math.sin(angle)*force,life:1,color})}
+}
+function updateParticles(){
+particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life-=.035;ctx.globalAlpha=Math.max(0,p.life);circle(p.x,p.y,3,p.color)});
+ctx.globalAlpha=1;particles=particles.filter(p=>p.life>0);
+}
+
+/* Apparition des obstacles, pièces et drones */
+function spawn(){
+const x=22+Math.random()*(w-44),size=24+Math.random()*22;
+obstacles.push({x,y:-35,size,vy:speed,hue:Math.random()<.5?330:190});
+/* Les pièces sont volontairement moins fréquentes. */
+if(Math.random()<.24){
+const roll=Math.random();
+const value=roll<.82?1:roll<.97?2:5;
+coins.push({x:Math.max(15,Math.min(w-15,x+(Math.random()-.5)*115)),y:-100,r:value===5?13:value===2?10:8,vy:speed,value});
+}
+/* Un drone apparaît de temps en temps. */
+if(frame>150&&Math.random()<.018){
+drones.push({x:30+Math.random()*(w-60),y:-35,hp:1,shot:45+Math.random()*50,phase:Math.random()*6});
+}
+}
+function drawBackground(){
+ctx.fillStyle='rgba(255,255,255,.025)';
+for(let i=0;i<8;i++){
+const x=(i*w/8+frame*.12)%w;
+ctx.fillRect(x,0,1,h);
+}
+ctx.strokeStyle='#45e7ff16';ctx.lineWidth=1;
+for(let y=(frame*.8)%42;y<h;y+=42){
+ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();
+}
+for(let i=0;i<35;i++)circle((i*83+frame*.25)%w,(i*137+frame*.7)%h,1,'#ffffff25');
+}
+function drawDrone(d){
+ctx.save();ctx.translate(d.x,d.y);
+ctx.shadowBlur=22;ctx.shadowColor='#ff4fa3';
+ctx.fillStyle='#ff4fa3';
+ctx.beginPath();ctx.moveTo(0,14);ctx.lineTo(-19,-8);ctx.lineTo(-8,-13);ctx.lineTo(0,-7);ctx.lineTo(8,-13);ctx.lineTo(19,-8);ctx.closePath();ctx.fill();
+ctx.fillStyle='#fff';circle(0,-2,3,'#fff');ctx.restore();
+}
+function shoot(d){
+const dx=player.x-d.x,dy=player.y-d.y,len=Math.max(1,Math.hypot(dx,dy));
+/* Certains tirs reprennent la couleur du joueur : ils sont récupérables. */
+const friendly=Math.random()<.22;
+bullets.push({x:d.x,y:d.y+9,vx:dx/len*(friendly?2.3:2.1),vy:dy/len*(friendly?2.3:2.1),r:6,color:friendly?(colors[selected]||'#45e7ff'):'#ff4fa3',friendly});
+}
+function drawBullet(b){
+ctx.save();ctx.shadowBlur=18;ctx.shadowColor=b.color;
+circle(b.x,b.y,b.r,b.color);circle(b.x-1,b.y-1,2,'#ffffff');ctx.restore();
+}
+
+/* Succès et diamants */
 const achievementDefs=[
-{id:'first',name:'Première partie',desc:'Terminer ta première partie',reward:20},
-{id:'score100',name:'Centenaire',desc:'Atteindre 100 points',reward:50},
-{id:'collector',name:'Collectionneur',desc:'Récolter 50 pièces au total',reward:75},
-{id:'games10',name:'Accro du jeu',desc:'Terminer 10 parties',reward:100},
-{id:'legend',name:'Légende',desc:'Atteindre 250 points',reward:200}
+{id:'first',name:'Première partie',desc:'Terminer ta première partie',reward:20,gems:0},
+{id:'score100',name:'Centenaire',desc:'Atteindre 100 points',reward:50,gems:1},
+{id:'collector',name:'Collectionneur',desc:'Récolter 50 pièces au total',reward:75,gems:2},
+{id:'games10',name:'Accro du jeu',desc:'Terminer 10 parties',reward:100,gems:2},
+{id:'legend',name:'Légende',desc:'Atteindre 250 points',reward:200,gems:5}
 ];
 function checkAchievements(points){
 const checks={first:stats.games>=1,score100:points>=100,collector:stats.totalCoins>=50,games10:stats.games>=10,legend:points>=250};
-achievementDefs.forEach(a=>{if(checks[a.id]&&!achievements.includes(a.id)){achievements.push(a.id);bank+=a.reward;toast('Succès débloqué : '+a.name+' !')}});save();
+achievementDefs.forEach(a=>{
+if(checks[a.id]&&!achievements.includes(a.id)){
+achievements.push(a.id);bank+=a.reward;gems+=a.gems;
+toast('Succès : '+a.name+' ! +'+a.reward+' pièces'+(a.gems?' · +'+a.gems+' 💎':''));
+}
+});save();
 }
 function renderAchievements(){
 $('totalGames').textContent=stats.games;$('totalCollected').textContent=stats.totalCoins;$('achievementBest').textContent=best;
@@ -364,7 +434,7 @@ $('totalPlayTime').textContent=hours>0?hours+' h '+minutes+' min':minutes+' min'
 achievementDefs.forEach(a=>{
 const unlocked=achievements.includes(a.id),box=document.createElement('div');box.className='mission';
 const title=document.createElement('b');title.textContent=(unlocked?'🏆 ':'🔒 ')+a.name;
-const desc=document.createElement('div');desc.className='small';desc.textContent=a.desc+' · Récompense : '+a.reward+' pièces';
+const desc=document.createElement('div');desc.className='small';desc.textContent=a.desc+' · '+a.reward+' pièces'+(a.gems?' + '+a.gems+' diamants':'');
 const status=document.createElement('div');status.className='tag';status.textContent=unlocked?'SUCCÈS DÉBLOQUÉ':'À DÉBLOQUER';
 box.append(title,desc,status);$('achievementList').append(box);
 });
@@ -381,79 +451,11 @@ else{levelData.xp+=gained;gained=0}
 if(levelData.level>=100)levelData.xp=0;save();refresh();
 }
 
-/* Fin de partie */
-function endGame(){
-if(!running)return;running=false;paused=false;animationId=null;stopMusic();
-const points=Math.floor(score/5),mode=difficulties[selectedDifficulty];
-const reward=Math.floor(earned*mode.reward),xpGain=Math.floor((points+earned*5)*mode.reward);
-if(points>(bestByDifficulty[selectedDifficulty]||0))bestByDifficulty[selectedDifficulty]=points;
-if(points>best)best=points;
-bank+=reward;stats.games++;stats.totalCoins+=reward;stats.playMs+=sessionElapsed+(Date.now()-gameStartedAt);
-checkDaily();missionData.progress[0]+=points;missionData.progress[1]+=earned;missionData.progress[2]++;
-checkAchievements(points);addXP(xpGain);save();refresh();renderMissions();
-$('final').textContent=points;$('earned').textContent=reward;$('bestEnd').textContent=bestByDifficulty[selectedDifficulty];
-$('coinsEnd').textContent=bank;$('xpEarned').textContent=xpGain;$('endDifficulty').textContent='Mode '+mode.name+' · Récompense x'+mode.reward;
-if(window.saveColorRushScore)window.saveColorRushScore(points,selectedDifficulty);
-show('over');
-}
-function getStage(points){if(points<30)return 1;if(points<70)return 2;if(points<120)return 3;if(points<180)return 4;if(points<250)return 5;return 6}
-function spawn(){
-const x=22+Math.random()*(w-44),size=24+Math.random()*22;
-obstacles.push({x,y:-35,size,vy:speed,hue:Math.random()<.5?330:190});
-if(Math.random()<.82)coins.push({x:Math.max(15,Math.min(w-15,x+(Math.random()-.5)*115)),y:-100,r:8,vy:speed});
-}
-function circle(x,y,r,color){
-ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
-}
-function burst(x,y,color){
-for(let i=0;i<14;i++){const angle=Math.random()*Math.PI*2,force=1+Math.random()*3;
-particles.push({x,y,vx:Math.cos(angle)*force,vy:Math.sin(angle)*force,life:1,color})}
-}
-function updateParticles(){
-particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life-=.035;ctx.globalAlpha=Math.max(0,p.life);circle(p.x,p.y,3,p.color)});
-ctx.globalAlpha=1;particles=particles.filter(p=>p.life>0);
-}
-function loop(){
-if(!running||paused)return;frame++;
-if(multTimer>0){multTimer--;if(multTimer===0)multiplier=1}
-const mode=difficulties[selectedDifficulty],pointsNow=Math.floor(score/5);
-currentStage=getStage(pointsNow);
-const speedStages=[1,1.12,1.25,1.4,1.58,1.78],spawnStages=[1,.91,.82,.73,.64,.56];
-speed=mode.speed*speedStages[currentStage-1];
-ctx.clearRect(0,0,w,h);
-for(let i=0;i<34;i++){circle((i*83+frame*.25)%w,(i*137+frame*.7)%h,1,'#ffffff25')}
-const spawnInterval=Math.max(13,Math.floor(mode.spawn*spawnStages[currentStage-1]));
-if(frame%spawnInterval===0)spawn();
-for(const o of obstacles){
-o.y+=o.vy;ctx.save();ctx.translate(o.x,o.y);ctx.rotate(Math.sin(frame/18+o.x)*.12);
-ctx.fillStyle=o.hue===330?'#ff5b9a':'#49d9e8';ctx.shadowBlur=22;ctx.shadowColor=ctx.fillStyle;
-ctx.beginPath();ctx.roundRect(-o.size/2,-o.size/2,o.size,o.size,8);ctx.fill();ctx.restore();
-if(Math.hypot(player.x-o.x,player.y-o.y)<player.r+o.size*.42){beep(140,.18);endGame();return}
-}
-obstacles=obstacles.filter(o=>o.y<h+50);
-for(const c of coins){
-c.y+=c.vy;ctx.save();ctx.shadowBlur=16;ctx.shadowColor='#ffd166';circle(c.x,c.y,c.r+3,'#ffca55');circle(c.x,c.y,c.r,'#fff0a6');ctx.restore();
-if(Math.hypot(player.x-c.x,player.y-c.y)<player.r+c.r+3){
-c.taken=true;earned++;multiplier=Math.min(5,multiplier+1);multTimer=300;burst(c.x,c.y,'#ffcf65');
-$('coinsHud').textContent=bank+Math.floor(earned*mode.reward);$('multHud').textContent=multiplier;beep(760,.05);
-}
-}
-coins=coins.filter(c=>c.y<h+20&&!c.taken);updateParticles();
-const color=colors[selected]||colors[0];
-ctx.save();ctx.shadowBlur=25;ctx.shadowColor=color;circle(player.x,player.y,24,color+'35');circle(player.x,player.y,14,color);ctx.restore();
-circle(player.x-4,player.y-4,4,'#ffffffdd');
-score+=multiplier*mode.score;$('score').textContent=Math.floor(score/5);$('multHud').textContent=multiplier;
-ctx.fillStyle='#ffffff88';ctx.font='bold 12px system-ui';ctx.textAlign='center';
-ctx.fillText(mode.name.toUpperCase()+' · ÉTAPE '+currentStage,w/2,h-48);
-ctx.fillText('GLISSE POUR BOUGER',w/2,h-28);
-animationId=requestAnimationFrame(loop);
-}
-
-/* Missions quotidiennes */
+/* Missions quotidiennes et quête hebdomadaire */
 const missionDefs=[
-{name:'Survis et marque 150 points',goal:150,reward:25},
-{name:'Récupère 10 pièces',goal:10,reward:30},
-{name:'Joue 2 parties',goal:2,reward:20}
+{name:'Survis et marque 150 points',goal:150,reward:25,gems:0},
+{name:'Récupère 10 pièces',goal:10,reward:30,gems:0},
+{name:'Joue 2 parties',goal:2,reward:20,gems:1}
 ];
 function checkDaily(){
 const date=today();
@@ -461,31 +463,56 @@ if(missionData.date!==date)missionData={date,claimed:[],progress:[0,0,0]};
 if(!Array.isArray(missionData.claimed))missionData.claimed=[];
 if(!Array.isArray(missionData.progress))missionData.progress=[0,0,0];
 }
+function checkWeekly(){
+const wk=weekCode();
+if(weekly.week!==wk)weekly={week:wk,progress:0,claimed:false};
+}
 function renderMissions(){
-checkDaily();$('missionList').innerHTML='';
+checkDaily();checkWeekly();$('missionList').innerHTML='';
 missionDefs.forEach((m,i)=>{
 const progress=Math.min(missionData.progress[i]||0,m.goal),done=progress>=m.goal,claimed=missionData.claimed.includes(i);
 const box=document.createElement('div');box.className='mission';
 const title=document.createElement('b');title.textContent=m.name;
-const info=document.createElement('div');info.className='small';info.textContent=progress+' / '+m.goal+' · Récompense : '+m.reward+' pièces';
+const info=document.createElement('div');info.className='small';info.textContent=progress+' / '+m.goal+' · '+m.reward+' pièces'+(m.gems?' + '+m.gems+' 💎':'');
 const bar=document.createElement('div');bar.className='progress';const fill=document.createElement('span');fill.style.width=(progress/m.goal*100)+'%';bar.append(fill);
-const btn=document.createElement('button');btn.textContent=claimed?'RÉCOMPENSE RÉCUPÉRÉE':done?'RÉCUPÉRER +'+m.reward+' 🪙':'EN COURS';btn.disabled=!done||claimed;
-btn.onclick=()=>{if(done&&!claimed){bank+=m.reward;missionData.claimed.push(i);save();refresh();renderMissions();beep(700)}};
+const btn=document.createElement('button');btn.textContent=claimed?'RÉCOMPENSE RÉCUPÉRÉE':done?'RÉCUPÉRER LA RÉCOMPENSE':'EN COURS';btn.disabled=!done||claimed;
+btn.onclick=()=>{if(done&&!claimed){bank+=m.reward;gems+=m.gems;missionData.claimed.push(i);save();refresh();renderMissions();beep(700);toast('Récompense récupérée !')}};
 box.append(title,info,bar,btn);$('missionList').append(box);
 });
+const q=$('weeklyQuest');q.innerHTML='';
+const done=weekly.progress>=5,box=document.createElement('div');box.className='mission';
+const title=document.createElement('b');title.textContent='Survis à 5 parties cette semaine';
+const info=document.createElement('div');info.className='small';info.textContent=Math.min(weekly.progress,5)+' / 5 parties · Récompense : 5 diamants';
+const bar=document.createElement('div');bar.className='progress';const fill=document.createElement('span');fill.style.width=(Math.min(weekly.progress,5)/5*100)+'%';bar.append(fill);
+const btn=document.createElement('button');btn.textContent=weekly.claimed?'QUÊTE TERMINÉE':done?'RÉCUPÉRER 5 💎':'EN COURS';btn.disabled=!done||weekly.claimed;
+btn.onclick=()=>{if(done&&!weekly.claimed){gems+=5;weekly.claimed=true;save();refresh();renderMissions();toast('+5 diamants !')}};
+box.append(title,info,bar,btn);q.append(box);
 }
 function renderDaily(){
 const available=daily.date!==today();$('streak').textContent=(daily.streak||0)+' jours';
-$('claimDaily').disabled=!available;$('claimDaily').textContent=available?'RÉCUPÉRER 30 🪙':'CADEAU DÉJÀ RÉCUPÉRÉ';
+$('claimDaily').disabled=!available;$('claimDaily').textContent=available?'RÉCUPÉRER 5 🪙':'CADEAU DÉJÀ RÉCUPÉRÉ';
 }
 $('claimDaily').onclick=()=>{
 if(daily.date===today())return;
 const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
 const y=yesterday.toLocaleDateString('en-CA');daily.streak=daily.date===y?(daily.streak||0)+1:1;
-daily.date=today();bank+=30;save();refresh();renderDaily();beep(850);
+daily.date=today();bank+=5;save();refresh();renderDaily();beep(850);
 };
 
 /* Boutique */
+const specialItems=[
+{id:'trail',name:'Traînée laser cyan',price:2500,currency:'coin',desc:'Un effet visuel spécial'},
+{id:'aura',name:'Aura violette',price:12,currency:'gem',desc:'Une aura lumineuse rare'},
+{id:'legendship',name:'Vaisseau légendaire',price:45,currency:'gem',desc:'Apparence exclusive'}
+];
+let specialOwned=read('cr45_special_owned',[]);
+function buySpecial(id){
+const item=specialItems.find(x=>x.id===id);if(!item||specialOwned.includes(id))return;
+if(item.currency==='coin'&&bank>=item.price){bank-=item.price}
+else if(item.currency==='gem'&&gems>=item.price){gems-=item.price}
+else{toast('Tu n’as pas assez de monnaie !');return}
+specialOwned.push(id);store('cr45_special_owned',specialOwned);save();renderShop();beep(700);toast('Objet débloqué !');
+}
 function renderShop(){
 refresh();$('skins').innerHTML='';
 colors.forEach((c,i)=>{
@@ -497,6 +524,18 @@ btn.textContent=selected===i?'ÉQUIPÉ':has?'CHOISIR':prices[i]+' 🪙';
 btn.disabled=selected===i||(!has&&bank<prices[i]);
 btn.onclick=()=>{if(!owned.includes(i)){bank-=prices[i];owned.push(i)}selected=i;save();renderShop();beep(600)};
 item.append(dot,label,btn);$('skins').append(item);
+});
+$('specialShop').innerHTML='';
+specialItems.forEach(item=>{
+const row=document.createElement('div');row.className='shopitem';
+const info=document.createElement('div');
+const title=document.createElement('b');title.textContent=item.name;
+const desc=document.createElement('div');desc.className='small';desc.textContent=item.desc;
+info.append(title,desc);
+const btn=document.createElement('button');const has=specialOwned.includes(item.id);
+btn.textContent=has?'DÉBLOQUÉ':item.price+(item.currency==='gem'?' 💎':' 🪙');
+btn.disabled=has||(item.currency==='gem'?gems<item.price:bank<item.price);
+btn.onclick=()=>buySpecial(item.id);row.append(info,btn);$('specialShop').append(row);
 });
 }
 
@@ -524,14 +563,102 @@ const right=document.createElement('b');right.textContent=item.score+' points';r
 }
 
 /* Profil */
-$('profileOpen').onclick=()=>{
-$('profileName').value=username;refresh();show('profile');
-};
+$('profileOpen').onclick=()=>{$('profileName').value=username;refresh();show('profile')};
 $('saveProfile').onclick=()=>{
 const value=$('profileName').value.trim().slice(0,20);
 if(!value){toast('Choisis un pseudo valide');return}
 username=value;localStorage.setItem('cr_username',username);toast('Pseudo enregistré !');beep(650);
 };
+
+/* Fin de partie */
+function endGame(){
+if(!running)return;running=false;paused=false;animationId=null;stopMusic();
+const points=Math.floor(score/5),mode=difficulties[selectedDifficulty];
+const reward=Math.floor(earned*mode.reward),xpGain=Math.floor((points+earned*5)*mode.reward);
+if(points>(bestByDifficulty[selectedDifficulty]||0))bestByDifficulty[selectedDifficulty]=points;
+if(points>best)best=points;
+bank+=reward;stats.games++;stats.totalCoins+=reward;stats.playMs+=sessionElapsed+(Date.now()-gameStartedAt);
+checkDaily();checkWeekly();
+missionData.progress[0]+=points;missionData.progress[1]+=earned;missionData.progress[2]++;
+weekly.progress++;
+checkAchievements(points);addXP(xpGain);save();refresh();renderMissions();
+$('final').textContent=points;$('earned').textContent=reward;
+$('bestEnd').textContent=bestByDifficulty[selectedDifficulty];$('coinsEnd').textContent=bank;
+$('gemsEarned').textContent=gemEarned;$('xpEarned').textContent=xpGain;
+$('endDifficulty').textContent='Mode '+mode.name+' · Récompense x'+mode.reward;
+if(window.saveColorRushScore)window.saveColorRushScore(points,selectedDifficulty);
+show('over');
+}
+function getStage(points){if(points<30)return 1;if(points<70)return 2;if(points<120)return 3;if(points<180)return 4;if(points<250)return 5;return 6}
+
+/* Boucle principale */
+function loop(){
+if(!running||paused)return;frame++;
+if(multTimer>0){multTimer--;if(multTimer===0)multiplier=1}
+const mode=difficulties[selectedDifficulty],pointsNow=Math.floor(score/5);
+currentStage=getStage(pointsNow);
+const speedStages=[1,1.12,1.25,1.4,1.58,1.78],spawnStages=[1,.91,.82,.73,.64,.56];
+speed=mode.speed*speedStages[currentStage-1];
+ctx.clearRect(0,0,w,h);drawBackground();
+const spawnInterval=Math.max(18,Math.floor(mode.spawn*spawnStages[currentStage-1]));
+if(frame%spawnInterval===0)spawn();
+
+/* Obstacles */
+for(const o of obstacles){
+o.y+=o.vy;ctx.save();ctx.translate(o.x,o.y);ctx.rotate(Math.sin(frame/18+o.x)*.12);
+ctx.fillStyle=o.hue===330?'#ff5b9a':'#49d9e8';ctx.shadowBlur=22;ctx.shadowColor=ctx.fillStyle;
+ctx.beginPath();ctx.roundRect(-o.size/2,-o.size/2,o.size,o.size,8);ctx.fill();ctx.restore();
+if(Math.hypot(player.x-o.x,player.y-o.y)<player.r+o.size*.42){beep(140,.18);endGame();return}
+}
+obstacles=obstacles.filter(o=>o.y<h+50);
+
+/* Drones et tirs */
+for(const d of drones){
+d.y+=.45;d.x+=Math.sin(frame/35+d.phase)*.7;d.shot--;
+drawDrone(d);
+if(d.shot<=0){shoot(d);d.shot=75+Math.random()*45}
+}
+drones=drones.filter(d=>d.y<h*.65);
+for(const b of bullets){
+b.x+=b.vx;b.y+=b.vy;drawBullet(b);
+if(Math.hypot(player.x-b.x,player.y-b.y)<player.r+b.r){
+if(b.friendly){
+b.taken=true;earned++;multiplier=Math.min(5,multiplier+1);multTimer=300;
+burst(b.x,b.y,'#45e7ff');beep(850,.06);toast('Tir récupéré : +1 pièce !');
+}else{
+beep(140,.18);endGame();return;
+}
+}
+}
+bullets=bullets.filter(b=>!b.taken&&b.y<h+30&&b.x>-30&&b.x<w+30);
+
+/* Pièces */
+for(const c of coins){
+c.y+=c.vy;ctx.save();ctx.shadowBlur=18;ctx.shadowColor=c.value===5?'#ffb52e':c.value===2?'#b68cff':'#ffd166';
+circle(c.x,c.y,c.r+3,c.value===5?'#ffb52e':c.value===2?'#a77cff':'#ffca55');
+circle(c.x,c.y,c.r,c.value===5?'#fff0a6':c.value===2?'#e7d8ff':'#fff0a6');
+ctx.restore();
+if(Math.hypot(player.x-c.x,player.y-c.y)<player.r+c.r+3){
+c.taken=true;earned+=c.value;multiplier=Math.min(5,multiplier+1);multTimer=300;
+burst(c.x,c.y,c.value===5?'#ffd166':c.value===2?'#bd9cff':'#ffcf65');
+$('coinsHud').textContent=bank+Math.floor(earned*mode.reward);$('multHud').textContent=multiplier;beep(760,.05);
+}
+}
+coins=coins.filter(c=>c.y<h+20&&!c.taken);
+updateParticles();
+
+/* Joueur */
+const color=colors[selected]||colors[0];
+ctx.save();ctx.shadowBlur=28;ctx.shadowColor=color;
+circle(player.x,player.y,25,color+'35');circle(player.x,player.y,14,color);ctx.restore();
+circle(player.x-4,player.y-4,4,'#ffffffdd');
+score+=multiplier*mode.score;
+$('score').textContent=Math.floor(score/5);$('multHud').textContent=multiplier;
+ctx.fillStyle='#ffffffaa';ctx.font='bold 12px system-ui';ctx.textAlign='center';
+ctx.fillText(mode.name.toUpperCase()+' · ÉTAPE '+currentStage,w/2,h-48);
+ctx.fillText('DRONES : ÉVITE LES TIRS ROSES · RÉCUPÈRE LES TIRS DE TA COULEUR',w/2,h-28);
+animationId=requestAnimationFrame(loop);
+}
 
 /* Navigation */
 $('play').onclick=openDifficulty;$('again').onclick=openDifficulty;$('difficultyBack').onclick=()=>show('home');
@@ -557,7 +684,7 @@ if(e.key==='Escape'){if(running&&!paused)pauseGame();else if(running&&paused)res
 document.addEventListener('visibilitychange',()=>{
 if(document.hidden&&running&&!paused)pauseGame();
 });
-checkDaily();refresh();renderDaily();show('home');
+checkDaily();checkWeekly();refresh();renderDaily();show('home');
 })();
 </script>
 
