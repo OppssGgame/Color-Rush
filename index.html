@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080b1c">
-<title>Color Rush V8.5 – Neon Evolution</title>
+<title>Color Rush V9.7 – Ultimate Edition</title>
 <style>
 :root{--bg:#080b1c;--panel:#111832;--pink:#ff4fa3;--cyan:#45e7ff;--purple:#9b70ff;--gold:#ffd166;--text:#f7f8ff;--muted:#aab4d6}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;touch-action:none}
@@ -60,6 +60,24 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 .premium-row{border-color:#ffd16666;background:linear-gradient(110deg,#ffd16612,#ffffff08)}
 
 
+
+/* V9.7 ULTIMATE EDITION */
+.ultimate-launch{border:1px solid #45e7ff55!important;background:linear-gradient(110deg,#0b759c,#7445c8,#b42d78)!important;box-shadow:0 0 24px #45e7ff22!important}
+.ultimate-card{padding:13px;margin:9px 0;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(120deg,#ffffff12,#ffffff05);text-align:left}
+.ultimate-card b{display:block;margin-bottom:5px}
+.ultimate-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.ultimate-stat{padding:10px 6px;border:1px solid #ffffff18;border-radius:13px;background:#ffffff0b;font-size:10px;color:#aab4d6}
+.ultimate-stat strong{display:block;color:#fff;font-size:18px;margin-top:4px}
+.ultimate-progress{height:9px;border-radius:20px;background:#ffffff18;overflow:hidden;margin:8px 0}
+.ultimate-progress span{display:block;height:100%;background:linear-gradient(90deg,#ff4fa3,#9b70ff,#45e7ff)}
+.ultimate-chip{display:inline-block;padding:6px 9px;margin:3px;border-radius:99px;background:#ffffff10;border:1px solid #ffffff20;font-size:10px}
+.ultimate-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;margin:7px 0;border-radius:13px;background:#ffffff0b;border:1px solid #ffffff16;text-align:left;font-size:11px}
+.ultimate-item button{width:105px;flex-shrink:0;padding:8px;margin:0;font-size:9px}
+.ultimate-muted{font-size:10px;color:#aab4d6;line-height:1.45}
+.ultimate-highlight{color:#45e7ff;font-weight:900}
+.ultimate-nav{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ultimate-nav button{margin:0}
+
 </style>
 </head>
 <body><div id="wrap">
@@ -68,18 +86,17 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 <div id="rivalView"><b>ADVERSAIRE EN DIRECT</b><canvas id="rivalCanvas" width="256" height="156"></canvas><div id="rivalMeta">En attente…</div></div>
 
 <div class="overlay" id="home"><div class="panel">
-<div class="tag">✦ NEON UNIVERSE · SAISON 1 · V8.6 ✦</div><div class="brand">COLOR<span>RUSH</span></div>
+<div class="tag">✦ NEON UNIVERSE · ULTIMATE EDITION · V9.7 ✦</div><div class="brand">COLOR<span>RUSH</span></div>
 <p>Esquive. Survis. Deviens une légende.</p>
 <div class="hero"><div class="hero-orb" id="homeOrb"></div><div class="pill" id="homeIdentity">NOUVEAU JOUEUR</div><div class="small" style="margin-top:7px">NIVEAU <b id="homeLevel">1</b> · <span id="homeXPText">0 / 100 XP</span></div><div class="levelbar"><span id="homeXP" style="width:0%"></span></div><div class="small" id="homeSeasonInfo">SAISON · PALIER 1</div></div>
 <div class="currencyline"><div class="currency coin">🪙 <span id="coinsHome">0</span></div><div class="currency gem">💎 <span id="gemsHome">0</span></div></div>
 <div class="stats"><div class="stat">RECORD<b id="bestHome">0</b></div><div class="stat">PARTIES<b id="homeGames">0</b></div><div class="stat">SKINS<b id="skinCount">2/100</b></div></div>
 <button id="play">🚀 JOUER MAINTENANT</button>
-<div class="menu-grid"><button class="secondary" id="profileOpen">👤 PROFIL</button><button class="cyanbtn" id="friendsOpen">👥 AMIS</button><button class="secondary" id="shopOpen">🛍️ BOUTIQUE</button><button class="goldbtn" id="storeOpen">💎 NEON STORE</button><button class="secondary" id="missionOpen">🎯 MISSIONS</button><button class="secondary" id="dailyOpen">🎁 CADEAU</button><button class="secondary" id="rankOpen">🏆 CLASSEMENT</button><button class="cyanbtn" id="duelHistoryOpen">⚔️ HISTORIQUE 1v1</button><button class="goldbtn" id="duelRanksOpen">🌍 RANG 1v1</button><button class="secondary" id="achievementsOpen">🏅 SUCCÈS</button><button class="secondary" id="seasonOpen">🌠 SAISON</button><button class="goldbtn" id="eventsOpen">⚡ ÉVÉNEMENTS LIVE</button></div>
+<div class="menu-grid"><button class="secondary" id="profileOpen">👤 PROFIL</button><button class="cyanbtn" id="friendsOpen">👥 AMIS</button><button class="secondary" id="shopOpen">🛍️ BOUTIQUE</button><button class="goldbtn" id="storeOpen">💎 NEON STORE</button><button class="secondary" id="missionOpen">🎯 MISSIONS</button><button class="secondary" id="dailyOpen">🎁 CADEAU</button><button class="secondary" id="rankOpen">🏆 CLASSEMENT</button><button class="cyanbtn" id="duelHistoryOpen">⚔️ HISTORIQUE 1v1</button><button class="goldbtn" id="duelRanksOpen">🌍 RANG 1v1</button><button class="secondary" id="achievementsOpen">🏅 SUCCÈS</button><button class="secondary" id="seasonOpen">🌠 SAISON</button></div>
 <div class="glowline"></div><div class="musicbox"><div class="musicline"><b>🎵 Musique arcade</b><button class="secondary" id="musicToggle">MUSIQUE : ON</button></div><label class="small" for="volume">Volume</label><input id="volume" type="range" min="0" max="100" value="35"></div>
 <button class="secondary" id="soundToggle">🔊 Effets sonores : ON</button><p class="small">Glisse ton doigt pour déplacer le noyau. Évite les vaisseaux et récupère les tirs cyan !</p>
 </div></div>
 
-<div class="overlay hidden" id="events"><div class="panel"><div class="tag">✦ COLOR RUSH · LIVE EVENTS ✦</div><h1>⚡ ÉVÉNEMENTS</h1><div class="store-hero"><div class="tag">ÉVÉNEMENT ACTIF</div><h2>🌌 CYBER NEON : RÉVEIL</h2><p class="small">Un défi temporaire pour tous les joueurs. Termine les objectifs avant la fin du compte à rebours !</p><div class="stats"><div class="stat">TEMPS RESTANT<b id="eventCountdown">14 j</b></div><div class="stat">RÉCOMPENSE<b>💎 +2</b></div></div></div><div id="eventObjectives"></div><div class="glowline"></div><h2>🏅 Classement de l'événement</h2><div id="eventLeaderboard"></div><div class="locked-note">Ce classement est enregistré uniquement sur cet appareil pour le moment. Le classement mondial et les défis communautaires partagés nécessitent une connexion Supabase dédiée.</div><h2>🗓️ À VENIR</h2><div class="mission"><b>🌠 GALAXY RUSH</b><div class="small">Prochain thème · bientôt disponible</div></div><div class="mission"><b>🎃 SHADOW NIGHT</b><div class="small">Événement saisonnier · à venir</div></div><button class="secondary" id="eventsClose">RETOUR</button></div></div>
 <div class="overlay hidden" id="profile"><div class="panel"><h1>👤 MON PROFIL</h1><div class="profile-avatar" id="profileAvatar">⚡</div><div class="pill" id="profileTitle">RECRUE NEON</div><input id="profileName" type="text" maxlength="20" placeholder="Ton pseudo"><div class="row" id="avatarChoices"></div><button id="saveProfile">ENREGISTRER</button><div class="stats"><div class="stat">NIVEAU<b id="profileLevel">1</b></div><div class="stat">PARTIES<b id="profileGames">0</b></div><div class="stat">RECORD<b id="profileBest">0</b></div></div><div class="pill" id="profileBadge">✨ BADGE : RECRUE</div><div class="stats"><div class="stat">PIÈCES GAGNÉES<b id="profileCoins">0</b></div><div class="stat">SKINS<b id="profileSkins">2</b></div><div class="stat">CAMPAGNE<b id="profileCampaign">0 / 500</b></div></div><div class="small" id="profilePlayTime">Temps de jeu : 0 min</div><button class="secondary" id="profileClose">RETOUR</button></div></div>
 <div class="overlay hidden" id="friends"><div class="panel">
 <div class="tag">✦ NEON SOCIAL · V8.1 ✦</div><h1>👥 MES AMIS</h1>
@@ -127,7 +144,7 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 <div class="overlay hidden" id="over"><div class="panel"><div class="tag">✦ RUN TERMINÉE ✦</div><h1>BIEN JOUÉ !</h1><p>Score : <b id="final">0</b><br>Pièces gagnées : <b id="earned">0</b></p><div class="stats"><div class="stat">RECORD DU MODE<b id="bestEnd">0</b></div><div class="stat">TOTAL PIÈCES<b id="coinsEnd">0</b></div></div><div class="stats"><div class="stat">DIAMANTS GAGNÉS<b id="gemsEarned">0</b></div><div class="stat">XP GAGNÉE<b id="xpEarned">0</b></div></div><p class="small" id="endDifficulty"></p><div id="duelProResult" class="hidden"></div><button id="again">🚀 REJOUER</button><button class="secondary" id="homeBtn">MENU PRINCIPAL</button></div></div>
 
 <div class="overlay hidden" id="modes"><div class="panel">
-<div class="tag">✦ NEON UNIVERSE · V8.1 ✦</div><h1>CHOISIS TON UNIVERS</h1>
+<div class="tag">✦ NEON UNIVERSE · V9.7 ULTIMATE EDITION ✦</div><h1>CHOISIS TON UNIVERS</h1>
 <p>Solo, campagne de 500 niveaux et duels en ligne : trois façons de devenir une légende.</p>
 <div class="mode-grid">
 <div class="mode-card"><b>🎮 MODE SOLO</b><span>Survis le plus longtemps possible. 4 difficultés et ton meilleur score.</span><button id="modeSolo">JOUER EN SOLO</button></div>
@@ -160,6 +177,83 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 
 <div class="overlay hidden" id="duelHistory"><div class="panel"><div class="tag">✦ NEON ARENA · TES MATCHS ✦</div><h1>📜 HISTORIQUE 1v1</h1><p class="small">Tes derniers duels enregistrés.</p><div id="duelHistoryList"><div class="small">Chargement…</div></div><button class="secondary" id="duelHistoryRefresh">ACTUALISER</button><button class="secondary" id="duelHistoryClose">RETOUR</button></div></div>
 <div class="overlay hidden" id="duelRanks"><div class="panel"><div class="tag">✦ NEON ARENA · SAISON COMPÉTITIVE ✦</div><h1>🌍 RANG 1v1</h1><div class="stats"><div class="stat">TON RANG<b id="myDuelRating">1000</b></div><div class="stat">VICTOIRES<b id="myDuelWins">0</b></div><div class="stat">MATCHS<b id="myDuelMatches">0</b></div></div><div id="duelRankList"><div class="small">Chargement…</div></div><button class="secondary" id="duelRanksRefresh">ACTUALISER</button><button class="secondary" id="duelRanksClose">RETOUR</button></div></div>
+
+<div class="overlay hidden" id="ultimateHub"><div class="panel">
+ <div class="tag">✦ COLOR RUSH · ULTIMATE EDITION ✦</div><h1>🌌 CENTRE NEON</h1>
+ <p>Tout ton univers au même endroit : événements, ligues, collections et défis.</p>
+ <div class="ultimate-grid">
+  <div class="ultimate-stat">NIVEAU JOUEUR<strong id="uLevel">1</strong></div>
+  <div class="ultimate-stat">PARTIES<strong id="uGames">0</strong></div>
+  <div class="ultimate-stat">RECORD<strong id="uBest">0</strong></div>
+  <div class="ultimate-stat">COLLECTION<strong id="uCollection">2 / 100</strong></div>
+ </div>
+ <div class="ultimate-card"><b>⚡ Ta progression</b><div class="ultimate-progress"><span id="uProgress" style="width:0%"></span></div><div class="ultimate-muted" id="uProgressText">Continue à jouer pour progresser.</div></div>
+ <div class="ultimate-nav">
+  <button class="ultimate-launch" id="uEvents">🌠 ÉVÉNEMENTS</button>
+  <button class="cyanbtn" id="uLeague">🏆 LIGUES</button>
+  <button class="secondary" id="uCollectionBtn">🎨 COLLECTION</button>
+  <button class="secondary" id="uAchievementsBtn">🏅 TROPHÉES</button>
+  <button class="secondary" id="uChallenges">🎯 DÉFIS</button>
+  <button class="secondary" id="uHelp">📖 GUIDE</button>
+ </div>
+ <div class="ultimate-card"><b>🛡️ État des services</b><div class="ultimate-muted">Profil et progression locale : actifs. Amis et duels : services Supabase existants. Les classements de ligue et événements affichés ici sont personnels sur cet appareil, pas encore des classements mondiaux synchronisés.</div></div>
+ <button class="secondary" id="uHubClose">RETOUR AU MENU</button>
+</div></div>
+
+<div class="overlay hidden" id="ultimateEvents"><div class="panel">
+ <div class="tag">✦ CYBER NEON · ÉVÉNEMENT TEMPORAIRE ✦</div><h1>🌠 RÉVEIL NEON</h1>
+ <p>Un événement de 14 jours avec des objectifs personnels et des récompenses à débloquer.</p>
+ <div class="stats"><div class="stat">TEMPS RESTANT<b id="uEventTimer">—</b></div><div class="stat">ÉTAPES<b id="uEventDone">0 / 3</b></div></div>
+ <div id="uEventTasks"></div>
+ <div class="ultimate-card"><b>🎁 Récompense finale</b><span class="ultimate-chip">🪙 100 pièces</span><span class="ultimate-chip">💎 3 gemmes</span><span class="ultimate-chip">✨ Badge Cyber</span><div class="ultimate-muted">Récompense personnelle, récupérable une fois sur cet appareil.</div><button id="uEventClaim">RÉCUPÉRER LA RÉCOMPENSE</button></div>
+ <div class="ultimate-card"><b>📅 Prochains thèmes</b><span class="ultimate-chip">🌌 Galaxy Rush</span><span class="ultimate-chip">🌑 Shadow Night</span><span class="ultimate-chip">🔥 Solar Clash</span><div class="ultimate-muted">Aperçus de thèmes futurs : ils ne sont pas encore programmés en ligne.</div></div>
+ <button class="secondary" id="uEventsBack">RETOUR</button>
+</div></div>
+
+<div class="overlay hidden" id="ultimateLeague"><div class="panel">
+ <div class="tag">✦ NEON ARENA · SAISON COMPÉTITIVE ✦</div><h1>🏆 LES LIGUES</h1>
+ <p>Ton rang personnel évolue avec tes records et tes duels enregistrés.</p>
+ <div class="hero"><div class="hero-orb">🏆</div><div class="pill" id="uLeagueName">BRONZE</div><h1 id="uLeaguePoints">0 PTS</h1><div class="ultimate-muted" id="uLeagueNext">Continue à progresser pour atteindre la ligue suivante.</div></div>
+ <div class="ultimate-progress"><span id="uLeagueBar" style="width:0%"></span></div>
+ <div id="uLeagueTiers"></div>
+ <div class="ultimate-card"><b>🌍 Classements connectés</b><div class="ultimate-muted">Le classement 1v1 existant reste accessible depuis le menu Duel. Cette nouvelle progression de ligue est locale : elle ne prétend pas représenter un classement mondial.</div><button id="uOpenDuelRanks">OUVRIR LE CLASSEMENT 1v1</button></div>
+ <button class="secondary" id="uLeagueBack">RETOUR</button>
+</div></div>
+
+<div class="overlay hidden" id="ultimateCollection"><div class="panel">
+ <div class="tag">✦ ARCHIVES NEON ✦</div><h1>🎨 COLLECTION</h1>
+ <p>Retrouve tes noyaux, tes objets spéciaux et les badges gagnés.</p>
+ <div class="stats"><div class="stat">SKINS POSSÉDÉS<b id="uSkinCount">0</b></div><div class="stat">SKINS TOTAL<b>100</b></div><div class="stat">BADGES<b id="uBadgeCount">0</b></div></div>
+ <div class="ultimate-progress"><span id="uCollectionBar" style="width:0%"></span></div>
+ <div id="uCollectionList"></div>
+ <button class="secondary" id="uCollectionBack">RETOUR</button>
+</div></div>
+
+<div class="overlay hidden" id="ultimateTrophies"><div class="panel">
+ <div class="tag">✦ HALL OF FAME ✦</div><h1>🏅 TROPHÉES</h1>
+ <p>Des objectifs de longue durée pour célébrer tes progrès.</p>
+ <div class="stats"><div class="stat">DÉBLOQUÉS<b id="uTrophyCount">0</b></div><div class="stat">TOTAL<b>20</b></div></div>
+ <div id="uTrophyList"></div>
+ <button class="secondary" id="uTrophiesBack">RETOUR</button>
+</div></div>
+
+<div class="overlay hidden" id="ultimateChallenges"><div class="panel">
+ <div class="tag">✦ CENTRE D'ENTRAÎNEMENT ✦</div><h1>🎯 DÉFIS PERSONNELS</h1>
+ <p>Des objectifs renouvelés selon ton activité. Les compteurs sont enregistrés sur cet appareil.</p>
+ <div id="uChallengeList"></div>
+ <button class="secondary" id="uChallengesBack">RETOUR</button>
+</div></div>
+
+<div class="overlay hidden" id="ultimateGuide"><div class="panel">
+ <div class="tag">✦ BIENVENUE DANS COLOR RUSH ✦</div><h1>📖 GUIDE DU JOUEUR</h1>
+ <div class="ultimate-card"><b>🎮 Survie</b><div class="ultimate-muted">Déplace ton noyau avec ton doigt, évite les obstacles et récupère les bonus. Les quatre difficultés se débloquent avec tes niveaux.</div></div>
+ <div class="ultimate-card"><b>🌌 Campagne</b><div class="ultimate-muted">Progresse à travers 500 niveaux. Récupère la clé de chaque niveau pour valider l'étape et gagner les récompenses des paliers.</div></div>
+ <div class="ultimate-card"><b>⚔️ Duels</b><div class="ultimate-muted">Crée un salon privé avec un code ou cherche un adversaire. La connexion peut nécessiter une session Supabase active.</div></div>
+ <div class="ultimate-card"><b>🪙 Économie</b><div class="ultimate-muted">Les pièces et gemmes sont des récompenses de jeu. Aucun achat en argent réel n'est activé dans cette édition.</div></div>
+ <div class="ultimate-card"><b>🔐 Sauvegarde et équité</b><div class="ultimate-muted">Certaines données sont locales. Les fonctions en ligne dépendent de Supabase et de ses règles de sécurité. Ne partage jamais de mot de passe ni d'information personnelle.</div></div>
+ <button class="secondary" id="uGuideBack">RETOUR</button>
+</div></div>
+
 <div id="toast"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -200,7 +294,7 @@ $('homeLevel').textContent=levelData.level;$('homeXP').style.width=levelData.xp+
 checkSeason();$('homeSeasonInfo').textContent='🌠 SAISON · PALIER '+seasonData.level+'/30';$('profileAvatar').textContent=avatar;$('profileTitle').textContent=levelData.level>=50?'LÉGENDE NEON':levelData.level>=30?'MAÎTRE NEON':levelData.level>=15?'EXPERT NEON':levelData.level>=5?'VÉTÉRAN NEON':'RECRUE NEON';$('profileLevel').textContent=levelData.level;$('profileGames').textContent=stats.games;$('profileBest').textContent=best;if($('profileCoins'))$('profileCoins').textContent=stats.totalCoins;if($('profileSkins'))$('profileSkins').textContent=owned.length;if($('profileCampaign'))$('profileCampaign').textContent=Math.max(0,campaignLevel-1)+' / 500';if($('profileBadge'))$('profileBadge').textContent='🏅 '+(achievements.length>=10?'BADGE : MYTHIQUE':achievements.length>=7?'BADGE : ÉLITE':achievements.length>=4?'BADGE : EXPERT':achievements.length>=1?'BADGE : EXPLORATEUR':'BADGE : RECRUE');if($('profilePlayTime')){let t=Math.floor(stats.playMs/60000);$('profilePlayTime').textContent='Temps de jeu cumulé : '+t+' min';}
 $('soundToggle').textContent=sound?'🔊 Effets sonores : ON':'🔇 Effets sonores : OFF';$('pauseSound').textContent=sound?'🔊 Effets sonores : ON':'🔇 Effets sonores : OFF';$('musicToggle').textContent=musicOn?'MUSIQUE : ON':'MUSIQUE : OFF';$('pauseMusic').textContent=musicOn?'🎵 Musique : ON':'🔇 Musique : OFF';$('volume').value=Math.round(musicVolume*100);
 }
-function show(id){['home','profile','friends','difficulty','shop','missions','daily','ranking','over','pause','achievements','modes','campaign','duel','season','store','duelHistory','duelRanks','events'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('hud').classList.toggle('hidden',id!=='game'&&id!=='pause');$('rivalView').style.display=(gameMode==='duel'&&(id==='game'||id==='pause'))?'block':'none';if(id==='home')startMusic('menu');else if(id!=='pause')stopMusic()}
+function show(id){['home','profile','friends','difficulty','shop','missions','daily','ranking','over','pause','achievements','modes','campaign','duel','season','store','duelHistory','duelRanks'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('hud').classList.toggle('hidden',id!=='game'&&id!=='pause');$('rivalView').style.display=(gameMode==='duel'&&(id==='game'||id==='pause'))?'block':'none';if(id==='home')startMusic('menu');else if(id!=='pause')stopMusic()}
 function resize(){dpr=Math.min(devicePixelRatio||1,2);w=Math.min(innerWidth,520);h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
 function getAudio(){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}catch(e){return null}}
 function beep(freq=520,duration=.07){if(!sound)return;let ac=getAudio();if(!ac)return;try{let o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.04,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+duration);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+duration)}catch(e){}}
@@ -361,11 +455,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(running&&!paused
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!paused)pauseGame()});
 checkDaily();checkWeekly();checkSeason();refresh();renderDaily();show('home');
 
-// V8.6 — événements temporaires locaux (les classements mondiaux nécessitent Supabase).
-const cr86Key='cr86_event_state';
-function cr86State(){let x=read(cr86Key,null);if(!x||!x.start){x={id:'cyber_neon_01',start:Date.now(),claimed:false,best:0};store(cr86Key,x)}return x}
-function cr86Render(){let x=cr86State(),end=x.start+14*86400000,remaining=Math.max(0,end-Date.now()),days=Math.floor(remaining/86400000),hours=Math.floor(remaining%86400000/3600000);$('eventCountdown').textContent=remaining?days+' j '+hours+' h':'Terminé';let defs=[{name:'Jouer 5 parties',goal:5,value:stats.games,unit:'parties'},{name:'Atteindre 250 points',goal:250,value:best,unit:'points'},{name:'Collecter 100 pièces au total',goal:100,value:stats.totalCoins,unit:'pièces'}];let list=$('eventObjectives');list.innerHTML='';let all=true;defs.forEach(d=>{let v=Math.min(d.goal,Math.max(0,Number(d.value)||0)),done=v>=d.goal;all=all&&done;let box=document.createElement('div');box.className='mission';let title=document.createElement('b');title.textContent=(done?'✅ ':'🎯 ')+d.name;let info=document.createElement('div');info.className='small';info.textContent=v+' / '+d.goal+' '+d.unit;let bar=document.createElement('div');bar.className='progress';let fill=document.createElement('span');fill.style.width=(v/d.goal*100)+'%';bar.append(fill);box.append(title,info,bar);list.append(box)});let btn=document.createElement('button');btn.className='goldbtn';btn.textContent=x.claimed?'RÉCOMPENSE RÉCUPÉRÉE':all&&remaining>0?'RÉCUPÉRER LES RÉCOMPENSES':'TERMINE LES OBJECTIFS';btn.disabled=x.claimed||!all||remaining<=0;btn.onclick=()=>{let fresh=cr86State();if(fresh.claimed)return;fresh.claimed=true;store(cr86Key,fresh);bank+=30;gems+=2;if(!owned.includes(99))owned.push(99);save();refresh();cr86Render();toast('Événement terminé : +30 pièces, +2 diamants et skin exclusif !')};list.append(btn);$('eventLeaderboard').innerHTML='<div class="rank"><span>1. '+(username||'Toi')+'</span><b>'+defs.reduce((a,d)=>a+Math.min(d.goal,Number(d.value)||0),0)+' pts objectifs</b></div><div class="small">Ton meilleur résultat local sera affiché ici.</div>'}
-$('eventsOpen').onclick=()=>{cr86Render();show('events')};$('eventsClose').onclick=()=>{show('home');refresh()};
 // Helpers partagés avec le script social V8.1 situé juste après cette IIFE.
 window.$ = $;
 window.show = show;
@@ -528,4 +617,147 @@ $('friendsClose').onclick=()=>{show('home');refresh()};$('friendsRefresh').oncli
 $('copyFriendCode').onclick=async()=>{let v=$('myFriendCode').textContent;if(!v||v==='--------')return;try{await navigator.clipboard.writeText(v);$('friendStatus').textContent='Code copié : '+v}catch(e){$('friendStatus').textContent='Ton code : '+v+' (appuie longuement pour le copier)'}};
 $('sendFriendRequest').onclick=async()=>{let code=$('friendCodeInput').value.trim().toUpperCase();if(!/^[A-Z0-9]{8}$/.test(code)){$('friendStatus').textContent='Entre un code de 8 caractères.';return}try{$('friendStatus').textContent='Envoi de la demande…';let {data,error}=await supabaseClient.rpc('cr_send_friend_request',{p_friend_code:code});if(error)throw error;$('friendStatus').textContent='Demande envoyée !';$('friendCodeInput').value='';await crfLoad()}catch(e){$('friendStatus').textContent='Erreur : '+e.message}};
 
-</script></body></html>
+</script>
+<script>
+/* COLOR RUSH V9.7 — progression étendue, événements et collection */
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const read=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const getNum=(k,d=0)=>{const n=Number(read(k,d));return Number.isFinite(n)?n:d};
+const stats=()=>read('cr4_stats',{games:0,totalCoins:0,playMs:0});
+const levels=()=>read('cr43_levels',{level:1,xp:0});
+const owned=()=>read('cr3_owned',[0,1]);
+const unlockedBadges=()=>read('cr4_achievements',[]);
+const safeText=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eventKey='cr97_event';
+let event=read(eventKey,null);
+if(!event||!event.started){event={started:Date.now(),claimed:false};write(eventKey,event)}
+const eventEnd=event.started+14*86400000;
+const trophies=[
+ ['first','Première impulsion','Terminer une partie',s=>s.games>=1],
+ ['ten','Habitué','Terminer 10 parties',s=>s.games>=10],
+ ['fifty','Vétéran','Terminer 50 parties',s=>s.games>=50],
+ ['century','Centurion','Terminer 100 parties',s=>s.games>=100],
+ ['record100','Cent points','Atteindre un record de 100',s=>getNum('cr3_best')>=100],
+ ['record500','Dans la légende','Atteindre un record de 500',s=>getNum('cr3_best')>=500],
+ ['rich','Économe','Posséder 1 000 pièces',s=>getNum('cr3_coins')>=1000],
+ ['gem','Collectionneur','Posséder 10 gemmes',s=>getNum('cr45_gems')>=10],
+ ['skins10','Styliste','Posséder 10 skins',s=>owned().length>=10],
+ ['skins25','Icône de mode','Posséder 25 skins',s=>owned().length>=25],
+ ['level5','En progression','Atteindre le niveau 5',s=>levels().level>=5],
+ ['level15','Pilier neon','Atteindre le niveau 15',s=>levels().level>=15],
+ ['campaign10','Explorateur','Terminer 10 niveaux de campagne',s=>getNum('cr6_campaign_level',1)>=11],
+ ['campaign50','Aventurier','Atteindre le niveau 50 de campagne',s=>getNum('cr6_campaign_level',1)>=50],
+ ['campaign100','Conquérant','Atteindre le niveau 100 de campagne',s=>getNum('cr6_campaign_level',1)>=100],
+ ['campaign250','Maître de la campagne','Atteindre le niveau 250',s=>getNum('cr6_campaign_level',1)>=250],
+ ['campaign500','Légende ultime','Terminer les 500 niveaux',s=>getNum('cr6_campaign_level',1)>=500],
+ ['weekly','Régulier','Avoir une progression hebdomadaire',s=>(read('cr45_weekly',{progress:[]}).progress||[]).some(x=>x>0)],
+ ['social','Esprit d’équipe','Ouvrir le menu Amis',s=>!!read('cr97_social_seen',false)],
+ ['event','Cyber survivant','Récupérer la récompense de l’événement',s=>!!read(eventKey,event).claimed]
+];
+function progressData(){
+ const s=stats(),l=levels(),campaign=getNum('cr6_campaign_level',1);
+ return {s,l,campaign,best:getNum('cr3_best'),skins:owned().length};
+}
+function showPanel(id){document.querySelectorAll('.overlay').forEach(el=>el.classList.add('hidden'));const el=$(id);if(el)el.classList.remove('hidden');const hud=$('hud');if(hud)hud.classList.add('hidden');}
+function backHome(){showPanel('home');if(window.refresh)window.refresh()}
+function refreshHub(){
+ const p=progressData(),xp=Number(p.l.xp||0),lvl=Number(p.l.level||1),pct=Math.max(0,Math.min(100,xp/100*100));
+ $('uLevel').textContent=lvl;$('uGames').textContent=p.s.games||0;$('uBest').textContent=p.best;$('uCollection').textContent=p.skins+' / 100';
+ $('uProgress').style.width=pct+'%';$('uProgressText').textContent=xp+' / 100 XP · '+Math.max(0,100-xp)+' XP avant le prochain niveau';
+}
+function eventObjectives(){
+ const p=progressData(),d=(Date.now()-event.started)/86400000;
+ return [
+  {name:'Première vague',desc:'Terminer 1 partie',done:(p.s.games||0)>=1,goal:'1 partie'},
+  {name:'Survivant neon',desc:'Terminer 5 parties',done:(p.s.games||0)>=5,goal:'5 parties'},
+  {name:'Chasseur de record',desc:'Atteindre 100 points de record',done:p.best>=100,goal:'Record de 100'}
+ ];
+}
+function renderEvent(){
+ const left=Math.max(0,eventEnd-Date.now()),days=Math.floor(left/86400000),hours=Math.floor(left%86400000/3600000);
+ $('uEventTimer').textContent=left<=0?'TERMINÉ':days+'j '+hours+'h';
+ const tasks=eventObjectives(),done=tasks.filter(x=>x.done).length;
+ $('uEventDone').textContent=done+' / 3';
+ $('uEventTasks').innerHTML=tasks.map(t=>'<div class="ultimate-item"><div><b>'+(t.done?'✅ ':'🔒 ')+safeText(t.name)+'</b><div class="ultimate-muted">'+safeText(t.desc)+'</div></div><span class="ultimate-chip">'+(t.done?'VALIDÉ':safeText(t.goal))+'</span></div>').join('');
+ const claim=$('uEventClaim');claim.disabled=event.claimed||done<3||left<=0;claim.textContent=event.claimed?'RÉCOMPENSE DÉJÀ RÉCUPÉRÉE':done<3?'TERMINE LES 3 OBJECTIFS':'RÉCUPÉRER · 100 🪙 + 3 💎';
+}
+function claimEvent(){
+ const tasks=eventObjectives();if(event.claimed||tasks.some(x=>!x.done)||Date.now()>=eventEnd)return;
+ event.claimed=true;write(eventKey,event);
+ write('cr3_coins',getNum('cr3_coins')+100);write('cr45_gems',getNum('cr45_gems')+3);
+ const badges=unlockedBadges();if(!badges.includes('cyber_event')){badges.push('cyber_event');write('cr4_achievements',badges)}
+ if(window.refresh)window.refresh();renderEvent();if(window.toast)window.toast('Récompense Cyber Neon récupérée !');
+}
+function leagueScore(){
+ const best=getNum('cr3_best'),duel=read('cr_duel_rating_local',1000);
+ return Math.max(0,Math.floor(best*1.5+(duel-1000)*.5));
+}
+const tiers=[
+ {name:'BRONZE',min:0,next:250,emoji:'🥉'},
+ {name:'ARGENT',min:250,next:650,emoji:'🥈'},
+ {name:'OR',min:650,next:1200,emoji:'🥇'},
+ {name:'PLATINE',min:1200,next:2000,emoji:'💠'},
+ {name:'DIAMANT',min:2000,next:3200,emoji:'💎'},
+ {name:'MAÎTRE NEON',min:3200,next:5000,emoji:'👑'},
+ {name:'LÉGENDE',min:5000,next:5000,emoji:'🌟'}
+];
+function renderLeague(){
+ const pts=leagueScore(),tier=[...tiers].reverse().find(t=>pts>=t.min)||tiers[0],idx=tiers.indexOf(tier),next=tiers[Math.min(idx+1,tiers.length-1)];
+ $('uLeagueName').textContent=tier.emoji+' '+tier.name;$('uLeaguePoints').textContent=pts+' PTS';
+ $('uLeagueNext').textContent=idx===tiers.length-1?'Tu as atteint le rang maximal de cette progression locale.':'Encore '+Math.max(0,next.min-pts)+' points pour '+next.name;
+ const width=idx===tiers.length-1?100:Math.max(0,Math.min(100,(pts-tier.min)/(next.min-tier.min)*100));$('uLeagueBar').style.width=width+'%';
+ $('uLeagueTiers').innerHTML=tiers.map(t=>'<span class="ultimate-chip">'+t.emoji+' '+t.name+' · '+t.min+'</span>').join('');
+}
+function renderCollection(){
+ const p=progressData(),badges=unlockedBadges();$('uSkinCount').textContent=p.skins;$('uBadgeCount').textContent=badges.length;$('uCollectionBar').style.width=Math.min(100,p.skins)+'%';
+ const items=[
+  ['Noyaux classiques','Les 100 couleurs à débloquer dans la boutique. '+p.skins+'/100 possédés.'],
+  ['Effets spéciaux',String((read('cr45_special_owned',[])||[]).length)+' effet(s) débloqué(s).'],
+  ['Badges','Succès existants : '+badges.length+'.'],
+  ['Avatar',String(read('cr5_avatar','⚡'))+' · Modifiable depuis ton profil.'],
+  ['Campagne','Niveau actuel : '+getNum('cr6_campaign_level',1)+' / 500.']
+ ];
+ $('uCollectionList').innerHTML=items.map(x=>'<div class="ultimate-item"><div><b>'+safeText(x[0])+'</b><div class="ultimate-muted">'+safeText(x[1])+'</div></div><span class="ultimate-chip">ARCHIVE</span></div>').join('');
+}
+function renderTrophies(){
+ const p=progressData(),done=trophies.filter(t=>{try{return t[3](p)}catch(e){return false}});
+ $('uTrophyCount').textContent=done.length;
+ $('uTrophyList').innerHTML=trophies.map(t=>{let ok=done.includes(t);return '<div class="ultimate-item"><div><b>'+(ok?'🏆 ':'🔒 ')+safeText(t[1])+'</b><div class="ultimate-muted">'+safeText(t[2])+'</div></div><span class="ultimate-chip">'+(ok?'OBTENU':'À FAIRE')+'</span></div>'}).join('');
+}
+function renderChallenges(){
+ const p=progressData(),items=[
+  ['Jouer 3 parties',Math.min(3,p.s.games||0),3],
+  ['Atteindre 50 points de record',Math.min(50,p.best),50],
+  ['Posséder 5 skins',Math.min(5,p.skins),5],
+  ['Progresser dans la campagne',Math.min(5,Math.max(0,p.campaign-1)),5]
+ ];
+ $('uChallengeList').innerHTML=items.map(x=>'<div class="ultimate-card"><b>'+safeText(x[0])+'</b><div class="ultimate-progress"><span style="width:'+(x[1]/x[2]*100)+'%"></span></div><div class="ultimate-muted">'+x[1]+' / '+x[2]+'</div></div>').join('');
+}
+function openHub(){refreshHub();showPanel('ultimateHub')}
+function wire(id,fn){const el=$(id);if(el)el.addEventListener('click',fn)}
+wire('uHubClose',backHome);
+wire('uEvents',()=>{renderEvent();showPanel('ultimateEvents')});
+wire('uLeague',()=>{renderLeague();showPanel('ultimateLeague')});
+wire('uCollectionBtn',()=>{renderCollection();showPanel('ultimateCollection')});
+wire('uAchievementsBtn',()=>{renderTrophies();showPanel('ultimateTrophies')});
+wire('uChallenges',()=>{renderChallenges();showPanel('ultimateChallenges')});
+wire('uHelp',()=>showPanel('ultimateGuide'));
+wire('uEventsBack',openHub);wire('uLeagueBack',openHub);wire('uCollectionBack',openHub);wire('uTrophiesBack',openHub);wire('uChallengesBack',openHub);wire('uGuideBack',openHub);
+wire('uEventClaim',claimEvent);
+wire('uOpenDuelRanks',()=>{if(typeof window.show==='function'){window.show('duelRanks');if($('duelRanksRefresh'))$('duelRanksRefresh').click()}else backHome()});
+const home=$('home');
+if(home){
+ const menu=home.querySelector('.menu-grid');
+ if(menu){const b=document.createElement('button');b.id='ultimateOpen';b.className='ultimate-launch';b.textContent='🌌 CENTRE NEON · V9.7';b.style.gridColumn='1 / -1';menu.appendChild(b);b.addEventListener('click',openHub)}
+}
+const friendButton=$('friendsOpen');if(friendButton)friendButton.addEventListener('click',()=>write('cr97_social_seen',true));
+if($('play'))$('play').addEventListener('dblclick',openHub);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('ultimateEvents')&&!$('ultimateEvents').classList.contains('hidden'))renderEvent()});
+refreshHub();
+})();
+</script>
+
+</body></html>
