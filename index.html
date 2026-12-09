@@ -380,9 +380,10 @@ async function cr6ActivateRoom(room){
  if(cr6RoomChannel)try{await cr6RoomChannel.unsubscribe()}catch(e){}
  cr6RoomChannel=supabaseClient.channel('cr6-duel-'+room.id,{config:{broadcast:{self:false}}});
  cr6RoomChannel.on('broadcast',{event:'tick'},({payload})=>{if(window.CR6)window.CR6.setRival(payload)});
- cr6RoomChannel.on('broadcast',{event:'pause'},()=>{cr6LocalReady=false;cr6RemoteReady=false;cr6ResumeScheduled=false;if(window.CR6&&!window.CR6.isPaused()){window.CR6RemotePause=true;window.CR6.pause();}cr6UpdatePauseStatus(false,false)});
+ cr6RoomChannel.on('broadcast',{event:'pause'},()=>{cr6LocalReady=false;cr6RemoteReady=false;cr6ResumeScheduled=false;if(cr6ResumeTimer){clearTimeout(cr6ResumeTimer);cr6ResumeTimer=null;}if(window.CR6&&!window.CR6.isPaused()){window.CR6RemotePause=true;window.CR6.pause();}cr6UpdatePauseStatus(false,false);cr6StartAutoResume()});
  cr6RoomChannel.on('broadcast',{event:'ready'},({payload})=>{cr6RemoteReady=!!payload.ready;cr6UpdatePauseStatus(cr6LocalReady,cr6RemoteReady);if(cr6LocalReady&&cr6RemoteReady&&!cr6ResumeScheduled){cr6ResumeScheduled=true;const at=Date.now()+3500;cr6RoomChannel.send({type:'broadcast',event:'resume',payload:{resume_at:at}});cr6ScheduleResume(at);}});
  cr6RoomChannel.on('broadcast',{event:'resume'},({payload})=>{if(payload&&payload.resume_at)cr6ScheduleResume(payload.resume_at)});
+ cr6RoomChannel.on('broadcast',{event:'auto_resume'},({payload})=>{if(payload&&payload.resume_at)cr6ScheduleResume(payload.resume_at,true)});
  cr6RoomChannel.on('broadcast',{event:'finish'},({payload})=>{
    if(window.CR6){window.CR6.setRival({...payload,finished:true});cr6RemoteFinish=payload;cr6ShowDuelOutcome();}
  });
@@ -430,20 +431,32 @@ function cr6DrawRival(snap){
  (snap.bullets||[]).forEach(b=>{g.fillStyle=b.friendly?'#45e7ff':'#ff4fa3';g.beginPath();g.arc(b.x*W,b.y*H,3,0,Math.PI*2);g.fill()});
  if(snap.player){g.shadowBlur=12;g.shadowColor='#45e7ff';g.fillStyle='#45e7ff';g.beginPath();g.arc(snap.player.x*W,snap.player.y*H,7,0,Math.PI*2);g.fill();g.shadowBlur=0}
 }
-let cr6LocalReady=false,cr6RemoteReady=false,cr6ResumeScheduled=false,cr6ResumeTimer=null;
+let cr6LocalReady=false,cr6RemoteReady=false,cr6ResumeScheduled=false,cr6ResumeTimer=null,cr6AutoResumeTimer=null;
 function cr6UpdatePauseStatus(local,remote){
  const el=$('pauseSyncStatus');if(!el)return;
  el.classList.remove('hidden');
  el.textContent='Toi : '+(local?'PRÊT':'EN PAUSE')+' · Adversaire : '+(remote?'PRÊT':'EN PAUSE')+'\nLa partie reprend quand les deux joueurs sont prêts.';
  $('resume').textContent=local?'✓ TU ES PRÊT':'▶️ REPRENDRE';
 }
-function cr6ScheduleResume(at){
+function cr6ScheduleResume(at,automatic=false){
  if(cr6ResumeTimer)clearTimeout(cr6ResumeTimer);
+ if(cr6AutoResumeTimer){clearTimeout(cr6AutoResumeTimer);cr6AutoResumeTimer=null;}
  const delay=Math.max(0,at-Date.now());
- $('pauseSyncStatus').classList.remove('hidden');$('pauseSyncStatus').textContent='Les deux joueurs sont prêts ! Reprise dans 3 secondes…';
+ $('pauseSyncStatus').classList.remove('hidden');$('pauseSyncStatus').textContent=automatic?'Délai de 40 secondes écoulé. Reprise automatique dans 3 secondes…':'Les deux joueurs sont prêts ! Reprise dans 3 secondes…';
  cr6ResumeTimer=setTimeout(()=>{cr6LocalReady=false;cr6RemoteReady=false;cr6ResumeScheduled=false;window.CR6RemoteResume=true;if(window.CR6&&window.CR6.isPaused())window.CR6.resume();$('pauseSyncStatus').classList.add('hidden');$('resume').textContent='▶️ REPRENDRE';},delay);
 }
-window.CR6NetworkPause=()=>{if(!cr6RoomChannel)return;cr6LocalReady=false;cr6RemoteReady=false;cr6ResumeScheduled=false;cr6RoomChannel.send({type:'broadcast',event:'pause',payload:{paused:true}});cr6UpdatePauseStatus(false,false)};
+function cr6StartAutoResume(){
+ if(cr6AutoResumeTimer)clearTimeout(cr6AutoResumeTimer);
+ cr6AutoResumeTimer=setTimeout(()=>{
+  if(!window.CR6||!window.CR6.isPaused())return;
+  if(cr6ResumeScheduled)return;
+  cr6ResumeScheduled=true;
+  const at=Date.now()+3500;
+  if(cr6RoomChannel)cr6RoomChannel.send({type:'broadcast',event:'auto_resume',payload:{resume_at:at}});
+  cr6ScheduleResume(at,true);
+ },40000);
+}
+window.CR6NetworkPause=()=>{if(!cr6RoomChannel)return;cr6LocalReady=false;cr6RemoteReady=false;cr6ResumeScheduled=false;if(cr6ResumeTimer){clearTimeout(cr6ResumeTimer);cr6ResumeTimer=null;}cr6RoomChannel.send({type:'broadcast',event:'pause',payload:{paused:true}});cr6UpdatePauseStatus(false,false);cr6StartAutoResume()};
 window.CR6NetworkReady=()=>{if(!cr6RoomChannel)return;cr6LocalReady=true;cr6UpdatePauseStatus(true,cr6RemoteReady);cr6RoomChannel.send({type:'broadcast',event:'ready',payload:{ready:true}});if(cr6RemoteReady&&!cr6ResumeScheduled){cr6ResumeScheduled=true;const at=Date.now()+3500;cr6RoomChannel.send({type:'broadcast',event:'resume',payload:{resume_at:at}});cr6ScheduleResume(at)}};
 window.CR6NetworkTick=(score,time)=>{
  if(!cr6RoomChannel||!window.CR6)return;
