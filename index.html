@@ -78,6 +78,54 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 .ultimate-nav{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .ultimate-nav button{margin:0}
 
+
+/* Masquer les barres de défilement sans désactiver le défilement tactile */
+.overlay,
+.panel {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.overlay::-webkit-scrollbar,
+.panel::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+
+/* CORRECTION iPHONE : un seul conteneur défilant, sans barre visible */
+.overlay {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+.overlay > .panel {
+  max-height: calc(100dvh - 24px) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  -webkit-overflow-scrolling: touch;
+}
+.overlay > .panel::-webkit-scrollbar,
+.overlay::-webkit-scrollbar,
+.panel::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+
+/* V9.7 : retirer le contour du panneau principal qui traverse visuellement le menu au défilement */
+#home > .panel {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#home > .panel::before {
+  display: none !important;
+  content: none !important;
+}
+
 </style>
 </head>
 <body><div id="wrap">
