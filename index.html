@@ -34,6 +34,12 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 .rarity{font-size:9px;font-weight:900;letter-spacing:1px;margin-top:3px}.common{color:#c4cce0}.rare{color:#55dfff}.epic{color:#c19aff}.legendary{color:#ffd166}
 .musicbox{background:#ffffff0b;border:1px solid #ffffff16;border-radius:15px;padding:12px;margin:9px 0;text-align:left}.musicline{display:flex;align-items:center;justify-content:space-between;gap:8px}.musicline button{width:auto;min-width:105px;margin:0;padding:9px;font-size:10px}.musicbox input{width:100%;accent-color:var(--pink);margin-top:8px}
 @media(max-height:740px){.panel{padding:15px 13px}.hero{padding:11px;margin:8px 0}.hero-orb{width:58px;height:58px}.brand{font-size:36px}.stat{padding:7px 4px}.stat b{font-size:17px}}
+#rivalView{display:none;position:absolute;z-index:4;top:57px;right:8px;width:142px;padding:6px;border:1px solid #45e7ff77;border-radius:13px;background:#080e25eF;box-shadow:0 0 18px #45e7ff22;pointer-events:none}
+#rivalView b{display:block;font-size:9px;color:#45e7ff;margin:0 0 4px;text-align:center;letter-spacing:1px}
+#rivalCanvas{display:block;width:128px;height:78px;border-radius:8px;background:#111a39}
+#rivalMeta{font-size:9px;color:#fff;text-align:center;margin-top:4px}
+#pauseSyncStatus{font-size:12px;color:#45e7ff;line-height:1.5;margin:8px 0;padding:9px;border:1px solid #45e7ff44;border-radius:12px;background:#45e7ff0c}
+
 
 .mode-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}
 .mode-card{padding:15px;border:1px solid #ffffff22;border-radius:18px;text-align:left;background:linear-gradient(120deg,#ffffff12,#ffffff05);position:relative;overflow:hidden}
@@ -59,6 +65,7 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 <body><div id="wrap">
 <canvas id="game"></canvas>
 <div class="hud hidden" id="hud"><div class="pill">⭐ <span id="score">0</span></div><div class="pill">🪙 <span id="coinsHud">0</span></div><div class="pill">💎 <span id="gemsHud">0</span></div><div class="pill">⚡ x<span id="multHud">1</span></div><button id="pauseBtn">Ⅱ</button></div>
+<div id="rivalView"><b>ADVERSAIRE EN DIRECT</b><canvas id="rivalCanvas" width="256" height="156"></canvas><div id="rivalMeta">En attente…</div></div>
 
 <div class="overlay" id="home"><div class="panel">
 <div class="tag">✦ NEON UNIVERSE · SAISON 1 · V8.1 ✦</div><div class="brand">COLOR<span>RUSH</span></div>
@@ -84,7 +91,7 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 <button class="secondary" id="friendsRefresh">ACTUALISER</button><button class="secondary" id="friendsClose">RETOUR</button>
 </div></div>
 <div class="overlay hidden" id="difficulty"><div class="panel"><h1>⚡ CHOISIS TON MODE</h1><p>Plus le défi est élevé, plus les récompenses augmentent.</p><div id="difficultyList"></div><button class="secondary" id="difficultyBack">RETOUR</button></div></div>
-<div class="overlay hidden" id="pause"><div class="panel"><h1>⏸️ PAUSE</h1><p>Reprends quand tu es prêt.</p><div class="stats"><div class="stat">SCORE<b id="pauseScore">0</b></div><div class="stat">PIÈCES<b id="pauseCoins">0</b></div></div><button id="resume">▶️ REPRENDRE</button><button class="secondary" id="pauseSound">🔊 Effets sonores : ON</button><button class="secondary" id="pauseMusic">🎵 Musique : ON</button><button class="secondary" id="quitGame">🏠 QUITTER</button></div></div>
+<div class="overlay hidden" id="pause"><div class="panel"><h1>⏸️ PAUSE</h1><p>Reprends quand tu es prêt.</p><div class="stats"><div class="stat">SCORE<b id="pauseScore">0</b></div><div class="stat">PIÈCES<b id="pauseCoins">0</b></div></div><div id="pauseSyncStatus" class="hidden">Pause synchronisée.</div><button id="resume">▶️ REPRENDRE</button><button class="secondary" id="pauseSound">🔊 Effets sonores : ON</button><button class="secondary" id="pauseMusic">🎵 Musique : ON</button><button class="secondary" id="quitGame">🏠 QUITTER</button></div></div>
 <div class="overlay hidden" id="shop"><div class="panel"><h1>🛍️ NEON MARKET</h1><p>Débloque ton style. Les objets s'achètent avec les récompenses du jeu.</p><div class="currencyline"><div class="currency coin">🪙 <span id="shopCoins">0</span></div><div class="currency gem">💎 <span id="shopGems">0</span></div></div><h2>Collection de noyaux</h2><div class="small">Commun · Rare · Épique · Légendaire</div><div class="shopgrid" id="skins"></div><div class="glowline"></div><button class="goldbtn" id="shopToStore">💎 OUVRIR LE NEON STORE</button><h2>Effets spéciaux</h2><div id="specialShop"></div><button class="secondary" id="shopClose">RETOUR</button></div></div>
 <div class="overlay hidden" id="missions"><div class="panel"><div class="tag">✦ OBJECTIFS NEON ✦</div><h1>🎯 MISSIONS & QUÊTES</h1><p>Trois missions renouvelées chaque jour et cinq défis chaque semaine.</p><h2>☀️ Missions quotidiennes</h2><div id="missionList"></div><div class="glowline"></div><h2>🌙 Défis hebdomadaires</h2><div id="weeklyQuest"></div><button class="secondary" id="missionClose">RETOUR</button></div></div>
 <div class="overlay hidden" id="daily"><div class="panel"><h1>🎁 CADEAU QUOTIDIEN</h1><p>Une récompense t'attend chaque jour.</p><div class="stats"><div class="stat">PROCHAINE RÉCOMPENSE<b id="dailyReward">🪙 5</b></div><div class="stat">SÉRIE<b id="streak">0 jour</b></div></div><button id="claimDaily">RÉCUPÉRER MON CADEAU</button><button class="secondary" id="dailyClose">RETOUR</button></div></div>
@@ -190,7 +197,7 @@ $('homeLevel').textContent=levelData.level;$('homeXP').style.width=levelData.xp+
 checkSeason();$('homeSeasonInfo').textContent='🌠 SAISON · PALIER '+seasonData.level+'/30';$('profileAvatar').textContent=avatar;$('profileTitle').textContent=levelData.level>=50?'LÉGENDE NEON':levelData.level>=30?'MAÎTRE NEON':levelData.level>=15?'EXPERT NEON':levelData.level>=5?'VÉTÉRAN NEON':'RECRUE NEON';$('profileLevel').textContent=levelData.level;$('profileGames').textContent=stats.games;$('profileBest').textContent=best;
 $('soundToggle').textContent=sound?'🔊 Effets sonores : ON':'🔇 Effets sonores : OFF';$('pauseSound').textContent=sound?'🔊 Effets sonores : ON':'🔇 Effets sonores : OFF';$('musicToggle').textContent=musicOn?'MUSIQUE : ON':'MUSIQUE : OFF';$('pauseMusic').textContent=musicOn?'🎵 Musique : ON':'🔇 Musique : OFF';$('volume').value=Math.round(musicVolume*100);
 }
-function show(id){['home','profile','friends','difficulty','shop','missions','daily','ranking','over','pause','achievements','modes','campaign','duel','season','store'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('hud').classList.toggle('hidden',id!=='game'&&id!=='pause');if(id==='home')startMusic('menu');else if(id!=='pause')stopMusic()}
+function show(id){['home','profile','friends','difficulty','shop','missions','daily','ranking','over','pause','achievements','modes','campaign','duel','season','store'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('hud').classList.toggle('hidden',id!=='game'&&id!=='pause');$('rivalView').style.display=(gameMode==='duel'&&(id==='game'||id==='pause'))?'block':'none';if(id==='home')startMusic('menu');else if(id!=='pause')stopMusic()}
 function resize(){dpr=Math.min(devicePixelRatio||1,2);w=Math.min(innerWidth,520);h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
 function getAudio(){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}catch(e){return null}}
 function beep(freq=520,duration=.07){if(!sound)return;let ac=getAudio();if(!ac)return;try{let o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.04,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+duration);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+duration)}catch(e){}}
@@ -207,8 +214,8 @@ function reset(){player={x:w/2,y:h*.78,r:13};obstacles=[];coins=[];bullets=[];en
 function pointer(e){let r=canvas.getBoundingClientRect();player.x=Math.max(18,Math.min(w-18,(e.clientX-r.left)*w/r.width))}
 canvas.addEventListener('pointermove',e=>{if(running&&!paused)pointer(e)});canvas.addEventListener('pointerdown',e=>{if(running&&!paused)pointer(e)});
 function startGame(){if(levelData.level<difficulties[selectedDifficulty].unlock){openDifficulty();return}if(animationId!==null)cancelAnimationFrame(animationId);animationId=null;reset();paused=false;running=true;sessionElapsed=0;gameStartedAt=Date.now();show('game');startMusic('game');animationId=requestAnimationFrame(loop)}
-function pauseGame(){if(!running||paused)return;sessionElapsed+=Date.now()-gameStartedAt;paused=true;$('pauseScore').textContent=Math.floor(score/5);$('pauseCoins').textContent=earned;stopMusic();show('pause')}
-function resumeGame(){if(!running||!paused)return;paused=false;gameStartedAt=Date.now();show('game');startMusic('game');animationId=requestAnimationFrame(loop);beep(520)}
+function pauseGame(){if(!running||paused)return;if(gameMode==='duel'&&window.CR6NetworkPause&&!window.CR6RemotePause)window.CR6NetworkPause();if(window.CR6RemotePause)window.CR6RemotePause=false;sessionElapsed+=Date.now()-gameStartedAt;paused=true;$('pauseScore').textContent=Math.floor(score/5);$('pauseCoins').textContent=earned;stopMusic();show('pause')}
+function resumeGame(){if(!running||!paused)return;if(gameMode==='duel'&&window.CR6NetworkReady&&!window.CR6RemoteResume){window.CR6NetworkReady();return}if(window.CR6RemoteResume)window.CR6RemoteResume=false;paused=false;gameStartedAt=Date.now();show('game');startMusic('game');animationId=requestAnimationFrame(loop);beep(520)}
 function quitGame(){if(!running)return;if(!paused)sessionElapsed+=Date.now()-gameStartedAt;running=false;paused=false;if(animationId!==null)cancelAnimationFrame(animationId);animationId=null;stopMusic();stats.playMs+=sessionElapsed;save();refresh();show('home')}
 function circle(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
 const campaignKeyPalette=[
@@ -302,7 +309,7 @@ for(let o of obstacles){o.y+=o.vy;ctx.save();ctx.translate(o.x,o.y);ctx.rotate(M
 for(let e of enemies){e.age++;if(e.type==='boss'){e.y=Math.min(115,e.y+.45);e.x=w/2+Math.sin(frame/70)*Math.min(95,w*.22)}else{e.y+=e.type==='interceptor'?1.0:.52;e.x+=Math.sin(frame/(e.type==='interceptor'?14:35)+e.phase)*(e.type==='interceptor'?2.2:.75)}e.shot--;drawEnemy(e);if(e.shot<=0){shoot(e);e.shot=e.type==='boss'?38:e.type==='interceptor'?58:85}if(Math.hypot(player.x-e.x,player.y-e.y)<player.r+(e.type==='boss'?25:15)){beep(140,.18);endGame();return}}
 enemies=enemies.filter(e=>e.y<h*.72);
 for(let b of bullets){b.x+=b.vx;b.y+=b.vy;drawBullet(b);if(Math.hypot(player.x-b.x,player.y-b.y)<player.r+b.r){if(b.friendly){b.taken=true;earned++;multiplier=Math.min(5,multiplier+1);multTimer=300;burst(b.x,b.y,'#45e7ff');beep(850,.06);toast('Tir récupéré : +1 pièce !')}else{beep(140,.18);endGame();return}}}bullets=bullets.filter(b=>!b.taken&&b.y<h+30&&b.x>-30&&b.x<w+30);
-for(let c of coins){c.y+=c.vy;ctx.save();ctx.shadowBlur=18;ctx.shadowColor=c.value===5?'#ffb52e':c.value===2?'#b68cff':'#ffd166';circle(c.x,c.y,c.r+3,c.value===5?'#ffb52e':c.value===2?'#a77cff':'#ffca55');circle(c.x,c.y,c.r,c.value===2?'#e7d8ff':'#fff0a6');ctx.restore();if(Math.hypot(player.x-c.x,player.y-c.y)<player.r+c.r+3){c.taken=true;earned+=c.value;multiplier=Math.min(5,multiplier+1);multTimer=300;burst(c.x,c.y,'#ffd166');$('coinsHud').textContent=bank+Math.floor(earned*mode.reward);$('multHud').textContent=multiplier;beep(760,.05)}}coins=coins.filter(c=>c.y<h+20&&!c.taken);updateParticles();drawPlayer();score+=multiplier*mode.score;$('score').textContent=Math.floor(score/5);if(gameMode==='duel'&&frame%25===0&&window.CR6NetworkTick)window.CR6NetworkTick(Math.floor(score/5),Math.floor((sessionElapsed+(Date.now()-gameStartedAt))/1000));$('multHud').textContent=multiplier;ctx.fillStyle='#ffffffaa';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(mode.name.toUpperCase()+' · ÉTAPE '+stage,w/2,h-48);ctx.fillText('VAISSEAUX ENNEMIS : ÉVITE LES TIRS ROSES · RÉCUPÈRE LES CYAN',w/2,h-28);animationId=requestAnimationFrame(loop)}
+for(let c of coins){c.y+=c.vy;ctx.save();ctx.shadowBlur=18;ctx.shadowColor=c.value===5?'#ffb52e':c.value===2?'#b68cff':'#ffd166';circle(c.x,c.y,c.r+3,c.value===5?'#ffb52e':c.value===2?'#a77cff':'#ffca55');circle(c.x,c.y,c.r,c.value===2?'#e7d8ff':'#fff0a6');ctx.restore();if(Math.hypot(player.x-c.x,player.y-c.y)<player.r+c.r+3){c.taken=true;earned+=c.value;multiplier=Math.min(5,multiplier+1);multTimer=300;burst(c.x,c.y,'#ffd166');$('coinsHud').textContent=bank+Math.floor(earned*mode.reward);$('multHud').textContent=multiplier;beep(760,.05)}}coins=coins.filter(c=>c.y<h+20&&!c.taken);updateParticles();drawPlayer();score+=multiplier*mode.score;$('score').textContent=Math.floor(score/5);if(gameMode==='duel'&&frame%6===0&&window.CR6NetworkTick)window.CR6NetworkTick(Math.floor(score/5),Math.floor((sessionElapsed+(Date.now()-gameStartedAt))/1000));$('multHud').textContent=multiplier;ctx.fillStyle='#ffffffaa';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(mode.name.toUpperCase()+' · ÉTAPE '+stage,w/2,h-48);ctx.fillText('VAISSEAUX ENNEMIS : ÉVITE LES TIRS ROSES · RÉCUPÈRE LES CYAN',w/2,h-28);animationId=requestAnimationFrame(loop)}
 
 function renderCampaign(){
  let keyDelay=campaignLevel===1?120:campaignLevel===2?180:campaignLevel===3?480:900+Math.min(12000,(campaignLevel-4)*75);
@@ -330,13 +337,14 @@ $('campaignPlay').onclick=()=>{gameMode='campaign';selectedDifficulty='facile';s
 $('duelBack').onclick=()=>show('modes');
 
 window.CR6={
- show, startGame,
- beginDuel(room,channel){duelRoom=room;duelChannel=channel;duelRival={score:0,finished:false,username:'Adversaire'};duelLocalFinished=false;gameMode='duel';selectedDifficulty=room.difficulty||'facile';if(!difficulties[selectedDifficulty])selectedDifficulty='facile';startGame();toast('Duel lancé ! Bonne chance.')},
+ show, startGame, pause:pauseGame, resume:resumeGame, isPaused(){return paused},
+ beginDuel(room,channel){duelRoom=room;duelChannel=channel;duelRival={score:0,finished:false,username:'Adversaire'};duelLocalFinished=false;cr6LocalReady=false;cr6RemoteReady=false;cr6ResumeScheduled=false;$('pauseSyncStatus').classList.add('hidden');$('resume').textContent='▶️ REPRENDRE';$('rivalMeta').textContent='Connexion adversaire…';gameMode='duel';selectedDifficulty=room.difficulty||'facile';if(!difficulties[selectedDifficulty])selectedDifficulty='facile';startGame();toast('Duel lancé ! Bonne chance.')},
  getScore(){return Math.floor(score/5)},
  getUsername(){return username||'Joueur'},
  getRoom(){return duelRoom},
  getRival(){return duelRival},
- setRival(data){if(data){duelRival={...duelRival,...data};$('duelStatus').textContent='Adversaire : '+duelRival.username+' · '+duelRival.score+' points';}}
+ getSnapshot(){return {w,h,player:player?{x:player.x/w,y:player.y/h}:null,obstacles:(obstacles||[]).slice(0,18).map(o=>({x:o.x/w,y:o.y/h,size:o.size/Math.max(w,h)})),enemies:(enemies||[]).slice(0,8).map(e=>({x:e.x/w,y:e.y/h,boss:e.type==='boss'})),bullets:(bullets||[]).slice(0,12).map(b=>({x:b.x/w,y:b.y/h,friendly:!!b.friendly})),score:Math.floor(score/5)}},
+ setRival(data){if(data){duelRival={...duelRival,...data};$('duelStatus').textContent='Adversaire : '+(duelRival.username||'Joueur')+' · '+(duelRival.score||0)+' points';if(data.snapshot)cr6DrawRival(data.snapshot);$('rivalMeta').textContent=(duelRival.username||'Adversaire')+' · '+(duelRival.score||0)+' pts';}}
 };
 
 /* Navigation */
@@ -372,6 +380,9 @@ async function cr6ActivateRoom(room){
  if(cr6RoomChannel)try{await cr6RoomChannel.unsubscribe()}catch(e){}
  cr6RoomChannel=supabaseClient.channel('cr6-duel-'+room.id,{config:{broadcast:{self:false}}});
  cr6RoomChannel.on('broadcast',{event:'tick'},({payload})=>{if(window.CR6)window.CR6.setRival(payload)});
+ cr6RoomChannel.on('broadcast',{event:'pause'},()=>{cr6LocalReady=false;cr6RemoteReady=false;cr6ResumeScheduled=false;if(window.CR6&&!window.CR6.isPaused()){window.CR6RemotePause=true;window.CR6.pause();}cr6UpdatePauseStatus(false,false)});
+ cr6RoomChannel.on('broadcast',{event:'ready'},({payload})=>{cr6RemoteReady=!!payload.ready;cr6UpdatePauseStatus(cr6LocalReady,cr6RemoteReady);if(cr6LocalReady&&cr6RemoteReady&&!cr6ResumeScheduled){cr6ResumeScheduled=true;const at=Date.now()+3500;cr6RoomChannel.send({type:'broadcast',event:'resume',payload:{resume_at:at}});cr6ScheduleResume(at);}});
+ cr6RoomChannel.on('broadcast',{event:'resume'},({payload})=>{if(payload&&payload.resume_at)cr6ScheduleResume(payload.resume_at)});
  cr6RoomChannel.on('broadcast',{event:'finish'},({payload})=>{
    if(window.CR6){window.CR6.setRival({...payload,finished:true});cr6RemoteFinish=payload;cr6ShowDuelOutcome();}
  });
@@ -411,9 +422,33 @@ async function cr6Quick(){
   $('duelStatus').textContent='Aucun adversaire disponible. Salon ouvert, recherche en cours…';await cr6WaitForGuest(newRoom);
  }catch(e){$('duelStatus').textContent='Erreur : '+e.message}
 }
+function cr6DrawRival(snap){
+ const c=$('rivalCanvas');if(!c||!snap)return;const g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);g.fillStyle='#101a39';g.fillRect(0,0,W,H);
+ g.strokeStyle='#ffffff12';g.lineWidth=1;for(let y=20;y<H;y+=26){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+ (snap.obstacles||[]).forEach(o=>{g.fillStyle='#ff5b9a';g.fillRect(o.x*W-5,o.y*H-5,10,10)});
+ (snap.enemies||[]).forEach(e=>{g.fillStyle=e.boss?'#ffd166':'#ff4fa3';g.beginPath();g.arc(e.x*W,e.y*H,e.boss?9:5,0,Math.PI*2);g.fill()});
+ (snap.bullets||[]).forEach(b=>{g.fillStyle=b.friendly?'#45e7ff':'#ff4fa3';g.beginPath();g.arc(b.x*W,b.y*H,3,0,Math.PI*2);g.fill()});
+ if(snap.player){g.shadowBlur=12;g.shadowColor='#45e7ff';g.fillStyle='#45e7ff';g.beginPath();g.arc(snap.player.x*W,snap.player.y*H,7,0,Math.PI*2);g.fill();g.shadowBlur=0}
+}
+let cr6LocalReady=false,cr6RemoteReady=false,cr6ResumeScheduled=false,cr6ResumeTimer=null;
+function cr6UpdatePauseStatus(local,remote){
+ const el=$('pauseSyncStatus');if(!el)return;
+ el.classList.remove('hidden');
+ el.textContent='Toi : '+(local?'PRÊT':'EN PAUSE')+' · Adversaire : '+(remote?'PRÊT':'EN PAUSE')+'\nLa partie reprend quand les deux joueurs sont prêts.';
+ $('resume').textContent=local?'✓ TU ES PRÊT':'▶️ REPRENDRE';
+}
+function cr6ScheduleResume(at){
+ if(cr6ResumeTimer)clearTimeout(cr6ResumeTimer);
+ const delay=Math.max(0,at-Date.now());
+ $('pauseSyncStatus').classList.remove('hidden');$('pauseSyncStatus').textContent='Les deux joueurs sont prêts ! Reprise dans 3 secondes…';
+ cr6ResumeTimer=setTimeout(()=>{cr6LocalReady=false;cr6RemoteReady=false;cr6ResumeScheduled=false;window.CR6RemoteResume=true;if(window.CR6&&window.CR6.isPaused())window.CR6.resume();$('pauseSyncStatus').classList.add('hidden');$('resume').textContent='▶️ REPRENDRE';},delay);
+}
+window.CR6NetworkPause=()=>{if(!cr6RoomChannel)return;cr6LocalReady=false;cr6RemoteReady=false;cr6ResumeScheduled=false;cr6RoomChannel.send({type:'broadcast',event:'pause',payload:{paused:true}});cr6UpdatePauseStatus(false,false)};
+window.CR6NetworkReady=()=>{if(!cr6RoomChannel)return;cr6LocalReady=true;cr6UpdatePauseStatus(true,cr6RemoteReady);cr6RoomChannel.send({type:'broadcast',event:'ready',payload:{ready:true}});if(cr6RemoteReady&&!cr6ResumeScheduled){cr6ResumeScheduled=true;const at=Date.now()+3500;cr6RoomChannel.send({type:'broadcast',event:'resume',payload:{resume_at:at}});cr6ScheduleResume(at)}};
 window.CR6NetworkTick=(score,time)=>{
- if(!cr6RoomChannel)return;
- cr6RoomChannel.send({type:'broadcast',event:'tick',payload:{score,survival_time:time,username:window.CR6?.getUsername()||'Joueur'}});
+ if(!cr6RoomChannel||!window.CR6)return;
+ const payload={score,survival_time:time,username:window.CR6.getUsername(),snapshot:window.CR6.getSnapshot()};
+ cr6RoomChannel.send({type:'broadcast',event:'tick',payload});
 };
 window.CR6NetworkFinish=async(score,time)=>{
  if(!cr6RoomChannel||!window.CR6)return;
