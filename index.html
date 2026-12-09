@@ -348,6 +348,11 @@ function toggleSound(){sound=!sound;save();refresh();beep(600)}$('soundToggle').
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(running&&!paused)pauseGame();else if(running&&paused)resumeGame()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!paused)pauseGame()});
 checkDaily();checkWeekly();checkSeason();refresh();renderDaily();show('home');
+
+// Helpers partagés avec le script social V8.1 situé juste après cette IIFE.
+window.$ = $;
+window.show = show;
+window.refresh = refresh;
 })();
 </script>
 <script>
