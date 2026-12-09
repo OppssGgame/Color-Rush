@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080b1c">
-<title>Color Rush V8.1 – Social Update</title>
+<title>Color Rush V8.4 – Duel Pro Update</title>
 <style>
 :root{--bg:#080b1c;--panel:#111832;--pink:#ff4fa3;--cyan:#45e7ff;--purple:#9b70ff;--gold:#ffd166;--text:#f7f8ff;--muted:#aab4d6}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;touch-action:none}
@@ -68,13 +68,13 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 <div id="rivalView"><b>ADVERSAIRE EN DIRECT</b><canvas id="rivalCanvas" width="256" height="156"></canvas><div id="rivalMeta">En attente…</div></div>
 
 <div class="overlay" id="home"><div class="panel">
-<div class="tag">✦ NEON UNIVERSE · SAISON 1 · V8.1 ✦</div><div class="brand">COLOR<span>RUSH</span></div>
+<div class="tag">✦ NEON UNIVERSE · SAISON 1 · V8.4 ✦</div><div class="brand">COLOR<span>RUSH</span></div>
 <p>Esquive. Survis. Deviens une légende.</p>
 <div class="hero"><div class="hero-orb" id="homeOrb"></div><div class="pill" id="homeIdentity">NOUVEAU JOUEUR</div><div class="small" style="margin-top:7px">NIVEAU <b id="homeLevel">1</b> · <span id="homeXPText">0 / 100 XP</span></div><div class="levelbar"><span id="homeXP" style="width:0%"></span></div><div class="small" id="homeSeasonInfo">SAISON · PALIER 1</div></div>
 <div class="currencyline"><div class="currency coin">🪙 <span id="coinsHome">0</span></div><div class="currency gem">💎 <span id="gemsHome">0</span></div></div>
 <div class="stats"><div class="stat">RECORD<b id="bestHome">0</b></div><div class="stat">PARTIES<b id="homeGames">0</b></div><div class="stat">SKINS<b id="skinCount">2/100</b></div></div>
 <button id="play">🚀 JOUER MAINTENANT</button>
-<div class="menu-grid"><button class="secondary" id="profileOpen">👤 PROFIL</button><button class="cyanbtn" id="friendsOpen">👥 AMIS</button><button class="secondary" id="shopOpen">🛍️ BOUTIQUE</button><button class="goldbtn" id="storeOpen">💎 NEON STORE</button><button class="secondary" id="missionOpen">🎯 MISSIONS</button><button class="secondary" id="dailyOpen">🎁 CADEAU</button><button class="secondary" id="rankOpen">🏆 CLASSEMENT</button><button class="secondary" id="achievementsOpen">🏅 SUCCÈS</button><button class="secondary" id="seasonOpen">🌠 SAISON</button></div>
+<div class="menu-grid"><button class="secondary" id="profileOpen">👤 PROFIL</button><button class="cyanbtn" id="friendsOpen">👥 AMIS</button><button class="secondary" id="shopOpen">🛍️ BOUTIQUE</button><button class="goldbtn" id="storeOpen">💎 NEON STORE</button><button class="secondary" id="missionOpen">🎯 MISSIONS</button><button class="secondary" id="dailyOpen">🎁 CADEAU</button><button class="secondary" id="rankOpen">🏆 CLASSEMENT</button><button class="cyanbtn" id="duelHistoryOpen">⚔️ HISTORIQUE 1v1</button><button class="goldbtn" id="duelRanksOpen">🌍 RANG 1v1</button><button class="secondary" id="achievementsOpen">🏅 SUCCÈS</button><button class="secondary" id="seasonOpen">🌠 SAISON</button></div>
 <div class="glowline"></div><div class="musicbox"><div class="musicline"><b>🎵 Musique arcade</b><button class="secondary" id="musicToggle">MUSIQUE : ON</button></div><label class="small" for="volume">Volume</label><input id="volume" type="range" min="0" max="100" value="35"></div>
 <button class="secondary" id="soundToggle">🔊 Effets sonores : ON</button><p class="small">Glisse ton doigt pour déplacer le noyau. Évite les vaisseaux et récupère les tirs cyan !</p>
 </div></div>
@@ -123,7 +123,7 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 </div></div>
 
 <div class="overlay hidden" id="achievements"><div class="panel"><h1>🏅 SUCCÈS</h1><p>Chaque défi rapporte des récompenses.</p><div class="stats"><div class="stat">PARTIES<b id="totalGames">0</b></div><div class="stat">PIÈCES GAGNÉES<b id="totalCollected">0</b></div></div><div class="stats"><div class="stat">RECORD<b id="achievementBest">0</b></div><div class="stat">SUCCÈS<b id="achievementCount">0/5</b></div></div><div class="stat">TEMPS DE JEU<b id="totalPlayTime">0 min</b></div><div id="achievementList"></div><button class="secondary" id="achievementsClose">RETOUR</button></div></div>
-<div class="overlay hidden" id="over"><div class="panel"><div class="tag">✦ RUN TERMINÉE ✦</div><h1>BIEN JOUÉ !</h1><p>Score : <b id="final">0</b><br>Pièces gagnées : <b id="earned">0</b></p><div class="stats"><div class="stat">RECORD DU MODE<b id="bestEnd">0</b></div><div class="stat">TOTAL PIÈCES<b id="coinsEnd">0</b></div></div><div class="stats"><div class="stat">DIAMANTS GAGNÉS<b id="gemsEarned">0</b></div><div class="stat">XP GAGNÉE<b id="xpEarned">0</b></div></div><p class="small" id="endDifficulty"></p><button id="again">🚀 REJOUER</button><button class="secondary" id="homeBtn">MENU PRINCIPAL</button></div></div>
+<div class="overlay hidden" id="over"><div class="panel"><div class="tag">✦ RUN TERMINÉE ✦</div><h1>BIEN JOUÉ !</h1><p>Score : <b id="final">0</b><br>Pièces gagnées : <b id="earned">0</b></p><div class="stats"><div class="stat">RECORD DU MODE<b id="bestEnd">0</b></div><div class="stat">TOTAL PIÈCES<b id="coinsEnd">0</b></div></div><div class="stats"><div class="stat">DIAMANTS GAGNÉS<b id="gemsEarned">0</b></div><div class="stat">XP GAGNÉE<b id="xpEarned">0</b></div></div><p class="small" id="endDifficulty"></p><div id="duelProResult" class="hidden"></div><button id="again">🚀 REJOUER</button><button class="secondary" id="homeBtn">MENU PRINCIPAL</button></div></div>
 
 <div class="overlay hidden" id="modes"><div class="panel">
 <div class="tag">✦ NEON UNIVERSE · V8.1 ✦</div><h1>CHOISIS TON UNIVERS</h1>
@@ -153,10 +153,12 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 <div class="glowline"></div><h2>Rejoindre un salon</h2>
 <input id="duelJoinCode" type="text" maxlength="8" placeholder="ENTRE LE CODE DU SALON" style="text-transform:uppercase">
 <button class="goldbtn" id="duelJoin">REJOINDRE</button>
-<div class="small" id="duelStatus" aria-live="polite"></div>
+<div class="small" id="duelStatus" aria-live="polite"></div><div class="row"><button class="secondary" id="duelHistoryFromMenu">📜 HISTORIQUE</button><button class="secondary" id="duelRanksFromMenu">🏆 CLASSEMENT 1v1</button></div>
 <button class="secondary" id="duelBack">RETOUR</button>
 </div></div>
 
+<div class="overlay hidden" id="duelHistory"><div class="panel"><div class="tag">✦ NEON ARENA · TES MATCHS ✦</div><h1>📜 HISTORIQUE 1v1</h1><p class="small">Tes derniers duels enregistrés.</p><div id="duelHistoryList"><div class="small">Chargement…</div></div><button class="secondary" id="duelHistoryRefresh">ACTUALISER</button><button class="secondary" id="duelHistoryClose">RETOUR</button></div></div>
+<div class="overlay hidden" id="duelRanks"><div class="panel"><div class="tag">✦ NEON ARENA · SAISON COMPÉTITIVE ✦</div><h1>🌍 RANG 1v1</h1><div class="stats"><div class="stat">TON RANG<b id="myDuelRating">1000</b></div><div class="stat">VICTOIRES<b id="myDuelWins">0</b></div><div class="stat">MATCHS<b id="myDuelMatches">0</b></div></div><div id="duelRankList"><div class="small">Chargement…</div></div><button class="secondary" id="duelRanksRefresh">ACTUALISER</button><button class="secondary" id="duelRanksClose">RETOUR</button></div></div>
 <div id="toast"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -197,7 +199,7 @@ $('homeLevel').textContent=levelData.level;$('homeXP').style.width=levelData.xp+
 checkSeason();$('homeSeasonInfo').textContent='🌠 SAISON · PALIER '+seasonData.level+'/30';$('profileAvatar').textContent=avatar;$('profileTitle').textContent=levelData.level>=50?'LÉGENDE NEON':levelData.level>=30?'MAÎTRE NEON':levelData.level>=15?'EXPERT NEON':levelData.level>=5?'VÉTÉRAN NEON':'RECRUE NEON';$('profileLevel').textContent=levelData.level;$('profileGames').textContent=stats.games;$('profileBest').textContent=best;
 $('soundToggle').textContent=sound?'🔊 Effets sonores : ON':'🔇 Effets sonores : OFF';$('pauseSound').textContent=sound?'🔊 Effets sonores : ON':'🔇 Effets sonores : OFF';$('musicToggle').textContent=musicOn?'MUSIQUE : ON':'MUSIQUE : OFF';$('pauseMusic').textContent=musicOn?'🎵 Musique : ON':'🔇 Musique : OFF';$('volume').value=Math.round(musicVolume*100);
 }
-function show(id){['home','profile','friends','difficulty','shop','missions','daily','ranking','over','pause','achievements','modes','campaign','duel','season','store'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('hud').classList.toggle('hidden',id!=='game'&&id!=='pause');$('rivalView').style.display=(gameMode==='duel'&&(id==='game'||id==='pause'))?'block':'none';if(id==='home')startMusic('menu');else if(id!=='pause')stopMusic()}
+function show(id){['home','profile','friends','difficulty','shop','missions','daily','ranking','over','pause','achievements','modes','campaign','duel','season','store','duelHistory','duelRanks'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('hud').classList.toggle('hidden',id!=='game'&&id!=='pause');$('rivalView').style.display=(gameMode==='duel'&&(id==='game'||id==='pause'))?'block':'none';if(id==='home')startMusic('menu');else if(id!=='pause')stopMusic()}
 function resize(){dpr=Math.min(devicePixelRatio||1,2);w=Math.min(innerWidth,520);h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
 function getAudio(){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}catch(e){return null}}
 function beep(freq=520,duration=.07){if(!sound)return;let ac=getAudio();if(!ac)return;try{let o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.04,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+duration);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+duration)}catch(e){}}
@@ -216,7 +218,7 @@ canvas.addEventListener('pointermove',e=>{if(running&&!paused)pointer(e)});canva
 function startGame(){if(levelData.level<difficulties[selectedDifficulty].unlock){openDifficulty();return}if(animationId!==null)cancelAnimationFrame(animationId);animationId=null;reset();paused=false;running=true;sessionElapsed=0;gameStartedAt=Date.now();show('game');startMusic('game');animationId=requestAnimationFrame(loop)}
 function pauseGame(){if(!running||paused)return;if(gameMode==='duel'&&window.CR6NetworkPause&&!window.CR6RemotePause)window.CR6NetworkPause();if(window.CR6RemotePause)window.CR6RemotePause=false;sessionElapsed+=Date.now()-gameStartedAt;paused=true;$('pauseScore').textContent=Math.floor(score/5);$('pauseCoins').textContent=earned;stopMusic();show('pause')}
 function resumeGame(){if(!running||!paused)return;if(gameMode==='duel'&&window.CR6NetworkReady&&!window.CR6RemoteResume){window.CR6NetworkReady();return}if(window.CR6RemoteResume)window.CR6RemoteResume=false;paused=false;gameStartedAt=Date.now();show('game');startMusic('game');animationId=requestAnimationFrame(loop);beep(520)}
-function quitGame(){if(!running)return;if(!paused)sessionElapsed+=Date.now()-gameStartedAt;running=false;paused=false;if(animationId!==null)cancelAnimationFrame(animationId);animationId=null;stopMusic();stats.playMs+=sessionElapsed;save();refresh();show('home')}
+function quitGame(){if(!running)return;if(gameMode==='duel'&&window.CR6NetworkAbandon)window.CR6NetworkAbandon();if(!paused)sessionElapsed+=Date.now()-gameStartedAt;running=false;paused=false;if(animationId!==null)cancelAnimationFrame(animationId);animationId=null;stopMusic();stats.playMs+=sessionElapsed;save();refresh();show('home')}
 function circle(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
 const campaignKeyPalette=[
  {name:'OR',color:'#ffd166'},{name:'CYAN',color:'#45e7ff'},{name:'ROSE',color:'#ff4fa3'},{name:'VIOLET',color:'#b58aff'},{name:'VERT',color:'#63f59a'},
@@ -338,17 +340,18 @@ $('duelBack').onclick=()=>show('modes');
 
 window.CR6={
  show, startGame, pause:pauseGame, resume:resumeGame, isPaused(){return paused},
- beginDuel(room,channel){duelRoom=room;duelChannel=channel;duelRival={score:0,finished:false,username:'Adversaire'};duelLocalFinished=false;cr6LocalReady=false;cr6RemoteReady=false;cr6ResumeScheduled=false;$('pauseSyncStatus').classList.add('hidden');$('resume').textContent='▶️ REPRENDRE';$('rivalMeta').textContent='Connexion adversaire…';gameMode='duel';selectedDifficulty=room.difficulty||'facile';if(!difficulties[selectedDifficulty])selectedDifficulty='facile';startGame();toast('Duel lancé ! Bonne chance.')},
+ beginDuel(room,channel){duelRoom=room;duelChannel=channel;duelRival={score:0,finished:false,username:'Adversaire'};duelLocalFinished=false;cr6ResultSaved=false;$('duelProResult').classList.add('hidden');cr6LocalReady=false;cr6RemoteReady=false;cr6ResumeScheduled=false;$('pauseSyncStatus').classList.add('hidden');$('resume').textContent='▶️ REPRENDRE';$('rivalMeta').textContent='Connexion adversaire…';gameMode='duel';selectedDifficulty=room.difficulty||'facile';if(!difficulties[selectedDifficulty])selectedDifficulty='facile';startGame();toast('Duel lancé ! Bonne chance.')},
  getScore(){return Math.floor(score/5)},
  getUsername(){return username||'Joueur'},
  getRoom(){return duelRoom},
+ finishForfeit(){if(running){toast('Adversaire forfait : duel remporté !');endGame()}},
  getRival(){return duelRival},
  getSnapshot(){return {w,h,player:player?{x:player.x/w,y:player.y/h}:null,obstacles:(obstacles||[]).slice(0,18).map(o=>({x:o.x/w,y:o.y/h,size:o.size/Math.max(w,h)})),enemies:(enemies||[]).slice(0,8).map(e=>({x:e.x/w,y:e.y/h,boss:e.type==='boss'})),bullets:(bullets||[]).slice(0,12).map(b=>({x:b.x/w,y:b.y/h,friendly:!!b.friendly})),score:Math.floor(score/5)}},
  setRival(data){if(data){duelRival={...duelRival,...data};$('duelStatus').textContent='Adversaire : '+(duelRival.username||'Joueur')+' · '+(duelRival.score||0)+' points';if(data.snapshot)cr6DrawRival(data.snapshot);$('rivalMeta').textContent=(duelRival.username||'Adversaire')+' · '+(duelRival.score||0)+' pts';}}
 };
 
 /* Navigation */
-$('play').onclick=()=>show('modes');$('again').onclick=()=>{if(gameMode==='campaign'){renderCampaign();show('campaign')}else if(gameMode==='duel'){if(duelChannel){try{duelChannel.unsubscribe()}catch(e){}duelChannel=null}duelRoom=null;gameMode='solo';show('duel')}else openDifficulty()};$('difficultyBack').onclick=()=>show('home');$('pauseBtn').onclick=pauseGame;$('resume').onclick=resumeGame;$('quitGame').onclick=quitGame;$('homeBtn').onclick=()=>{gameMode='solo';if(duelChannel){try{duelChannel.unsubscribe()}catch(e){}duelChannel=null}duelRoom=null;show('home');refresh()};
+$('play').onclick=()=>show('modes');$('again').onclick=()=>{if(gameMode==='campaign'){renderCampaign();show('campaign')}else if(gameMode==='duel'){if(duelChannel){try{duelChannel.unsubscribe()}catch(e){}duelChannel=null}duelRoom=null;gameMode='solo';show('duel')}else openDifficulty()};$('difficultyBack').onclick=()=>show('home');$('pauseBtn').onclick=pauseGame;$('resume').onclick=resumeGame;$('quitGame').onclick=quitGame;$('homeBtn').onclick=()=>{if(gameMode==='duel'&&running&&window.CR6NetworkAbandon)window.CR6NetworkAbandon();gameMode='solo';if(duelChannel){try{duelChannel.unsubscribe()}catch(e){}duelChannel=null}duelRoom=null;show('home');refresh()};
 $('shopOpen').onclick=()=>{renderShop();show('shop')};$('storeOpen').onclick=()=>{refresh();show('store')};$('storeClose').onclick=()=>show('home');$('premiumFromSeason').onclick=()=>show('store');$('shopClose').onclick=()=>{show('home');refresh()};$('missionOpen').onclick=()=>{renderMissions();show('missions')};$('missionClose').onclick=()=>{show('home');refresh()};$('dailyOpen').onclick=()=>{renderDaily();show('daily')};$('dailyClose').onclick=()=>{show('home');refresh()};
 $('rankOpen').onclick=()=>{rankingDifficulty=selectedDifficulty;renderRanks();show('ranking')};document.querySelectorAll('#rankModes button').forEach(b=>b.onclick=()=>{rankingDifficulty=b.dataset.rank;renderRanks()});$('rankClose').onclick=()=>{show('home');refresh()};
 $('achievementsOpen').onclick=()=>{renderAchievements();show('achievements')};$('seasonOpen').onclick=()=>{renderSeason();show('season')};$('seasonClose').onclick=()=>{show('home');refresh()};$('achievementsClose').onclick=()=>{show('home');refresh()};$('profileClose').onclick=()=>{show('home');refresh()};
@@ -384,11 +387,12 @@ async function cr6ActivateRoom(room){
  cr6RoomChannel.on('broadcast',{event:'ready'},({payload})=>{cr6RemoteReady=!!payload.ready;cr6UpdatePauseStatus(cr6LocalReady,cr6RemoteReady);if(cr6LocalReady&&cr6RemoteReady&&!cr6ResumeScheduled){cr6ResumeScheduled=true;const at=Date.now()+3500;cr6RoomChannel.send({type:'broadcast',event:'resume',payload:{resume_at:at}});cr6ScheduleResume(at);}});
  cr6RoomChannel.on('broadcast',{event:'resume'},({payload})=>{if(payload&&payload.resume_at)cr6ScheduleResume(payload.resume_at)});
  cr6RoomChannel.on('broadcast',{event:'auto_resume'},({payload})=>{if(payload&&payload.resume_at)cr6ScheduleResume(payload.resume_at,true)});
+ cr6RoomChannel.on('broadcast',{event:'abandon'},({payload})=>{cr6RemoteFinish={score:-1,survival_time:0,username:payload?.username||'Adversaire',abandoned:true};if(window.CR6)window.CR6.finishForfeit();cr6ShowDuelOutcome();});
  cr6RoomChannel.on('broadcast',{event:'finish'},({payload})=>{
    if(window.CR6){window.CR6.setRival({...payload,finished:true});cr6RemoteFinish=payload;cr6ShowDuelOutcome();}
  });
  await new Promise((resolve,reject)=>{
-  cr6RoomChannel.subscribe(status=>{if(status==='SUBSCRIBED')resolve();if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')reject(new Error('Connexion temps réel impossible.'))});
+  cr6RoomChannel.subscribe(status=>{if(status==='SUBSCRIBED'){if(window.CR6&&window.CR6.getRoom())$('duelStatus').textContent='Connexion duel active.';resolve()}if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){$('duelStatus').textContent='Connexion instable : tentative de reconnexion automatique…';reject(new Error('Connexion temps réel impossible.'))}if(status==='CLOSED')$('duelStatus').textContent='Connexion fermée.'});
  });
  await new Promise(resolve=>setTimeout(resolve,3000));if(window.CR6)window.CR6.beginDuel(room,cr6RoomChannel);
 }
@@ -431,7 +435,7 @@ function cr6DrawRival(snap){
  (snap.bullets||[]).forEach(b=>{g.fillStyle=b.friendly?'#45e7ff':'#ff4fa3';g.beginPath();g.arc(b.x*W,b.y*H,3,0,Math.PI*2);g.fill()});
  if(snap.player){g.shadowBlur=12;g.shadowColor='#45e7ff';g.fillStyle='#45e7ff';g.beginPath();g.arc(snap.player.x*W,snap.player.y*H,7,0,Math.PI*2);g.fill();g.shadowBlur=0}
 }
-let cr6LocalReady=false,cr6RemoteReady=false,cr6ResumeScheduled=false,cr6ResumeTimer=null,cr6AutoResumeTimer=null;
+let cr6LocalReady=false,cr6RemoteReady=false,cr6ResumeScheduled=false,cr6ResumeTimer=null,cr6AutoResumeTimer=null,cr6ResultSaved=false;
 function cr6UpdatePauseStatus(local,remote){
  const el=$('pauseSyncStatus');if(!el)return;
  el.classList.remove('hidden');
@@ -476,11 +480,27 @@ window.CR6NetworkFinish=async(score,time)=>{
 function cr6ShowDuelOutcome(){
  if(!cr6LocalFinish||!cr6RemoteFinish)return;
  let a=cr6LocalFinish,b=cr6RemoteFinish;
- let winner=a.score>b.score?'Tu remportes le duel !':a.score<b.score?'Ton adversaire remporte le duel.':a.survival_time>b.survival_time?'Tu remportes le duel au temps de survie !':a.survival_time<b.survival_time?'Ton adversaire gagne au temps de survie.':'Égalité parfaite !';
- $('endDifficulty').textContent='DUEL TERMINÉ · '+winner+' Ton score : '+a.score+' ('+a.survival_time+' s) · Adversaire : '+b.score+' ('+b.survival_time+' s)';
+ let winner=b.abandoned?'Ton adversaire a quitté : TU GAGNES !':a.score>b.score?'Tu remportes le duel !':a.score<b.score?'Ton adversaire remporte le duel.':a.survival_time>b.survival_time?'Tu remportes le duel au temps de survie !':a.survival_time<b.survival_time?'Ton adversaire gagne au temps de survie.':'Égalité parfaite !';
+ $('endDifficulty').textContent='DUEL TERMINÉ · '+winner+' Ton score : '+a.score+' ('+a.survival_time+' s) · Adversaire : '+(b.abandoned?'FORFAIT':b.score+' ('+b.survival_time+' s)');
+ $('duelProResult').classList.remove('hidden');$('duelProResult').innerHTML='<div class="stats"><div class="stat">TON SCORE<b>'+a.score+'</b></div><div class="stat">ADVERSAIRE<b>'+(b.abandoned?'FORFAIT':b.score)+'</b></div></div><div class="pill">'+winner+'</div><div class="small" id="duelRatingMessage">Enregistrement du résultat et du classement…</div>';
+ if(!cr6ResultSaved){cr6ResultSaved=true;cr6SaveDuelRecord(a,b).catch(e=>{let el=$('duelRatingMessage');if(el)el.textContent='Résultat affiché, mais non enregistré : '+e.message;});}
 }
+async function cr6SaveDuelRecord(a,b){
+ const room=window.CR6?.getRoom();if(!room?.id)return;
+ const {data,error}=await supabaseClient.rpc('cr_record_duel_result',{p_room_id:room.id,p_username:a.username||'Joueur',p_opponent_username:b.username||'Adversaire',p_score:a.score,p_opponent_score:(b.abandoned?-1:b.score),p_survival_time:a.survival_time||0});
+ if(error)throw error;let el=$('duelRatingMessage');if(el)el.textContent='Résultat enregistré · '+(data?.rating_after??'—')+' points de rang ('+(data?.rating_change>0?'+':'')+(data?.rating_change??0)+').';
+}
+async function cr6LoadDuelHistory(){await cr6EnsureSession();let {data,error}=await supabaseClient.rpc('cr_get_duel_data');if(error)throw error;let list=$('duelHistoryList');list.innerHTML='';let rows=data?.history||[];if(!rows.length)list.innerHTML='<div class="small">Aucun duel enregistré pour le moment.</div>';rows.forEach(x=>{let row=document.createElement('div');row.className='rank';let left=document.createElement('span');left.textContent=(x.outcome==='win'?'🏆 ':x.outcome==='draw'?'🤝 ':'⚔️ ')+(x.opponent_username||'Adversaire')+' · '+x.score+'–'+x.opponent_score;let right=document.createElement('b');right.textContent=(x.rating_change>0?'+':'')+x.rating_change+' pts';row.append(left,right);list.append(row)});}
+async function cr6LoadDuelRanks(){await cr6EnsureSession();let {data,error}=await supabaseClient.rpc('cr_get_duel_data');if(error)throw error;let me=data?.me||{};$('myDuelRating').textContent=me.rating??1000;$('myDuelWins').textContent=me.wins??0;$('myDuelMatches').textContent=me.matches??0;let list=$('duelRankList');list.innerHTML='';(data?.leaderboard||[]).forEach((x,i)=>{let row=document.createElement('div');row.className='rank';let left=document.createElement('span');left.textContent=(i+1)+'. '+(x.username||'Joueur');let right=document.createElement('b');right.textContent=(x.rating||1000)+' pts';row.append(left,right);list.append(row)});if(!list.children.length)list.innerHTML='<div class="small">Le classement se remplira après les premiers duels.</div>';}
+function cr6OpenHistory(){show('duelHistory');$('duelHistoryList').textContent='Chargement…';cr6LoadDuelHistory().catch(e=>$('duelHistoryList').textContent='Erreur : '+e.message)}
+function cr6OpenRanks(){show('duelRanks');$('duelRankList').textContent='Chargement…';cr6LoadDuelRanks().catch(e=>$('duelRankList').textContent='Erreur : '+e.message)}
+window.CR6NetworkAbandon=()=>{if(cr6RoomChannel)cr6RoomChannel.send({type:'broadcast',event:'abandon',payload:{username:window.CR6?.getUsername?.()||'Joueur'}})};
+$('duelHistoryOpen').onclick=cr6OpenHistory;$('duelHistoryFromMenu').onclick=cr6OpenHistory;$('duelHistoryClose').onclick=()=>show('home');$('duelHistoryRefresh').onclick=cr6OpenHistory;
+$('duelRanksOpen').onclick=cr6OpenRanks;$('duelRanksFromMenu').onclick=cr6OpenRanks;$('duelRanksClose').onclick=()=>show('home');$('duelRanksRefresh').onclick=cr6OpenRanks;
 $('duelCreate').onclick=cr6Create;$('duelJoin').onclick=cr6Join;$('duelQuick').onclick=cr6Quick;
 
+window.addEventListener('online',()=>{if(cr6RoomChannel){$('duelStatus').textContent='Internet rétabli : reconnexion du duel…';try{cr6RoomChannel.send({type:'broadcast',event:'reconnect_ping',payload:{at:Date.now()}})}catch(e){}}});
+window.addEventListener('offline',()=>{if(cr6RoomChannel)$('duelStatus').textContent='Connexion Internet perdue. La reconnexion sera tentée automatiquement.'});
 window.saveColorRushScore=async function(points,difficulty='facile'){
 let stage='connexion Supabase';try{stage='récupération de la session';let {data:{session},error}=await supabaseClient.auth.getSession();if(error)throw error;if(!session){stage='connexion anonyme';let result=await supabaseClient.auth.signInAnonymously();if(result.error)throw result.error;session=result.data.session}if(!session)throw new Error('Aucune session utilisateur disponible.');
 let username=localStorage.getItem('cr_username')||'Joueur';stage='enregistrement du score';let {error:insertError}=await supabaseClient.from('scores').insert({user_id:session.user.id,score:points,username:username,difficulty:difficulty});if(insertError)throw insertError;console.log('Score enregistré :',points,difficulty);return true}catch(error){console.error('Erreur Supabase à l’étape '+stage,error);alert('Erreur Supabase ('+stage+') : '+error.message);return false}};
