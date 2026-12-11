@@ -126,6 +126,41 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
   content: none !important;
 }
 
+
+/* V9.7 — écrans de chargement */
+.loading-screen{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:22px;background:radial-gradient(circle at 50% 45%,#25205a 0,#0b1028 48%,#050817 100%);text-align:center}
+.loading-screen.hidden{display:none!important}
+.loading-content{width:min(390px,100%);position:relative;z-index:2}
+.loading-logo{font-size:clamp(39px,11vw,58px);font-weight:1000;letter-spacing:3px;line-height:.9;text-shadow:0 0 18px #ff4fa3,0 0 42px #9b70ff;animation:logoPulse 1.5s ease-in-out infinite}
+.loading-logo span{display:block;color:#ff4fa3}
+.loading-sub{margin:17px 0 28px;color:#45e7ff;font-size:10px;font-weight:900;letter-spacing:4px}
+.loading-orbit{width:116px;height:116px;border:2px solid #45e7ff66;border-radius:50%;margin:0 auto 25px;position:relative;box-shadow:0 0 24px #45e7ff33,inset 0 0 24px #9b70ff22;animation:orbitSpin 5s linear infinite}
+.loading-orbit:before,.loading-orbit:after{content:"";position:absolute;border-radius:50%;inset:12px;border:2px dashed #ff4fa399;animation:orbitSpin 8s linear infinite reverse}
+.loading-orbit:after{inset:34px;background:radial-gradient(circle,#fff,#ff4fa3 35%,#794cff 75%);border:0;box-shadow:0 0 22px #ff4fa3,0 0 50px #9b70ff}
+.loading-track{height:9px;border-radius:20px;background:#ffffff18;overflow:hidden;border:1px solid #ffffff20;margin:13px 0}
+.loading-track span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#ff4fa3,#9b70ff,#45e7ff);box-shadow:0 0 16px #45e7ff;animation:loadProgress 1.65s ease-out forwards}
+.loading-tip{min-height:34px;color:#bfc9e8;font-size:11px;line-height:1.5}
+.loading-percent{font-size:10px;color:#45e7ff;font-weight:900;letter-spacing:2px}
+.portal-screen{background:radial-gradient(circle at 50% 45%,#24205a 0,#0a1028 45%,#050817 100%)}
+.portal-screen.mode-campaign{background:radial-gradient(circle at 50% 45%,#17416a 0,#10102f 48%,#050817 100%)}
+.portal-screen.mode-duel{background:radial-gradient(circle at 50% 45%,#07506a 0,#10102f 48%,#050817 100%)}
+.portal-title{font-size:clamp(25px,7vw,36px);font-weight:1000;letter-spacing:2px;text-shadow:0 0 20px currentColor}
+.portal-screen.mode-solo .portal-title{color:#ff76c0}
+.portal-screen.mode-campaign .portal-title{color:#9cbdff}
+.portal-screen.mode-duel .portal-title{color:#45e7ff}
+.portal-ring{width:164px;height:164px;margin:24px auto;border:3px solid currentColor;border-radius:50%;position:relative;display:grid;place-items:center;box-shadow:0 0 18px currentColor,inset 0 0 24px currentColor;animation:portalOpen 1.35s cubic-bezier(.2,.8,.2,1) both}
+.portal-ring:before,.portal-ring:after{content:"";position:absolute;inset:12px;border:2px dashed currentColor;border-radius:50%;animation:orbitSpin 4s linear infinite}
+.portal-ring:after{inset:31px;border-style:solid;opacity:.45;animation-direction:reverse}
+.portal-core{font-size:42px;filter:drop-shadow(0 0 12px currentColor);animation:corePulse .8s ease-in-out infinite alternate}
+.portal-detail{font-size:12px;color:#d6def7;font-weight:800;letter-spacing:1px;margin:8px 0}
+.portal-tip{font-size:11px;color:#aab4d6;min-height:34px;margin-top:18px}
+@keyframes logoPulse{50%{transform:scale(1.035);filter:brightness(1.3)}}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes loadProgress{to{width:100%}}
+@keyframes portalOpen{0%{transform:scale(.15) rotate(-90deg);opacity:0}65%{transform:scale(1.08) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes corePulse{to{transform:scale(1.22);filter:drop-shadow(0 0 22px currentColor)}}
+@media(prefers-reduced-motion:reduce){.loading-logo,.loading-orbit,.loading-orbit:before,.portal-ring,.portal-ring:before,.portal-ring:after,.portal-core{animation:none}}
+
 </style>
 </head>
 <body><div id="wrap">
@@ -302,6 +337,27 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
  <button class="secondary" id="uGuideBack">RETOUR</button>
 </div></div>
 
+
+<div class="loading-screen" id="startupLoading" aria-label="Chargement de Color Rush">
+ <div class="loading-content">
+  <div class="loading-logo">COLOR<span>RUSH</span></div>
+  <div class="loading-sub">NEON UNIVERSE · V9.7</div>
+  <div class="loading-orbit"></div>
+  <div class="loading-percent">INITIALISATION <span>...</span></div>
+  <div class="loading-track"><span></span></div>
+  <div class="loading-tip">Préparation de ton univers néon…</div>
+ </div>
+</div>
+<div class="loading-screen portal-screen mode-solo hidden" id="portalLoading" aria-label="Préparation de la partie">
+ <div class="loading-content">
+  <div class="portal-title" id="portalTitle">PROCHAINE ARÈNE</div>
+  <div class="portal-ring"><div class="portal-core" id="portalIcon">⚡</div></div>
+  <div class="portal-detail" id="portalDetail">MODE SOLO</div>
+  <div class="loading-track"><span id="portalProgress"></span></div>
+  <div class="portal-tip" id="portalTip">Le défi commence bientôt…</div>
+ </div>
+</div>
+
 <div id="toast"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -358,7 +414,23 @@ function openDifficulty(){renderDifficulties();show('difficulty')}
 function reset(){player={x:w/2,y:h*.78,r:13};obstacles=[];coins=[];bullets=[];enemies=[];particles=[];campaignKey=null;campaignKeyCollected=false;campaignEnemyCount=0;campaignBossSpawned=false;campaignKeySpawnFrame=campaignLevel===1?120:campaignLevel===2?180:campaignLevel===3?480:900+Math.min(12000,(campaignLevel-4)*75);score=0;earned=0;gemEarned=0;frame=0;lastBossFrame=0;speed=difficulties[selectedDifficulty].speed;multiplier=1;multTimer=0;$('score').textContent='0';refresh()}
 function pointer(e){let r=canvas.getBoundingClientRect();player.x=Math.max(18,Math.min(w-18,(e.clientX-r.left)*w/r.width))}
 canvas.addEventListener('pointermove',e=>{if(running&&!paused)pointer(e)});canvas.addEventListener('pointerdown',e=>{if(running&&!paused)pointer(e)});
-function startGame(){if(levelData.level<difficulties[selectedDifficulty].unlock){openDifficulty();return}if(animationId!==null)cancelAnimationFrame(animationId);animationId=null;reset();paused=false;running=true;sessionElapsed=0;gameStartedAt=Date.now();show('game');startMusic('game');animationId=requestAnimationFrame(loop)}
+let portalTimer=null,gameLaunchPending=false;
+function startGameNow(){if(animationId!==null)cancelAnimationFrame(animationId);animationId=null;reset();paused=false;running=true;sessionElapsed=0;gameStartedAt=Date.now();$('portalLoading').classList.add('hidden');show('game');startMusic('game');animationId=requestAnimationFrame(loop)}
+function startGame(){
+ if(levelData.level<difficulties[selectedDifficulty].unlock){openDifficulty();return}
+ if(gameLaunchPending)return;
+ gameLaunchPending=true;
+ const portal=$('portalLoading'),title=$('portalTitle'),detail=$('portalDetail'),icon=$('portalIcon'),tip=$('portalTip');
+ portal.classList.remove('mode-solo','mode-campaign','mode-duel');
+ portal.classList.add('mode-'+(gameMode==='campaign'?'campaign':gameMode==='duel'?'duel':'solo'));
+ if(gameMode==='campaign'){title.textContent='PORTAIL GALACTIQUE';detail.textContent='CAMPAGNE · NIVEAU '+campaignLevel;icon.textContent='🔑';tip.textContent='Récupère la clé pour valider ce niveau.'}
+ else if(gameMode==='duel'){title.textContent='NEON DUEL ARENA';detail.textContent='DUEL EN LIGNE · 1 CONTRE 1';icon.textContent='⚔️';tip.textContent='Ton adversaire arrive. Que le meilleur gagne !'}
+ else{title.textContent='PROCHAINE ARÈNE';detail.textContent='MODE SOLO · '+difficulties[selectedDifficulty].name.toUpperCase();icon.textContent='⚡';tip.textContent='Concentre-toi, esquive et bats ton record !'}
+ const bar=$('portalProgress');bar.style.animation='none';void bar.offsetWidth;bar.style.animation='loadProgress 1.45s ease-out forwards';
+ portal.classList.remove('hidden');
+ if(portalTimer)clearTimeout(portalTimer);
+ portalTimer=setTimeout(()=>{portalTimer=null;gameLaunchPending=false;startGameNow()},1550);
+}
 function pauseGame(){if(!running||paused)return;if(gameMode==='duel'&&window.CR6NetworkPause&&!window.CR6RemotePause)window.CR6NetworkPause();if(window.CR6RemotePause)window.CR6RemotePause=false;sessionElapsed+=Date.now()-gameStartedAt;paused=true;$('pauseScore').textContent=Math.floor(score/5);$('pauseCoins').textContent=earned;stopMusic();show('pause')}
 function resumeGame(){if(!running||!paused)return;if(gameMode==='duel'&&window.CR6NetworkReady&&!window.CR6RemoteResume){window.CR6NetworkReady();return}if(window.CR6RemoteResume)window.CR6RemoteResume=false;paused=false;gameStartedAt=Date.now();show('game');startMusic('game');animationId=requestAnimationFrame(loop);beep(520)}
 function quitGame(){if(!running)return;if(gameMode==='duel'&&window.CR6NetworkAbandon)window.CR6NetworkAbandon();if(!paused)sessionElapsed+=Date.now()-gameStartedAt;running=false;paused=false;if(animationId!==null)cancelAnimationFrame(animationId);animationId=null;stopMusic();stats.playMs+=sessionElapsed;save();refresh();show('home')}
@@ -502,6 +574,8 @@ function toggleSound(){sound=!sound;save();refresh();beep(600)}$('soundToggle').
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(running&&!paused)pauseGame();else if(running&&paused)resumeGame()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!paused)pauseGame()});
 checkDaily();checkWeekly();checkSeason();refresh();renderDaily();show('home');
+const startup=$('startupLoading');
+setTimeout(()=>{if(startup)startup.classList.add('hidden')},1750);
 
 // Helpers partagés avec le script social V8.1 situé juste après cette IIFE.
 window.$ = $;
