@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080b1c">
-<title>Color Rush V11 – Neon Legends</title>
+<title>Color Rush V11.1 – Neon Legends Fix</title>
 <style>
 :root{--bg:#080b1c;--panel:#111832;--pink:#ff4fa3;--cyan:#45e7ff;--purple:#9b70ff;--gold:#ffd166;--text:#f7f8ff;--muted:#aab4d6}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;touch-action:none}
@@ -36,6 +36,9 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 .chest-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .chest-card{padding:12px 8px;border:1px solid #ffffff22;border-radius:16px;background:linear-gradient(145deg,#ffffff12,#ffffff05);text-align:center}
 .chest-icon{font-size:35px;filter:drop-shadow(0 0 12px #9b70ff);margin:4px}
+.chest-gift-button{display:block;width:100%;margin:5px 0 9px;padding:13px 8px;border:1px solid #b88cff88;border-radius:15px;background:radial-gradient(circle at 50% 20%,#8e55d855,#25164e);font-size:42px;line-height:1.2;box-shadow:0 0 18px #9b70ff44;animation:giftFloat 2s ease-in-out infinite}
+.chest-gift-button:active{transform:scale(.94)}
+@keyframes giftFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .mythic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
 .mythic-card{padding:8px 3px;border:1px solid #ff65ed44;border-radius:12px;background:#ff65ed0b;font-size:10px;overflow:hidden}
 .mythic-card .dot{width:30px;height:30px}
@@ -192,7 +195,7 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 @media(prefers-reduced-motion:reduce){.loading-logo,.loading-orbit,.loading-orbit:before,.portal-ring,.portal-ring:before,.portal-ring:after,.portal-core{animation:none}}
 
 
-/* V11 NEON LEGENDS */
+/* V11.1 NEON LEGENDS */
 .custom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
 .custom-card{padding:10px 8px;border:1px solid #ffffff20;border-radius:14px;background:linear-gradient(140deg,#ffffff12,#ffffff05);text-align:center;min-width:0}
 .custom-preview{height:48px;display:grid;place-items:center;font-size:30px;margin-bottom:5px;filter:drop-shadow(0 0 10px #45e7ff66)}
@@ -216,7 +219,7 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 <div id="rivalView"><b>ADVERSAIRE EN DIRECT</b><canvas id="rivalCanvas" width="256" height="156"></canvas><div id="rivalMeta">En attente…</div></div>
 
 <div class="overlay" id="home"><div class="panel">
-<div class="tag">✦ NEON UNIVERSE · V11 · NEON LEGENDS ✦</div><div class="brand">COLOR<span>RUSH</span></div>
+<div class="tag">✦ NEON UNIVERSE · V11.1 · NEON LEGENDS ✦</div><div class="brand">COLOR<span>RUSH</span></div>
 <p>Esquive. Survis. Deviens une légende.</p>
 <div class="hero"><div class="hero-orb" id="homeOrb"></div><div class="pill" id="homeIdentity">NOUVEAU JOUEUR</div><div class="small" style="margin-top:7px">NIVEAU <b id="homeLevel">1</b> · <span id="homeXPText">0 / 100 XP</span></div><div class="levelbar"><span id="homeXP" style="width:0%"></span></div><div class="small" id="homeSeasonInfo">SAISON · PALIER 1</div></div>
 <div class="currencyline"><div class="currency coin">🪙 <span id="coinsHome">0</span></div><div class="currency gem">💎 <span id="gemsHome">0</span></div></div>
@@ -274,7 +277,7 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 <div class="overlay hidden" id="over"><div class="panel"><div class="tag">✦ RUN TERMINÉE ✦</div><h1>BIEN JOUÉ !</h1><p>Score : <b id="final">0</b><br>Pièces gagnées : <b id="earned">0</b></p><div class="stats"><div class="stat">RECORD DU MODE<b id="bestEnd">0</b></div><div class="stat">TOTAL PIÈCES<b id="coinsEnd">0</b></div></div><div class="stats"><div class="stat">DIAMANTS GAGNÉS<b id="gemsEarned">0</b></div><div class="stat">XP GAGNÉE<b id="xpEarned">0</b></div></div><p class="small" id="endDifficulty"></p><div id="duelProResult" class="hidden"></div><button id="again">🚀 REJOUER</button><button class="secondary" id="homeBtn">MENU PRINCIPAL</button></div></div>
 
 <div class="overlay hidden" id="modes"><div class="panel">
-<div class="tag">✦ NEON UNIVERSE · V11 NEON LEGENDS ✦</div><h1>CHOISIS TON UNIVERS</h1>
+<div class="tag">✦ NEON UNIVERSE · V11.1 NEON LEGENDS ✦</div><h1>CHOISIS TON UNIVERS</h1>
 <p>Solo, campagne de 500 niveaux et duels en ligne : trois façons de devenir une légende.</p>
 <div class="mode-grid">
 <div class="mode-card"><b>🎮 MODE SOLO</b><span>Survis le plus longtemps possible. 4 difficultés et ton meilleur score.</span><button id="modeSolo">JOUER EN SOLO</button></div>
@@ -389,7 +392,7 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 <div class="loading-screen" id="startupLoading" aria-label="Chargement de Color Rush">
  <div class="loading-content">
   <div class="loading-logo">COLOR<span>RUSH</span></div>
-  <div class="loading-sub">NEON UNIVERSE · V11 NEON LEGENDS</div>
+  <div class="loading-sub">NEON UNIVERSE · V11.1 NEON LEGENDS</div>
   <div class="loading-orbit"></div>
   <div class="loading-percent">INITIALISATION <span>...</span></div>
   <div class="loading-track"><span></span></div>
@@ -410,7 +413,7 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 
 
 <div class="overlay hidden" id="loadout"><div class="panel">
- <div class="tag">✦ NEON FORGE · V11 ✦</div><h1>🧬 ATELIER & POUVOIRS</h1>
+ <div class="tag">✦ NEON FORGE · V11.1 ✦</div><h1>🧬 ATELIER & POUVOIRS</h1>
  <p>Personnalise ton noyau, ton arène et les météorites. Choisis aussi le pouvoir à utiliser pendant la prochaine partie.</p>
  <div class="currencyline"><div class="currency coin">🪙 <span id="loadoutCoins">0</span></div><div class="currency gem">💎 <span id="loadoutGems">0</span></div></div>
  <h2>🎨 Noyaux spéciaux</h2><div class="custom-grid" id="specialSkinGallery"></div>
@@ -430,7 +433,7 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 </div></div>
 
 <div class="overlay hidden" id="chestVault"><div class="panel">
- <div class="tag">✦ NEON VAULT · COLLECTION EXCLUSIVE ✦</div>
+ <div class="tag">✦ NEON VAULT · V11.1 FIX ✦</div>
  <h1>🎁 COFFRES MYTHIQUES</h1>
  <p>Gagne ou achète des coffres avec les pièces du jeu. Les probabilités sont affichées avant ouverture ; aucun tirage aléatoire payant avec de l’argent réel.</p>
  <div class="currencyline"><div class="currency coin">🪙 <span id="vaultCoins">0</span></div><div class="currency gem">💎 <span id="vaultGems">0</span></div></div>
@@ -1028,7 +1031,7 @@ wire('uOpenDuelRanks',()=>{if(typeof window.show==='function'){window.show('duel
 const home=$('home');
 if(home){
  const menu=home.querySelector('.menu-grid');
- if(menu){const b=document.createElement('button');b.id='ultimateOpen';b.className='ultimate-launch';b.textContent='🌌 CENTRE NEON · V11 NEON LEGENDS';b.style.gridColumn='1 / -1';menu.appendChild(b);b.addEventListener('click',openHub)}
+ if(menu){const b=document.createElement('button');b.id='ultimateOpen';b.className='ultimate-launch';b.textContent='🌌 CENTRE NEON · V11.1 NEON LEGENDS';b.style.gridColumn='1 / -1';menu.appendChild(b);b.addEventListener('click',openHub)}
 }
 const friendButton=$('friendsOpen');if(friendButton)friendButton.addEventListener('click',()=>write('cr97_social_seen',true));
 if($('play'))$('play').addEventListener('dblclick',openHub);
@@ -1038,6 +1041,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('ultima
 const MYTHIC_START=100, MYTHIC_END=199;
 const chestKey='crV10_chests';
 let chestData=readChestData();
+let chestAnimationTimer=null;
+function openV11Panel(id){document.querySelectorAll('.overlay').forEach(el=>el.classList.add('hidden'));const target=$(id);if(target)target.classList.remove('hidden');const hud=$('hud');if(hud)hud.classList.add('hidden');}
 function readChestData(){
  try{
   const v=JSON.parse(localStorage.getItem(chestKey)||'null');
@@ -1106,32 +1111,44 @@ function drawChest(type){
 function chestSound(reveal=false,rarity='common'){if(!sound)return;const ac=getAudio();if(!ac)return;try{const now=ac.currentTime;const seq=reveal?(rarity==='mythic'?[392,523,659,880,1175]:[330,440,554,740]):[110,165,220,330];seq.forEach((f,i)=>{let o=ac.createOscillator(),g=ac.createGain();o.type=reveal?'triangle':'sine';o.frequency.setValueAtTime(f,now+i*(reveal?.085:.12));g.gain.setValueAtTime(.0001,now+i*(reveal?.085:.12));g.gain.linearRampToValueAtTime(reveal?.07:.055,now+i*(reveal?.085:.12)+.025);g.gain.exponentialRampToValueAtTime(.0001,now+i*(reveal?.085:.12)+.19);o.connect(g);g.connect(ac.destination);o.start(now+i*(reveal?.085:.12));o.stop(now+i*(reveal?.085:.12)+.2)});if(!reveal){let o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(75,now);o.frequency.exponentialRampToValueAtTime(35,now+.42);g.gain.setValueAtTime(.06,now);g.gain.exponentialRampToValueAtTime(.001,now+.45);o.connect(g);g.connect(ac.destination);o.start(now);o.stop(now+.46)}}catch(e){}}
 function playChestCinematic(type,def,reward,rewardSub,rewardIcon,rewardKind,pity){
  const panel=$('chestOpeningPanel'),emoji=$('chestOpeningEmoji'),btn=$('chestOpeningContinue');
+ if(chestAnimationTimer){clearTimeout(chestAnimationTimer);chestAnimationTimer=null}
  $('chestOpeningTag').textContent='✦ '+def.name.toUpperCase()+' ✦';
- $('chestOpeningTitle').textContent='TON COFFRE S’OUVRE…';
- $('chestOpeningHint').textContent='Il renferme peut-être une belle surprise…';
+ $('chestOpeningTitle').textContent='TON CADEAU S’OUVRE…';
+ $('chestOpeningHint').textContent='Appuie sur le cadeau… il révèle son contenu !';
  $('chestOpeningRewardName').textContent='';$('chestOpeningRewardSub').textContent='';
  $('chestOpeningReward').style.opacity='0';btn.disabled=true;btn.textContent='OUVERTURE…';
- emoji.textContent=def.icon;panel.classList.remove('opening','reveal');
- showPanel('chestOpening');
+ emoji.textContent='🎁';panel.classList.remove('opening','reveal');
+ openV11Panel('chestOpening');
  void panel.offsetWidth;panel.classList.add('opening');chestSound(false);
- setTimeout(()=>{
-  panel.classList.remove('opening');panel.classList.add('reveal');chestSound(true,rewardKind==='skin'?'mythic':'common');
+ chestAnimationTimer=setTimeout(()=>{
+  chestAnimationTimer=null;panel.classList.remove('opening');panel.classList.add('reveal');chestSound(true,rewardKind==='skin'?'mythic':'common');
   $('chestOpeningTitle').textContent=rewardKind==='skin'?'✨ SKIN MYTHIQUE !':'🎉 RÉCOMPENSE DÉBLOQUÉE !';
-  $('chestOpeningHint').textContent=pity?'La protection a garanti ce skin !':'Voici ce que tu as obtenu :';
-  emoji.textContent='🎁';
+  $('chestOpeningHint').textContent=pity?'La protection a garanti ce skin !':'Voici ce que ton cadeau contenait :';
+  emoji.textContent='✨';$('chestOpeningReward').style.opacity='1';
   $('chestOpeningRewardName').textContent=rewardIcon+' '+reward;
   $('chestOpeningRewardSub').textContent=rewardSub;
   btn.disabled=false;btn.textContent='RÉCUPÉRER LA RÉCOMPENSE';
- },1550);
+ },1700);
 }
 function closeChestCinematic(){
- const panel=$('chestOpeningPanel');panel.classList.remove('opening','reveal');
- showPanel('chestVault');renderChestVault();window.dispatchEvent(new Event('crV10WalletUpdated'));
+ const panel=$('chestOpeningPanel');if(chestAnimationTimer){clearTimeout(chestAnimationTimer);chestAnimationTimer=null}panel.classList.remove('opening','reveal');
+ openV11Panel('chestVault');renderChestVault();window.dispatchEvent(new Event('crV10WalletUpdated'));
 }
 
 function bankVault(amount){const n=Math.max(0,Number(read('cr3_coins',0))||0)+amount;localStorage.setItem('cr3_coins',JSON.stringify(n))}
 function gemVault(amount){const n=Math.max(0,Number(read('cr45_gems',0))||0)+amount;localStorage.setItem('cr45_gems',JSON.stringify(n))}
 function toastVault(msg){if(typeof window.toast==='function')window.toast(msg);else{const t=$('toast');if(t){t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}}}
+function openOrBuyChest(type){
+ const def=chestTypes[type];if(!def)return;
+ const available=Number(chestData.tokens[type])||0;
+ if(available>0){drawChest(type);return}
+ const balance=Math.max(0,Number(read('cr3_coins',0))||0);
+ if(balance<def.price){toastVault('Il te manque '+(def.price-balance)+' pièces pour ce coffre.');return}
+ localStorage.setItem('cr3_coins',JSON.stringify(balance-def.price));bank=balance-def.price;
+ chestData.tokens[type]=(Number(chestData.tokens[type])||0)+1;saveChestData();save();
+ window.dispatchEvent(new Event('crV10WalletUpdated'));
+ drawChest(type);
+}
 function renderChestVault(){
  syncChestEarnings();
  const c=read('cr3_coins',0),g=read('cr45_gems',0);
@@ -1144,9 +1161,13 @@ function renderChestVault(){
  dailyBtn.onclick=()=>{if(chestData.lastDaily===todayKey)return;chestData.lastDaily=todayKey;chestData.tokens.classic++;saveChestData();renderChestVault();toastVault('Un coffre classique a été ajouté !')};
  $('chestCards').innerHTML='';
  Object.entries(chestTypes).forEach(([key,d])=>{
-  const token=chestData.tokens[key]||0,card=document.createElement('div');card.className='chest-card';
-  card.innerHTML='<div class="chest-icon">'+d.icon+'</div><b>'+d.name+'</b><div class="small">Disponibles : '+token+'</div><div class="small">Pièces '+d.odds.coins+'% · Diamants '+d.odds.gems+'% · Skin '+d.odds.skin+'%</div>';
-  const btn=document.createElement('button');btn.textContent=token?'OUVRIR · '+token:'ACHETER · '+d.price+' 🪙';btn.disabled=token?false:Number(read('cr3_coins',0))<d.price;btn.onclick=()=>{if(token){drawChest(key);return}let bal=Number(read('cr3_coins',0))||0;if(bal<d.price)return;bal-=d.price;localStorage.setItem('cr3_coins',JSON.stringify(bal));bank=bal;chestData.tokens[key]=(chestData.tokens[key]||0)+1;saveChestData();window.dispatchEvent(new Event('crV10WalletUpdated'));renderChestVault();toastVault(d.name+' acheté !')};card.append(btn);$('chestCards').append(card);
+  const token=Number(chestData.tokens[key])||0,card=document.createElement('div');card.className='chest-card';
+  const gift=document.createElement('button');gift.type='button';gift.className='chest-gift-button';gift.textContent='🎁';gift.setAttribute('aria-label','Ouvrir '+d.name);gift.addEventListener('click',()=>openOrBuyChest(key));
+  const title=document.createElement('b');title.textContent=d.name;
+  const count=document.createElement('div');count.className='small';count.textContent='Disponibles : '+token;
+  const odds=document.createElement('div');odds.className='small';odds.textContent='Pièces '+d.odds.coins+'% · Diamants '+d.odds.gems+'% · Skin '+d.odds.skin+'%';
+  const action=document.createElement('div');action.className='small';action.textContent=token?'TOUCHE LE CADEAU POUR OUVRIR':'TOUCHE LE CADEAU · '+d.price+' 🪙';
+  card.append(gift,title,count,odds,action);$('chestCards').append(card);
  });
  const all=Array.from({length:100},(_,i)=>i+100);
  $('mythicGallery').innerHTML=all.map(id=>{
@@ -1170,9 +1191,9 @@ function renderChestVault(){
  }));
  $('chestHistory').innerHTML=chestData.history.length?chestData.history.map(h=>'<div class="chest-history"><b>'+safeChestText(h.reward)+'</b><div class="small">'+safeChestText(chestTypes[h.type]?.name||'Coffre')+' · '+safeChestText(h.at)+'</div></div>').join(''):'<div class="small">Aucune ouverture pour le moment.</div>';
 }
-function openChestVault(){renderChestVault();showPanel('chestVault')}
+function openChestVault(){renderChestVault();openV11Panel('chestVault')}
 wire('openChestVault',openChestVault);
-wire('chestVaultClose',()=>{showPanel('shop');window.dispatchEvent(new Event('crV10WalletUpdated'))});
+wire('chestVaultClose',()=>{openV11Panel('shop');window.dispatchEvent(new Event('crV10WalletUpdated'))});
 wire('chestOpeningContinue',closeChestCinematic);
 
 
@@ -1186,7 +1207,13 @@ function renderLoadout(){
  $('meteorGallery').innerHTML='';meteorDefs.forEach(d=>{let has=meteorOwned.includes(d.id),active=meteorSelected===d.id,c=document.createElement('div');c.className='custom-card';c.innerHTML='<div class="custom-preview">'+d.icon+'</div><b>'+d.name+'</b><div class="small">Apparence des météorites</div>';let b=document.createElement('button');b.textContent=active?'ACTIF':has?'ÉQUIPER':d.price+(d.currency==='gem'?' 💎':' 🪙');b.disabled=active||(!has&&(d.currency==='gem'?gems<d.price:bank<d.price));b.onclick=()=>{if(!has){if(d.currency==='gem'){if(gems<d.price)return;gems-=d.price}else if(!buyWithCoins(d.price))return;meteorOwned.push(d.id)}meteorSelected=d.id;save();renderLoadout();};c.append(b);$('meteorGallery').append(c)});
  $('powerGallery').innerHTML='';powerDefs.forEach(d=>{let has=powerData.owned.includes(d.id),active=powerData.selected===d.id,c=document.createElement('div');c.className='power-card';let info=document.createElement('div');info.innerHTML='<b>'+d.icon+' '+d.name+'</b><div class="small">'+d.desc+'</div>';let b=document.createElement('button');b.textContent=active?'SÉLECTIONNÉ':has?'CHOISIR':d.price+' 🪙';b.disabled=active||(!has&&bank<d.price);b.onclick=()=>{if(!has){if(!buyWithCoins(d.price))return;powerData.owned.push(d.id)}powerData.selected=d.id;save();renderLoadout();updatePowerButton()};c.append(info,b);$('powerGallery').append(c)});
 }
-$('loadoutOpen').onclick=()=>{renderLoadout();showPanel('loadout')};$('loadoutClose').onclick=()=>showPanel('home');$('homeChestOpen').onclick=()=>openChestVault();
+// V11.1 — branchements centralisés et résistants aux anciens gestionnaires.
+const loadoutButton=$('loadoutOpen'),chestButton=$('homeChestOpen'),loadoutCloseButton=$('loadoutClose'),vaultCloseButton=$('chestVaultClose');
+if(loadoutButton){loadoutButton.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();renderLoadout();openV11Panel('loadout')},true)}
+if(chestButton){chestButton.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openChestVault()},true)}
+if(loadoutCloseButton)loadoutCloseButton.addEventListener('click',()=>openV11Panel('home'));
+if(vaultCloseButton)vaultCloseButton.addEventListener('click',()=>openV11Panel('shop'));
+if($('chestOpeningContinue'))$('chestOpeningContinue').addEventListener('click',closeChestCinematic);
 
 refreshHub();
 })();
