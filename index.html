@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080b1c">
-<title>Color Rush V10.0 – Ultimate Edition</title>
+<title>Color Rush V10.0 – Final Edition</title>
 <style>
 :root{--bg:#080b1c;--panel:#111832;--pink:#ff4fa3;--cyan:#45e7ff;--purple:#9b70ff;--gold:#ffd166;--text:#f7f8ff;--muted:#aab4d6}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;touch-action:none}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% 10%,#572c9b40,transparent 42%),radial-gradient(ellipse at 90% 80%,#087eaa35,transparent 40%)}
 #wrap{position:relative;width:100%;height:100%;display:grid;place-items:center}canvas{width:100vw;height:100dvh;max-width:520px;display:block;background:linear-gradient(180deg,#111a39,#080b1c)}
-.overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:12px;background:#050817e8;backdrop-filter:blur(13px);overflow:auto}.hidden{display:none!important}
+.overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));background:#050817e8;backdrop-filter:blur(13px);overflow:auto}.hidden{display:none!important}
 .panel{width:min(450px,100%);max-height:96dvh;overflow:auto;padding:21px 16px;border-radius:27px;text-align:center;background:linear-gradient(145deg,#1c2850f5,#10172ff7);border:1px solid #8da7ff30;box-shadow:0 20px 70px #0009,0 0 35px #765aff12;position:relative}
 .panel:before{content:"";position:absolute;inset:0;border-radius:27px;padding:1px;background:linear-gradient(130deg,#ff4fa355,#45e7ff22,#9b70ff55);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;pointer-events:none}
 h1{font-size:29px;line-height:1.05;margin:0 0 9px;font-weight:1000}h2{font-size:17px;margin:12px 0 8px}p{color:#c6cfea;line-height:1.45;margin:10px 0 15px}
@@ -28,12 +28,13 @@ button:active{transform:scale(.97);filter:brightness(1.2)}button:disabled{opacit
 .rank{display:flex;justify-content:space-between;align-items:center;padding:10px;background:#ffffff0c;border:1px solid #ffffff12;border-radius:11px;margin:6px 0;gap:8px;font-size:12px}#podium{display:flex;align-items:flex-end;justify-content:center;gap:7px;margin:18px 0 12px}.podium-player{flex:1;padding:10px 4px;border-radius:14px 14px 5px 5px;background:linear-gradient(180deg,#ffffff20,#ffffff08);overflow:hidden}.podium-player b{display:block;font-size:11px;overflow-wrap:anywhere}.podium-player span{display:block;font-size:24px;margin-bottom:6px}.podium-player small{font-size:10px;color:var(--muted)}.podium-first{min-height:115px;border:1px solid #ffd16688}.podium-second{min-height:95px}.podium-third{min-height:80px}
 .profile-avatar{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;font-size:34px;background:linear-gradient(135deg,#ff4fa3,#825cff,#45e7ff);box-shadow:0 0 28px #9b70ff66}
 input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff2a;background:#080e25;color:white;font-size:15px;outline:none;margin:8px 0}
-#toast{position:absolute;z-index:20;bottom:25px;left:50%;transform:translateX(-50%);padding:11px 17px;border-radius:30px;background:#1a2850;border:1px solid #45e7ff66;box-shadow:0 0 25px #45e7ff22;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+#toast{position:absolute;z-index:20;bottom:calc(25px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:11px 17px;border-radius:30px;background:#1a2850;border:1px solid #45e7ff66;box-shadow:0 0 25px #45e7ff22;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
 #toast.show{opacity:1}.currencyline{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:10px 0}.currency{padding:8px 12px;border-radius:13px;background:#ffffff0d;border:1px solid #ffffff20;font-weight:900}.gem{color:#6beaff;text-shadow:0 0 12px #45e7ff88}.coin{color:#ffd166}
 .shopitem,.mission,.difficulty-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px;background:#ffffff0b;border:1px solid #ffffff18;border-radius:14px;margin:8px 0;text-align:left}.shopitem button{width:112px;margin:0}.mission,.difficulty-card{display:block}.mission button,.difficulty-card button{margin-top:8px}
 .rarity{font-size:9px;font-weight:900;letter-spacing:1px;margin-top:3px}.common{color:#c4cce0}.rare{color:#55dfff}.epic{color:#c19aff}.legendary{color:#ffd166}
 .musicbox{background:#ffffff0b;border:1px solid #ffffff16;border-radius:15px;padding:12px;margin:9px 0;text-align:left}.musicline{display:flex;align-items:center;justify-content:space-between;gap:8px}.musicline button{width:auto;min-width:105px;margin:0;padding:9px;font-size:10px}.musicbox input{width:100%;accent-color:var(--pink);margin-top:8px}
 @media(max-height:740px){.panel{padding:15px 13px}.hero{padding:11px;margin:8px 0}.hero-orb{width:58px;height:58px}.brand{font-size:36px}.stat{padding:7px 4px}.stat b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 #rivalView{display:none;position:absolute;z-index:4;top:57px;right:8px;width:142px;padding:6px;border:1px solid #45e7ff77;border-radius:13px;background:#080e25eF;box-shadow:0 0 18px #45e7ff22;pointer-events:none}
 #rivalView b{display:block;font-size:9px;color:#45e7ff;margin:0 0 4px;text-align:center;letter-spacing:1px}
 #rivalCanvas{display:block;width:128px;height:78px;border-radius:8px;background:#111a39}
@@ -169,7 +170,7 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 <div id="rivalView"><b>ADVERSAIRE EN DIRECT</b><canvas id="rivalCanvas" width="256" height="156"></canvas><div id="rivalMeta">En attente…</div></div>
 
 <div class="overlay" id="home"><div class="panel">
-<div class="tag">✦ NEON UNIVERSE · V10.0 · GAMEPLAY EVOLUTION ✦</div><div class="brand">COLOR<span>RUSH</span></div>
+<div class="tag">✦ NEON UNIVERSE · V10.0 · FINAL EDITION ✦</div><div class="brand">COLOR<span>RUSH</span></div>
 <p>Esquive. Survis. Deviens une légende.</p>
 <div class="hero"><div class="hero-orb" id="homeOrb"></div><div class="pill" id="homeIdentity">NOUVEAU JOUEUR</div><div class="small" style="margin-top:7px">NIVEAU <b id="homeLevel">1</b> · <span id="homeXPText">0 / 100 XP</span></div><div class="levelbar"><span id="homeXP" style="width:0%"></span></div><div class="small" id="homeSeasonInfo">SAISON · PALIER 1</div></div>
 <div class="currencyline"><div class="currency coin">🪙 <span id="coinsHome">0</span></div><div class="currency gem">💎 <span id="gemsHome">0</span></div></div>
@@ -227,7 +228,7 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 <div class="overlay hidden" id="over"><div class="panel"><div class="tag">✦ RUN TERMINÉE ✦</div><h1>BIEN JOUÉ !</h1><p>Score : <b id="final">0</b><br>Pièces gagnées : <b id="earned">0</b></p><div class="stats"><div class="stat">RECORD DU MODE<b id="bestEnd">0</b></div><div class="stat">TOTAL PIÈCES<b id="coinsEnd">0</b></div></div><div class="stats"><div class="stat">DIAMANTS GAGNÉS<b id="gemsEarned">0</b></div><div class="stat">XP GAGNÉE<b id="xpEarned">0</b></div></div><p class="small" id="endDifficulty"></p><div id="duelProResult" class="hidden"></div><button id="again">🚀 REJOUER</button><button class="secondary" id="homeBtn">MENU PRINCIPAL</button></div></div>
 
 <div class="overlay hidden" id="modes"><div class="panel">
-<div class="tag">✦ NEON UNIVERSE · V10.0 ULTIMATE EDITION ✦</div><h1>CHOISIS TON UNIVERS</h1>
+<div class="tag">✦ NEON UNIVERSE · V10.0 FINAL EDITION ✦</div><h1>CHOISIS TON UNIVERS</h1>
 <p>Solo, campagne de 500 niveaux et duels en ligne : trois façons de devenir une légende.</p>
 <div class="mode-grid">
 <div class="mode-card"><b>🎮 MODE SOLO</b><span>Survis le plus longtemps possible. 4 difficultés et ton meilleur score.</span><button id="modeSolo">JOUER EN SOLO</button></div>
@@ -279,6 +280,7 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
   <button class="secondary" id="uChallenges">🎯 DÉFIS</button>
   <button class="secondary" id="uHelp">📖 GUIDE</button>
  </div>
+ <div class="ultimate-card"><b>💾 SAUVEGARDE DE TA PROGRESSION</b><div class="ultimate-muted">Exporte une copie de tes données Color Rush pour les conserver. Tu peux ensuite importer ce fichier sur un autre appareil. L’import remplace les données locales Color Rush de cet appareil.</div><div class="row"><button class="cyanbtn" id="uExportSave">EXPORTER</button><button class="secondary" id="uImportSave">IMPORTER</button></div><input id="uSaveFile" type="file" accept="application/json,.json" hidden><div class="ultimate-muted" id="uSaveStatus" aria-live="polite">Les sauvegardes restent sous ton contrôle.</div></div>
  <div class="ultimate-card"><b>🛡️ État des services</b><div class="ultimate-muted">Profil et progression locale : actifs. Amis et duels : services Supabase existants. Les classements de ligue et événements affichés ici sont personnels sur cet appareil, pas encore des classements mondiaux synchronisés.</div></div>
  <button class="secondary" id="uHubClose">RETOUR AU MENU</button>
 </div></div>
@@ -341,7 +343,7 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 <div class="loading-screen" id="startupLoading" aria-label="Chargement de Color Rush">
  <div class="loading-content">
   <div class="loading-logo">COLOR<span>RUSH</span></div>
-  <div class="loading-sub">NEON UNIVERSE · V10.0</div>
+  <div class="loading-sub">NEON UNIVERSE · V10.0 FINAL</div>
   <div class="loading-orbit"></div>
   <div class="loading-percent">INITIALISATION <span>...</span></div>
   <div class="loading-track"><span></span></div>
@@ -755,7 +757,7 @@ $('sendFriendRequest').onclick=async()=>{let code=$('friendCodeInput').value.tri
 
 </script>
 <script>
-/* COLOR RUSH V9.7 — progression étendue, événements et collection */
+/* COLOR RUSH V10 FINAL — progression, événements, collection et sauvegarde portable */
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
@@ -873,6 +875,31 @@ function renderChallenges(){
  $('uChallengeList').innerHTML=items.map(x=>'<div class="ultimate-card"><b>'+safeText(x[0])+'</b><div class="ultimate-progress"><span style="width:'+(x[1]/x[2]*100)+'%"></span></div><div class="ultimate-muted">'+x[1]+' / '+x[2]+'</div></div>').join('');
 }
 function openHub(){refreshHub();showPanel('ultimateHub')}
+// V10 FINAL: portable, JSON-only local save backup. Never imports executable content.
+function exportSave(){
+ const data={};
+ for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&/^cr[a-z0-9_]*$/i.test(key)){data[key]=localStorage.getItem(key)}}
+ const payload={format:'color-rush-save',version:1,createdAt:new Date().toISOString(),data};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='color-rush-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ $('uSaveStatus').textContent=Object.keys(data).length+' éléments exportés. Garde ce fichier dans un endroit sûr.';
+}
+async function importSave(file){
+ if(!file)return;
+ if(file.size>2*1024*1024){$('uSaveStatus').textContent='Fichier trop volumineux (maximum 2 Mo).';return}
+ try{
+  const payload=JSON.parse(await file.text());
+  if(!payload||payload.format!=='color-rush-save'||payload.version!==1||!payload.data||typeof payload.data!=='object'||Array.isArray(payload.data))throw new Error('Format de sauvegarde non reconnu.');
+  const entries=Object.entries(payload.data);
+  if(entries.length>100)throw new Error('Trop de données dans ce fichier.');
+  for(const [key,value] of entries){if(!/^cr[a-z0-9_]{1,60}$/i.test(key)||typeof value!=='string'||value.length>500000)throw new Error('Fichier invalide ou données non autorisées.')}
+  if(!confirm('Importer cette sauvegarde ? Les données Color Rush actuellement présentes sur cet appareil seront remplacées.'))return;
+  for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(key&&/^cr[a-z0-9_]*$/i.test(key))localStorage.removeItem(key)}
+  for(const [key,value] of entries)localStorage.setItem(key,value);
+  $('uSaveStatus').textContent='Sauvegarde importée. Rechargement…';
+  setTimeout(()=>location.reload(),500);
+ }catch(err){$('uSaveStatus').textContent='Import impossible : '+(err&&err.message?err.message:'fichier illisible')}
+}
 function wire(id,fn){const el=$(id);if(el)el.addEventListener('click',fn)}
 wire('uHubClose',backHome);
 wire('uEvents',()=>{renderEvent();showPanel('ultimateEvents')});
@@ -883,11 +910,15 @@ wire('uChallenges',()=>{renderChallenges();showPanel('ultimateChallenges')});
 wire('uHelp',()=>showPanel('ultimateGuide'));
 wire('uEventsBack',openHub);wire('uLeagueBack',openHub);wire('uCollectionBack',openHub);wire('uTrophiesBack',openHub);wire('uChallengesBack',openHub);wire('uGuideBack',openHub);
 wire('uEventClaim',claimEvent);
+wire('uExportSave',exportSave);
+wire('uImportSave',()=>$('uSaveFile').click());
+wire('uSaveFile',()=>{});
+if($('uSaveFile'))$('uSaveFile').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];importSave(file);e.target.value=''});
 wire('uOpenDuelRanks',()=>{if(typeof window.show==='function'){window.show('duelRanks');if($('duelRanksRefresh'))$('duelRanksRefresh').click()}else backHome()});
 const home=$('home');
 if(home){
  const menu=home.querySelector('.menu-grid');
- if(menu){const b=document.createElement('button');b.id='ultimateOpen';b.className='ultimate-launch';b.textContent='🌌 CENTRE NEON · V10.0';b.style.gridColumn='1 / -1';menu.appendChild(b);b.addEventListener('click',openHub)}
+ if(menu){const b=document.createElement('button');b.id='ultimateOpen';b.className='ultimate-launch';b.textContent='🌌 CENTRE NEON · V10.0 FINAL';b.style.gridColumn='1 / -1';menu.appendChild(b);b.addEventListener('click',openHub)}
 }
 const friendButton=$('friendsOpen');if(friendButton)friendButton.addEventListener('click',()=>write('cr97_social_seen',true));
 if($('play'))$('play').addEventListener('dblclick',openHub);
