@@ -31,7 +31,16 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 #toast{position:absolute;z-index:20;bottom:calc(25px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:11px 17px;border-radius:30px;background:#1a2850;border:1px solid #45e7ff66;box-shadow:0 0 25px #45e7ff22;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
 #toast.show{opacity:1}.currencyline{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:10px 0}.currency{padding:8px 12px;border-radius:13px;background:#ffffff0d;border:1px solid #ffffff20;font-weight:900}.gem{color:#6beaff;text-shadow:0 0 12px #45e7ff88}.coin{color:#ffd166}
 .shopitem,.mission,.difficulty-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px;background:#ffffff0b;border:1px solid #ffffff18;border-radius:14px;margin:8px 0;text-align:left}.shopitem button{width:112px;margin:0}.mission,.difficulty-card{display:block}.mission button,.difficulty-card button{margin-top:8px}
-.rarity{font-size:9px;font-weight:900;letter-spacing:1px;margin-top:3px}.common{color:#c4cce0}.rare{color:#55dfff}.epic{color:#c19aff}.legendary{color:#ffd166}
+.rarity{font-size:9px;font-weight:900;letter-spacing:1px;margin-top:3px}.common{color:#c4cce0}.rare{color:#55dfff}.epic{color:#c19aff}.legendary{color:#ffd166}.mythic{color:#ff65ed;text-shadow:0 0 10px #ff3be8}
+
+.chest-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.chest-card{padding:12px 8px;border:1px solid #ffffff22;border-radius:16px;background:linear-gradient(145deg,#ffffff12,#ffffff05);text-align:center}
+.chest-icon{font-size:35px;filter:drop-shadow(0 0 12px #9b70ff);margin:4px}
+.mythic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.mythic-card{padding:8px 3px;border:1px solid #ff65ed44;border-radius:12px;background:#ff65ed0b;font-size:10px;overflow:hidden}
+.mythic-card .dot{width:30px;height:30px}
+.mythic-card button{font-size:9px;padding:7px 2px;margin-top:5px}
+.chest-history{text-align:left;background:#ffffff08;border-radius:12px;padding:9px;margin:6px 0;font-size:11px}
 .musicbox{background:#ffffff0b;border:1px solid #ffffff16;border-radius:15px;padding:12px;margin:9px 0;text-align:left}.musicline{display:flex;align-items:center;justify-content:space-between;gap:8px}.musicline button{width:auto;min-width:105px;margin:0;padding:9px;font-size:10px}.musicbox input{width:100%;accent-color:var(--pink);margin-top:8px}
 @media(max-height:740px){.panel{padding:15px 13px}.hero{padding:11px;margin:8px 0}.hero-orb{width:58px;height:58px}.brand{font-size:36px}.stat{padding:7px 4px}.stat b{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
@@ -174,7 +183,7 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 <p>Esquive. Survis. Deviens une légende.</p>
 <div class="hero"><div class="hero-orb" id="homeOrb"></div><div class="pill" id="homeIdentity">NOUVEAU JOUEUR</div><div class="small" style="margin-top:7px">NIVEAU <b id="homeLevel">1</b> · <span id="homeXPText">0 / 100 XP</span></div><div class="levelbar"><span id="homeXP" style="width:0%"></span></div><div class="small" id="homeSeasonInfo">SAISON · PALIER 1</div></div>
 <div class="currencyline"><div class="currency coin">🪙 <span id="coinsHome">0</span></div><div class="currency gem">💎 <span id="gemsHome">0</span></div></div>
-<div class="stats"><div class="stat">RECORD<b id="bestHome">0</b></div><div class="stat">PARTIES<b id="homeGames">0</b></div><div class="stat">SKINS<b id="skinCount">2/100</b></div></div>
+<div class="stats"><div class="stat">RECORD<b id="bestHome">0</b></div><div class="stat">PARTIES<b id="homeGames">0</b></div><div class="stat">SKINS<b id="skinCount">2/200</b></div></div>
 <button id="play">🚀 JOUER MAINTENANT</button>
 <div class="menu-grid"><button class="secondary" id="profileOpen">👤 PROFIL</button><button class="cyanbtn" id="friendsOpen">👥 AMIS</button><button class="secondary" id="shopOpen">🛍️ BOUTIQUE</button><button class="goldbtn" id="storeOpen">💎 NEON STORE</button><button class="secondary" id="missionOpen">🎯 MISSIONS</button><button class="secondary" id="dailyOpen">🎁 CADEAU</button><button class="secondary" id="rankOpen">🏆 CLASSEMENT</button><button class="cyanbtn" id="duelHistoryOpen">⚔️ HISTORIQUE 1v1</button><button class="goldbtn" id="duelRanksOpen">🌍 RANG 1v1</button><button class="secondary" id="achievementsOpen">🏅 SUCCÈS</button><button class="secondary" id="seasonOpen">🌠 SAISON</button></div>
 <div class="glowline"></div><div class="musicbox"><div class="musicline"><b>🎵 Musique arcade</b><button class="secondary" id="musicToggle">MUSIQUE : ON</button></div><label class="small" for="volume">Volume</label><input id="volume" type="range" min="0" max="100" value="35"></div>
@@ -194,7 +203,7 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 </div></div>
 <div class="overlay hidden" id="difficulty"><div class="panel"><h1>⚡ CHOISIS TON MODE</h1><p>Plus le défi est élevé, plus les récompenses augmentent.</p><div id="difficultyList"></div><button class="secondary" id="difficultyBack">RETOUR</button></div></div>
 <div class="overlay hidden" id="pause"><div class="panel"><h1>⏸️ PAUSE</h1><p>Reprends quand tu es prêt.</p><div class="stats"><div class="stat">SCORE<b id="pauseScore">0</b></div><div class="stat">PIÈCES<b id="pauseCoins">0</b></div></div><div id="pauseSyncStatus" class="hidden">Pause synchronisée.</div><button id="resume">▶️ REPRENDRE</button><button class="secondary" id="pauseSound">🔊 Effets sonores : ON</button><button class="secondary" id="pauseMusic">🎵 Musique : ON</button><button class="secondary" id="quitGame">🏠 QUITTER</button></div></div>
-<div class="overlay hidden" id="shop"><div class="panel"><h1>🛍️ NEON MARKET</h1><p>Débloque ton style. Les objets s'achètent avec les récompenses du jeu.</p><div class="currencyline"><div class="currency coin">🪙 <span id="shopCoins">0</span></div><div class="currency gem">💎 <span id="shopGems">0</span></div></div><h2>Collection de noyaux</h2><div class="small">Commun · Rare · Épique · Légendaire</div><div class="shopgrid" id="skins"></div><div class="glowline"></div><button class="goldbtn" id="shopToStore">💎 OUVRIR LE NEON STORE</button><h2>Effets spéciaux</h2><div id="specialShop"></div><button class="secondary" id="shopClose">RETOUR</button></div></div>
+<div class="overlay hidden" id="shop"><div class="panel"><h1>🛍️ NEON MARKET</h1><p>Débloque ton style. Les objets s'achètent avec les récompenses du jeu.</p><div class="currencyline"><div class="currency coin">🪙 <span id="shopCoins">0</span></div><div class="currency gem">💎 <span id="shopGems">0</span></div></div><h2>Collection de noyaux</h2><div class="small">Commun · Rare · Épique · Légendaire</div><div class="shopgrid" id="skins"></div><div class="glowline"></div><button class="goldbtn" id="openChestVault">🎁 COFFRES & 100 SKINS MYTHIQUES</button><div class="glowline"></div><button class="goldbtn" id="shopToStore">💎 OUVRIR LE NEON STORE</button><h2>Effets spéciaux</h2><div id="specialShop"></div><button class="secondary" id="shopClose">RETOUR</button></div></div>
 <div class="overlay hidden" id="missions"><div class="panel"><div class="tag">✦ OBJECTIFS NEON ✦</div><h1>🎯 MISSIONS & QUÊTES</h1><p>Trois missions renouvelées chaque jour et cinq défis hebdomadaires. Les récompenses de mission donnent aussi de l’XP de saison.</p><h2>☀️ Missions quotidiennes</h2><div id="missionList"></div><div class="glowline"></div><h2>🌙 Défis hebdomadaires</h2><div id="weeklyQuest"></div><button class="secondary" id="missionClose">RETOUR</button></div></div>
 <div class="overlay hidden" id="daily"><div class="panel"><h1>🎁 CADEAU QUOTIDIEN</h1><p>Une récompense t'attend chaque jour.</p><div class="stats"><div class="stat">PROCHAINE RÉCOMPENSE<b id="dailyReward">🪙 5</b></div><div class="stat">SÉRIE<b id="streak">0 jour</b></div></div><div class="small">CALENDRIER DES 7 JOURS</div><div class="row" id="dailyCalendar"></div><div class="small" id="dailyStreakTip">Connecte-toi chaque jour pour faire grandir ta série.</div><button id="claimDaily">RÉCUPÉRER MON CADEAU</button><button class="secondary" id="dailyClose">RETOUR</button></div></div>
 <div class="overlay hidden" id="ranking"><div class="panel"><h1>🏆 CLASSEMENT MONDIAL</h1><p id="rankingSubtitle">Les meilleurs joueurs.</p><div class="row" id="rankModes"><button data-rank="facile">FACILE</button><button data-rank="normal">NORMAL</button><button data-rank="difficile">DIFFICILE</button><button data-rank="impossible">IMPOSSIBLE</button></div><div id="podium"></div><div id="rankList"></div><button class="secondary" id="rankClose">RETOUR</button></div></div>
@@ -269,7 +278,7 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
   <div class="ultimate-stat">NIVEAU JOUEUR<strong id="uLevel">1</strong></div>
   <div class="ultimate-stat">PARTIES<strong id="uGames">0</strong></div>
   <div class="ultimate-stat">RECORD<strong id="uBest">0</strong></div>
-  <div class="ultimate-stat">COLLECTION<strong id="uCollection">2 / 100</strong></div>
+  <div class="ultimate-stat">COLLECTION<strong id="uCollection">2 / 200</strong></div>
  </div>
  <div class="ultimate-card"><b>⚡ Ta progression</b><div class="ultimate-progress"><span id="uProgress" style="width:0%"></span></div><div class="ultimate-muted" id="uProgressText">Continue à jouer pour progresser.</div></div>
  <div class="ultimate-nav">
@@ -308,7 +317,7 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 <div class="overlay hidden" id="ultimateCollection"><div class="panel">
  <div class="tag">✦ ARCHIVES NEON ✦</div><h1>🎨 COLLECTION</h1>
  <p>Retrouve tes noyaux, tes objets spéciaux et les badges gagnés.</p>
- <div class="stats"><div class="stat">SKINS POSSÉDÉS<b id="uSkinCount">0</b></div><div class="stat">SKINS TOTAL<b>100</b></div><div class="stat">BADGES<b id="uBadgeCount">0</b></div></div>
+ <div class="stats"><div class="stat">SKINS POSSÉDÉS<b id="uSkinCount">0</b></div><div class="stat">SKINS TOTAL<b>200</b></div><div class="stat">BADGES<b id="uBadgeCount">0</b></div></div>
  <div class="ultimate-progress"><span id="uCollectionBar" style="width:0%"></span></div>
  <div id="uCollectionList"></div>
  <button class="secondary" id="uCollectionBack">RETOUR</button>
@@ -360,6 +369,21 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
  </div>
 </div>
 
+
+<div class="overlay hidden" id="chestVault"><div class="panel">
+ <div class="tag">✦ NEON VAULT · COLLECTION EXCLUSIVE ✦</div>
+ <h1>🎁 COFFRES MYTHIQUES</h1>
+ <p>Gagne des coffres en jouant et débloque 100 nouveaux skins de rareté mythique. Aucun achat réel, aucune clé payante.</p>
+ <div class="currencyline"><div class="currency coin">🪙 <span id="vaultCoins">0</span></div><div class="currency gem">💎 <span id="vaultGems">0</span></div></div>
+ <div class="stats"><div class="stat">SKINS MYTHIQUES<b id="vaultOwned">0 / 100</b></div><div class="stat">COFFRES OUVERTS<b id="vaultOpened">0</b></div><div class="stat">PROTECTION<b id="vaultPity">0 / 20</b></div></div>
+ <div class="small">Les probabilités sont affichées avant chaque ouverture. Les pièces sont le gain le plus fréquent. Après 20 coffres classiques sans skin, le 21e garantit un skin mythique.</div>
+ <button class="cyanbtn" id="claimDailyChest">🎁 RÉCUPÉRER LE COFFRE QUOTIDIEN</button><div class="chest-grid" id="chestCards"></div>
+ <div class="pill" id="chestResult">Prêt à ouvrir ton premier coffre.</div><div class="glowline"></div><h2>🌌 CODEX MYTHIQUE · 100 SKINS</h2>
+ <div class="small">Les skins verrouillés restent visibles. Les skins obtenus peuvent être équipés ici.</div>
+ <div class="mythic-grid" id="mythicGallery"></div>
+ <div class="glowline"></div><h2>📜 Dernières ouvertures</h2><div id="chestHistory"></div>
+ <button class="secondary" id="chestVaultClose">RETOUR À LA BOUTIQUE</button>
+</div></div>
 <div id="toast"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -370,12 +394,13 @@ const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('
 function read(k,d){try{let v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 const palette=['#ff6ba8','#49d9e8','#ffd166','#9b8cff','#7cf29a','#ff875e','#f4f4f4','#ff4f4f','#52a7ff','#d58cff','#f7a8c8','#a7e36d','#ffbf69','#62e0c1','#c4a1ff','#f06dff','#b6d7ff','#ffdf5d','#ff9e9e','#8be9fd'];
-const colors=Array.from({length:100},(_,i)=>i<20?palette[i]:`hsl(${(i*47)%360},85%,${48+(i%4)*9}%)`);
+const colors=Array.from({length:200},(_,i)=>i<20?palette[i]:`hsl(${(i*47)%360},85%,${48+(i%4)*9}%)`);
 const labels=['Rose','Cyan','Soleil','Violet','Menthe','Corail','Neige','Rouge','Bleu','Lilas','Bonbon','Citron','Pêche','Lagune','Lavande','Néon','Glace','Or','Pastel','Azur'];
-const names=Array.from({length:100},(_,i)=>i<20?labels[i]:'Couleur '+(i+1));
-const rarity=i=>i<20?'COMMUN':i<50?'RARE':i<80?'ÉPIQUE':'LÉGENDAIRE';
-const rarityClass=i=>i<20?'common':i<50?'rare':i<80?'epic':'legendary';
-const prices=Array.from({length:100},(_,i)=>i<2?0:i<20?Math.floor(250+i*45):i<50?Math.floor(650+i*55):i<80?Math.floor(1300+i*85):Math.floor(2500+i*120));
+const mythicNames=["Trou Noir", "Glitch 404", "Prisme Vivant", "Cœur Solaire", "Fantôme Neon", "Dragon Cyber", "Méduse Cosmique", "Mini Saturne", "Matière Noire", "Ange Déchu", "Œil Interdit", "Nébuleuse", "Nova Rouge", "Éclipse", "Aurore Boréale", "Cristal Quantique", "Phénix Plasma", "Spectre Digital", "Comète Royale", "Orbite Sacrée", "Tempête Violette", "Pixel Fantôme", "Étoile Filante", "Supernova", "Noyau Stellaire", "Lune Holographique", "Foudre Absolue", "Dragon Galactique", "Roi des Ombres", "Reine des Glaces", "Flamme Éternelle", "Glacier Infini", "Vortex", "Dimension X", "Paradoxe", "Code Source", "Cyber Samurai", "Gardien du Temps", "Énergie Pure", "Cosmos Perdu", "Arc-en-ciel Prisme", "Lueur Abyssale", "Étoile Noire", "Soleil Noir", "Cristal Lunaire", "Rêve Électrique", "Onde Fantôme", "Cœur de Glace", "Cœur de Feu", "Néon Absolu", "Rift Dimensionnel", "Poussière d'Étoiles", "Orage Cosmique", "Pluie de Pixels", "Éther", "Monarque Neon", "Titan Plasma", "Lame Spectrale", "Papillon Quantique", "Serpent Céleste", "Œuf de Dragon", "Gardien Stellaire", "Étoile Polaire", "Mirage", "Reflet Infini", "Chronos", "Astre Ancien", "Lumière Interdite", "Chaos Prismatique", "Abysses", "Nova Bleue", "Nova Dorée", "Nova Émeraude", "Nova Améthyste", "Comète Fantôme", "Comète de Glace", "Comète de Feu", "Superposition", "Singularité", "Dimension Miroir", "Royaume Neon", "Couronne Astrale", "Cygne Cosmique", "Loup Quantique", "Renard Spectral", "Mécha Céleste", "Robot Ancien", "Oracle Digital", "Écho Stellaire", "Pulsar", "Quasar", "Galaxie Vivante", "Nébuleuse Royale", "Éclipse Totale", "Aube Éternelle", "Crépuscule", "Dernier Photon", "Origine", "Infini", "Ultime Rush"];
+const names=Array.from({length:200},(_,i)=>i<20?labels[i]:i<100?'Couleur '+(i+1):mythicNames[i-100]);
+const rarity=i=>i>=100?'MYTHIQUE':i<20?'COMMUN':i<50?'RARE':i<80?'ÉPIQUE':'LÉGENDAIRE';
+const rarityClass=i=>i>=100?'mythic':i<20?'common':i<50?'rare':i<80?'epic':'legendary';
+const prices=Array.from({length:200},(_,i)=>i>=100?999999:i<2?0:i<20?Math.floor(250+i*45):i<50?Math.floor(650+i*55):i<80?Math.floor(1300+i*85):Math.floor(2500+i*120));
 let owned=read('cr3_owned',[0,1]),selected=read('cr3_skin',0),bank=read('cr3_coins',0),gems=read('cr45_gems',0),best=read('cr3_best',0);
 let bestByDifficulty=read('cr44_best_by_difficulty',{facile:0,normal:0,difficile:0,impossible:0});
 let sound=read('cr3_sound',true),daily=read('cr3_daily',{date:'',streak:0}),missionData=read('cr3_missions',{date:'',claimed:[],progress:[0,0,0]});
@@ -396,7 +421,7 @@ function toast(s){let t=$('toast');t.textContent=s;t.classList.add('show');setTi
 function save(){store('cr3_owned',owned);store('cr3_skin',selected);store('cr3_coins',bank);store('cr45_gems',gems);store('cr3_best',best);store('cr3_sound',sound);store('cr3_daily',daily);store('cr3_missions',missionData);store('cr4_stats',stats);store('cr4_achievements',achievements);store('cr43_levels',levelData);store('cr43_musicOn',musicOn);store('cr43_musicVolume',musicVolume*100);store('cr44_best_by_difficulty',bestByDifficulty);store('cr44_difficulty',selectedDifficulty);store('cr45_weekly',weekly);store('cr65_campaign_data',campaignData);store('cr45_special_owned',specialOwned);store('cr5_avatar',avatar);store('cr7_season',seasonData)}
 function refresh(){
 $('bestHome').textContent=best;$('coinsHome').textContent=bank;$('gemsHome').textContent=gems;$('coinsHud').textContent=bank;$('gemsHud').textContent=gems;$('shopCoins').textContent=bank;$('shopGems').textContent=gems;if($('storeCoins')){$('storeCoins').textContent=bank;$('storeGems').textContent=gems;}
-$('homeLevel').textContent=levelData.level;$('homeXP').style.width=levelData.xp+'%';$('homeXPText').textContent=levelData.xp+' / 100 XP';$('homeGames').textContent=stats.games;$('skinCount').textContent=owned.length+'/100';$('homeIdentity').textContent=(username||'NOUVEAU JOUEUR').toUpperCase();$('homeOrb').style.background=`radial-gradient(circle at 35% 30%,white,${colors[selected]} 30%,#5632a8 75%)`;
+$('homeLevel').textContent=levelData.level;$('homeXP').style.width=levelData.xp+'%';$('homeXPText').textContent=levelData.xp+' / 100 XP';$('homeGames').textContent=stats.games;$('skinCount').textContent=owned.length+'/200';$('homeIdentity').textContent=(username||'NOUVEAU JOUEUR').toUpperCase();$('homeOrb').style.background=`radial-gradient(circle at 35% 30%,white,${colors[selected]} 30%,#5632a8 75%)`;
 checkSeason();$('homeSeasonInfo').textContent='🌠 SAISON · PALIER '+seasonData.level+'/30';$('profileAvatar').textContent=avatar;$('profileTitle').textContent=levelData.level>=50?'LÉGENDE NEON':levelData.level>=30?'MAÎTRE NEON':levelData.level>=15?'EXPERT NEON':levelData.level>=5?'VÉTÉRAN NEON':'RECRUE NEON';$('profileLevel').textContent=levelData.level;$('profileGames').textContent=stats.games;$('profileBest').textContent=best;if($('profileCoins'))$('profileCoins').textContent=stats.totalCoins;if($('profileSkins'))$('profileSkins').textContent=owned.length;if($('profileCampaign'))$('profileCampaign').textContent=Math.max(0,campaignLevel-1)+' / 500';if($('profileBadge'))$('profileBadge').textContent='🏅 '+(achievements.length>=10?'BADGE : MYTHIQUE':achievements.length>=7?'BADGE : ÉLITE':achievements.length>=4?'BADGE : EXPERT':achievements.length>=1?'BADGE : EXPLORATEUR':'BADGE : RECRUE');if($('profilePlayTime')){let t=Math.floor(stats.playMs/60000);$('profilePlayTime').textContent='Temps de jeu cumulé : '+t+' min';}
 $('soundToggle').textContent=sound?'🔊 Effets sonores : ON':'🔇 Effets sonores : OFF';$('pauseSound').textContent=sound?'🔊 Effets sonores : ON':'🔇 Effets sonores : OFF';$('musicToggle').textContent=musicOn?'MUSIQUE : ON':'MUSIQUE : OFF';$('pauseMusic').textContent=musicOn?'🎵 Musique : ON':'🔇 Musique : OFF';$('volume').value=Math.round(musicVolume*100);
 }
@@ -525,7 +550,7 @@ function renderDaily(){let ok=daily.date!==today(),r=nextDailyReward();$('streak
 $('claimDaily').onclick=()=>{if(daily.date===today())return;let y=new Date();y.setDate(y.getDate()-1);daily.streak=daily.date===y.toLocaleDateString('en-CA')?(daily.streak||0)+1:1;daily.date=today();let r=dailyRewards[(daily.streak-1)%7];bank+=r.coins;gems+=r.gems;addMissionProgress('login',1);addSeasonXP(15);checkAchievements(0);save();refresh();renderDaily();beep(850);toast(r.coins?'Cadeau récupéré : +'+r.coins+' pièces !':'Cadeau récupéré : +'+r.gems+' diamant(s) !')};
 const specialItems=[{id:'trail',name:'Traînée laser cyan',price:2500,currency:'coin',desc:'Laisse une traînée lumineuse derrière ton noyau.'},{id:'aura',name:'Aura violette',price:12,currency:'gem',desc:'Un halo violet autour du joueur.'},{id:'legendship',name:'Noyau légendaire',price:45,currency:'gem',desc:'Un halo arc-en-ciel exclusif autour du noyau.'}];
 function buySpecial(id){let it=specialItems.find(x=>x.id===id);if(!it||specialOwned.includes(id))return;if(it.currency==='coin'&&bank>=it.price)bank-=it.price;else if(it.currency==='gem'&&gems>=it.price)gems-=it.price;else{toast('Pas assez de monnaie !');return}specialOwned.push(id);save();renderShop();beep(700);toast('Objet débloqué !')}
-function renderShop(){refresh();$('skins').innerHTML='';colors.forEach((c,i)=>{let item=document.createElement('div');item.className='skin';let dot=document.createElement('div');dot.className='dot';dot.style.background=c;let label=document.createElement('div');label.textContent=names[i];let rar=document.createElement('div');rar.className='rarity '+rarityClass(i);rar.textContent=rarity(i);let btn=document.createElement('button'),has=owned.includes(i);btn.textContent=selected===i?'ÉQUIPÉ':has?'ÉQUIPER':prices[i]+' 🪙';btn.disabled=selected===i||(!has&&bank<prices[i]);btn.onclick=()=>{if(!owned.includes(i)){bank-=prices[i];owned.push(i)}selected=i;save();renderShop();beep(600)};item.append(dot,label,rar,btn);$('skins').append(item)});
+function renderShop(){refresh();$('skins').innerHTML='';colors.slice(0,100).forEach((c,i)=>{let item=document.createElement('div');item.className='skin';let dot=document.createElement('div');dot.className='dot';dot.style.background=c;let label=document.createElement('div');label.textContent=names[i];let rar=document.createElement('div');rar.className='rarity '+rarityClass(i);rar.textContent=rarity(i);let btn=document.createElement('button'),has=owned.includes(i);btn.textContent=selected===i?'ÉQUIPÉ':has?'ÉQUIPER':prices[i]+' 🪙';btn.disabled=selected===i||(!has&&bank<prices[i]);btn.onclick=()=>{if(!owned.includes(i)){bank-=prices[i];owned.push(i)}selected=i;save();renderShop();beep(600)};item.append(dot,label,rar,btn);$('skins').append(item)});
 $('specialShop').innerHTML='';specialItems.forEach(it=>{let row=document.createElement('div');row.className='shopitem';let info=document.createElement('div'),t=document.createElement('b'),d=document.createElement('div');t.textContent=it.name;d.className='small';d.textContent=it.desc;info.append(t,d);let btn=document.createElement('button'),has=specialOwned.includes(it.id);btn.textContent=has?'DÉBLOQUÉ':it.price+(it.currency==='gem'?' 💎':' 🪙');btn.disabled=has||(it.currency==='gem'?gems<it.price:bank<it.price);btn.onclick=()=>buySpecial(it.id);row.append(info,btn);$('specialShop').append(row)});if($('shopToStore'))$('shopToStore').onclick=()=>{refresh();show('store')}}
 function renderAchievements(){$('totalGames').textContent=stats.games;$('totalCollected').textContent=stats.totalCoins;$('achievementBest').textContent=best;$('achievementCount').textContent=achievements.length+'/'+achievementDefs.length;let s=Math.floor(stats.playMs/1000),hh=Math.floor(s/3600),mm=Math.floor(s%3600/60);$('totalPlayTime').textContent=hh?hh+' h '+mm+' min':mm+' min';$('achievementList').innerHTML='';achievementDefs.forEach(a=>{let ok=achievements.includes(a.id),b=document.createElement('div');b.className='mission';b.innerHTML='<b>'+(ok?'🏆 ':'🔒 ')+a.name+'</b><div class="small">'+a.desc+' · '+a.reward+' pièces'+(a.gems?' + '+a.gems+' 💎':'')+'</div>'; $('achievementList').append(b)})}
 function renderProfile(){ $('profileName').value=username;$('avatarChoices').innerHTML='';avatars.forEach(a=>{let b=document.createElement('button');b.className='secondary';b.style.fontSize='20px';b.textContent=a;b.style.opacity=a===avatar?'1':'.45';b.onclick=()=>{avatar=a;refresh();renderProfile()};$('avatarChoices').append(b)});refresh()}
@@ -597,6 +622,13 @@ setTimeout(()=>{if(startup)startup.classList.add('hidden')},1750);
 window.$ = $;
 window.show = show;
 window.refresh = refresh;
+window.CRMythicNames = mythicNames;
+window.CRColors = colors;
+window.addEventListener('crV10WalletUpdated',()=>{
+ bank=read('cr3_coins',0);gems=read('cr45_gems',0);
+ owned=read('cr3_owned',[0,1]);selected=read('cr3_skin',0);
+ refresh();renderShop();
+});
 })();
 </script>
 <script>
@@ -803,7 +835,7 @@ function showPanel(id){document.querySelectorAll('.overlay').forEach(el=>el.clas
 function backHome(){showPanel('home');if(window.refresh)window.refresh()}
 function refreshHub(){
  const p=progressData(),xp=Number(p.l.xp||0),lvl=Number(p.l.level||1),pct=Math.max(0,Math.min(100,xp/100*100));
- $('uLevel').textContent=lvl;$('uGames').textContent=p.s.games||0;$('uBest').textContent=p.best;$('uCollection').textContent=p.skins+' / 100';
+ $('uLevel').textContent=lvl;$('uGames').textContent=p.s.games||0;$('uBest').textContent=p.best;$('uCollection').textContent=p.skins+' / 200';
  $('uProgress').style.width=pct+'%';$('uProgressText').textContent=xp+' / 100 XP · '+Math.max(0,100-xp)+' XP avant le prochain niveau';
 }
 function eventObjectives(){
@@ -852,7 +884,7 @@ function renderLeague(){
 function renderCollection(){
  const p=progressData(),badges=unlockedBadges();$('uSkinCount').textContent=p.skins;$('uBadgeCount').textContent=badges.length;$('uCollectionBar').style.width=Math.min(100,p.skins)+'%';
  const items=[
-  ['Noyaux classiques','Les 100 couleurs à débloquer dans la boutique. '+p.skins+'/100 possédés.'],
+  ['Noyaux classiques','100 couleurs classiques + 100 skins mythiques exclusifs. '+p.skins+'/100 possédés.'],
   ['Effets spéciaux',String((read('cr45_special_owned',[])||[]).length)+' effet(s) débloqué(s).'],
   ['Badges','Succès existants : '+badges.length+'.'],
   ['Avatar',String(read('cr5_avatar','⚡'))+' · Modifiable depuis ton profil.'],
@@ -923,6 +955,123 @@ if(home){
 const friendButton=$('friendsOpen');if(friendButton)friendButton.addEventListener('click',()=>write('cr97_social_seen',true));
 if($('play'))$('play').addEventListener('dblclick',openHub);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('ultimateEvents')&&!$('ultimateEvents').classList.contains('hidden'))renderEvent()});
+
+// V10.1 — coffres gagnés en jeu et 100 skins mythiques cosmétiques.
+const MYTHIC_START=100, MYTHIC_END=199;
+const chestKey='crV10_chests';
+let chestData=readChestData();
+function readChestData(){
+ try{
+  const v=JSON.parse(localStorage.getItem(chestKey)||'null');
+  if(v&&v.tokens&&Array.isArray(v.history))return v;
+ }catch(e){}
+ return {tokens:{classic:1,epic:0,legendary:0,secret:0},opened:0,failedClassic:0,lastDaily:'',gameMilestones:0,owned:[] ,history:[]};
+}
+function saveChestData(){localStorage.setItem(chestKey,JSON.stringify(chestData))}
+function safeChestText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function syncChestEarnings(){
+ const s=read('cr4_stats',{games:0}),games=Math.max(0,Number(s.games)||0);
+ const milestone=Math.floor(games/5);
+ if(milestone>chestData.gameMilestones){
+  chestData.tokens.epic+=milestone-chestData.gameMilestones;
+  chestData.gameMilestones=milestone;
+ }
+ const legend=Math.floor(games/25),secret=Math.floor(games/100);
+ chestData._legendMilestone=Number(chestData._legendMilestone)||0;
+ chestData._secretMilestone=Number(chestData._secretMilestone)||0;
+ if(legend>chestData._legendMilestone){chestData.tokens.legendary+=legend-chestData._legendMilestone;chestData._legendMilestone=legend}
+ if(secret>chestData._secretMilestone){chestData.tokens.secret+=secret-chestData._secretMilestone;chestData._secretMilestone=secret}
+ saveChestData();
+}
+const chestTypes={
+ classic:{name:'Coffre classique',icon:'📦',odds:{coins:80,gems:15,skin:5},coins:[50,150],gems:[2,4]},
+ epic:{name:'Coffre épique',icon:'💜',odds:{coins:70,gems:20,skin:10},coins:[100,250],gems:[3,6]},
+ legendary:{name:'Coffre légendaire',icon:'👑',odds:{coins:60,gems:25,skin:15},coins:[180,350],gems:[5,9]},
+ secret:{name:'Coffre secret',icon:'🌌',odds:{coins:50,gems:30,skin:20},coins:[300,500],gems:[8,15]}
+};
+function randInt(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+function ownedMythics(){return [...new Set([...(chestData.owned||[]),...read('cr3_owned',[]).filter(x=>x>=MYTHIC_START&&x<=MYTHIC_END)])]}
+function chooseMythic(){
+ const got=ownedMythics(),available=Array.from({length:100},(_,i)=>i+MYTHIC_START).filter(id=>!got.includes(id));
+ if(!available.length)return null;
+ return available[randInt(0,available.length-1)];
+}
+function drawChest(type){
+ const def=chestTypes[type];if(!def||chestData.tokens[type]<=0)return;
+ chestData.tokens[type]--;
+ const pity=type==='classic'&&chestData.failedClassic>=20;
+ const roll=Math.random()*100,odds=def.odds;
+ let reward;
+ if(pity||roll<odds.skin){
+  const id=chooseMythic();
+  if(id===null){const amount=randInt(...def.coins);bankVault(amount);reward='🪙 '+amount+' pièces (collection complète)';}
+  else{
+   chestData.owned.push(id);
+   const base=read('cr3_owned',[0,1]);if(!base.includes(id)){base.push(id);localStorage.setItem('cr3_owned',JSON.stringify(base))}
+   chestData.failedClassic=0;
+   reward='✨ Skin mythique : '+window.CRMythicNames[id-MYTHIC_START];
+  }
+ }else if(roll<odds.skin+odds.gems){
+  const amount=randInt(...def.gems);gemVault(amount);reward='💎 '+amount+' diamants';
+  if(type==='classic')chestData.failedClassic++;
+ }else{
+  const amount=randInt(...def.coins);bankVault(amount);reward='🪙 '+amount+' pièces';
+  if(type==='classic')chestData.failedClassic++;
+ }
+ chestData.opened++;
+ if(type==='classic'&&!pity&&chestData.failedClassic>=20)toastVault('🛡️ Protection activée : prochain coffre classique = skin garanti !');
+ chestData.history.unshift({type,reward,at:new Date().toLocaleDateString('fr-FR')});
+ chestData.history=chestData.history.slice(0,8);
+ saveChestData();window.dispatchEvent(new Event('crV10WalletUpdated'));renderChestVault();
+ const result=$('chestResult');
+ if(result)result.textContent=reward;
+ toastVault(reward);
+}
+function bankVault(amount){const n=Math.max(0,Number(read('cr3_coins',0))||0)+amount;localStorage.setItem('cr3_coins',JSON.stringify(n))}
+function gemVault(amount){const n=Math.max(0,Number(read('cr45_gems',0))||0)+amount;localStorage.setItem('cr45_gems',JSON.stringify(n))}
+function toastVault(msg){if(typeof window.toast==='function')window.toast(msg);else{const t=$('toast');if(t){t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}}}
+function renderChestVault(){
+ syncChestEarnings();
+ const c=read('cr3_coins',0),g=read('cr45_gems',0);
+ $('vaultCoins').textContent=c;$('vaultGems').textContent=g;
+ const owned=ownedMythics();$('vaultOwned').textContent=owned.length+' / 100';
+ $('vaultOpened').textContent=chestData.opened;$('vaultPity').textContent=Math.min(20,chestData.failedClassic)+' / 20';
+ const dailyBtn=$('claimDailyChest'),todayKey=new Date().toLocaleDateString('en-CA');
+ dailyBtn.disabled=chestData.lastDaily===todayKey;
+ dailyBtn.textContent=dailyBtn.disabled?'COFFRE DU JOUR DÉJÀ RÉCUPÉRÉ':'🎁 RÉCUPÉRER LE COFFRE QUOTIDIEN';
+ dailyBtn.onclick=()=>{if(chestData.lastDaily===todayKey)return;chestData.lastDaily=todayKey;chestData.tokens.classic++;saveChestData();renderChestVault();toastVault('Un coffre classique a été ajouté !')};
+ $('chestCards').innerHTML='';
+ Object.entries(chestTypes).forEach(([key,d])=>{
+  const token=chestData.tokens[key]||0,card=document.createElement('div');card.className='chest-card';
+  card.innerHTML='<div class="chest-icon">'+d.icon+'</div><b>'+d.name+'</b><div class="small">Disponibles : '+token+'</div><div class="small">Pièces '+d.odds.coins+'% · Diamants '+d.odds.gems+'% · Skin '+d.odds.skin+'%</div>';
+  const btn=document.createElement('button');btn.textContent=token?'OUVRIR · '+token:'À GAGNER';btn.disabled=!token;btn.onclick=()=>drawChest(key);card.append(btn);$('chestCards').append(card);
+ });
+ const all=Array.from({length:100},(_,i)=>i+100);
+ $('mythicGallery').innerHTML=all.map(id=>{
+  const got=owned.includes(id),name=window.CRMythicNames[id-100],color=window.CRColors[id];
+  const equipped=Number(read('cr3_skin',0))===id;
+  return '<div class="mythic-card"><div class="dot" style="background:'+color+'"></div><b>'+safeChestText(got?name:'???')+'</b><div class="rarity mythic">'+(got?'MYTHIQUE':'VERROUILLÉ')+'</div>'+(got?'<button data-equip-mythic="'+id+'" '+(equipped?'disabled':'')+'>'+(equipped?'ÉQUIPÉ':'ÉQUIPER')+'</button>':'<button data-unlock-mythic="'+id+'" '+(Number(read('cr45_gems',0))<80?'disabled':'')+'>80 💎 · DÉBLOQUER</button>')+'</div>';
+ }).join('');
+ $('mythicGallery').querySelectorAll('[data-equip-mythic]').forEach(btn=>btn.addEventListener('click',()=>{
+  const id=Number(btn.getAttribute('data-equip-mythic'));if(!ownedMythics().includes(id))return;
+  localStorage.setItem('cr3_skin',JSON.stringify(id));renderChestVault();window.dispatchEvent(new Event('crV10WalletUpdated'));toastVault('Skin équipé : '+window.CRMythicNames[id-100]);
+ }));
+ $('mythicGallery').querySelectorAll('[data-unlock-mythic]').forEach(btn=>btn.addEventListener('click',()=>{
+  const id=Number(btn.getAttribute('data-unlock-mythic'));
+  if(id<MYTHIC_START||id>MYTHIC_END||ownedMythics().includes(id))return;
+  const balance=Math.max(0,Number(read('cr45_gems',0))||0);if(balance<80)return;
+  localStorage.setItem('cr45_gems',JSON.stringify(balance-80));
+  const list=read('cr3_owned',[0,1]);if(!list.includes(id)){list.push(id);localStorage.setItem('cr3_owned',JSON.stringify(list))}
+  chestData.owned=ownedMythics();saveChestData();
+  window.dispatchEvent(new Event('crV10WalletUpdated'));renderChestVault();
+  toastVault('Skin mythique débloqué : '+window.CRMythicNames[id-100]);
+ }));
+ $('chestHistory').innerHTML=chestData.history.length?chestData.history.map(h=>'<div class="chest-history"><b>'+safeChestText(h.reward)+'</b><div class="small">'+safeChestText(chestTypes[h.type]?.name||'Coffre')+' · '+safeChestText(h.at)+'</div></div>').join(''):'<div class="small">Aucune ouverture pour le moment.</div>';
+}
+function openChestVault(){renderChestVault();showPanel('chestVault')}
+wire('openChestVault',openChestVault);
+wire('chestVaultClose',()=>{showPanel('shop');window.dispatchEvent(new Event('crV10WalletUpdated'))});
+
 refreshHub();
 })();
 </script>
