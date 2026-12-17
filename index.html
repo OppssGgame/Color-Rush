@@ -42,6 +42,28 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 .mythic-card button{font-size:9px;padding:7px 2px;margin-top:5px}
 .chest-history{text-align:left;background:#ffffff08;border-radius:12px;padding:9px;margin:6px 0;font-size:11px}
 .musicbox{background:#ffffff0b;border:1px solid #ffffff16;border-radius:15px;padding:12px;margin:9px 0;text-align:left}.musicline{display:flex;align-items:center;justify-content:space-between;gap:8px}.musicline button{width:auto;min-width:105px;margin:0;padding:9px;font-size:10px}.musicbox input{width:100%;accent-color:var(--pink);margin-top:8px}
+
+/* V10.2 — cinématique d'ouverture des coffres */
+#chestOpening{z-index:30;background:radial-gradient(circle at 50% 42%,#352064ee 0,#080b1cf5 58%,#03040d 100%)}
+.chest-opening-panel{width:min(420px,100%);max-height:92dvh;overflow:auto;text-align:center;padding:22px 17px;border:1px solid #b78aff55;border-radius:26px;background:linear-gradient(160deg,#1b2148f5,#090d20f8);box-shadow:0 0 45px #8b48ff44}
+.chest-stage{height:235px;display:grid;place-items:center;position:relative;overflow:hidden;margin:10px 0}
+.chest-aura{position:absolute;width:185px;height:185px;border-radius:50%;background:radial-gradient(circle,#ffcf6a55 0,#b45bff22 48%,transparent 72%);filter:blur(5px);animation:auraPulse 1.4s ease-in-out infinite alternate}
+.chest-emoji{position:relative;font-size:112px;filter:drop-shadow(0 0 18px #ffbf55);transform-origin:50% 75%;z-index:2}
+.chest-opening-panel.opening .chest-emoji{animation:chestRattle .16s linear 7}
+.chest-opening-panel.reveal .chest-emoji{animation:chestPop .65s cubic-bezier(.16,.9,.25,1.3) both;filter:drop-shadow(0 0 26px #ffe28a)}
+.chest-rays{position:absolute;inset:0;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 55%,#ffe68a00 0deg,#ffe68a66 5deg,#ffe68a00 10deg);mask:radial-gradient(circle at 50% 55%,#000 0 8%,transparent 66%)}
+.chest-opening-panel.reveal .chest-rays{animation:raysBurst .9s ease-out both}
+.chest-reward{opacity:0;transform:translateY(16px) scale(.9);padding:13px;border:1px solid #ffd16677;border-radius:17px;background:linear-gradient(120deg,#ffd16618,#b45bff22);margin:8px 0}
+.chest-opening-panel.reveal .chest-reward{animation:rewardRise .55s .35s ease-out forwards}
+.chest-reward-name{font-size:19px;font-weight:1000;color:#ffe28a;text-shadow:0 0 15px #ffb84d}
+.chest-opening-sub{font-size:11px;color:#c6cfea;margin-top:5px}
+@keyframes chestRattle{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-7deg) translateY(-3px)}75%{transform:rotate(7deg) translateY(-3px)}}
+@keyframes chestPop{0%{transform:scale(.75) translateY(20px)}65%{transform:scale(1.18) translateY(-10px)}100%{transform:scale(1) translateY(0)}}
+@keyframes auraPulse{to{transform:scale(1.22);opacity:.65}}
+@keyframes raysBurst{0%{opacity:0;transform:scale(.35) rotate(0)}25%{opacity:1}100%{opacity:.15;transform:scale(1.5) rotate(35deg)}}
+@keyframes rewardRise{to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.chest-opening-panel *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
 @media(max-height:740px){.panel{padding:15px 13px}.hero{padding:11px;margin:8px 0}.hero-orb{width:58px;height:58px}.brand{font-size:36px}.stat{padding:7px 4px}.stat b{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 #rivalView{display:none;position:absolute;z-index:4;top:57px;right:8px;width:142px;padding:6px;border:1px solid #45e7ff77;border-radius:13px;background:#080e25eF;box-shadow:0 0 18px #45e7ff22;pointer-events:none}
@@ -126,15 +148,13 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
 }
 
 
-/* V9.7 : retirer le contour du panneau principal qui traverse visuellement le menu au défilement */
-#home > .panel {
-  border: 0 !important;
-  box-shadow: none !important;
-}
-#home > .panel::before {
+/* V10.2 : supprimer le trait/contour pseudo-élément qui réapparaissait dans tous les menus au défilement */
+.panel::before,
+.overlay > .panel::before {
   display: none !important;
   content: none !important;
 }
+#home > .panel { border: 1px solid #8da7ff22; }
 
 
 /* V9.7 — écrans de chargement */
@@ -369,6 +389,16 @@ input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #ff
  </div>
 </div>
 
+
+
+<div class="overlay hidden" id="chestOpening"><div class="chest-opening-panel" id="chestOpeningPanel">
+ <div class="tag" id="chestOpeningTag">✦ NEON VAULT ✦</div>
+ <h1 id="chestOpeningTitle">TON COFFRE ARRIVE…</h1>
+ <div class="chest-stage"><div class="chest-aura"></div><div class="chest-rays"></div><div class="chest-emoji" id="chestOpeningEmoji">📦</div></div>
+ <div class="small" id="chestOpeningHint">Le coffre tremble…</div>
+ <div class="chest-reward" id="chestOpeningReward"><div class="chest-reward-name" id="chestOpeningRewardName"></div><div class="chest-opening-sub" id="chestOpeningRewardSub"></div></div>
+ <button class="goldbtn" id="chestOpeningContinue" disabled>RÉCUPÉRER</button>
+</div></div>
 
 <div class="overlay hidden" id="chestVault"><div class="panel">
  <div class="tag">✦ NEON VAULT · COLLECTION EXCLUSIVE ✦</div>
@@ -1001,32 +1031,55 @@ function drawChest(type){
  chestData.tokens[type]--;
  const pity=type==='classic'&&chestData.failedClassic>=20;
  const roll=Math.random()*100,odds=def.odds;
- let reward;
+ let reward,rewardSub='Récompense ajoutée à ton compte.',rewardIcon='✨',rewardKind='reward';
  if(pity||roll<odds.skin){
   const id=chooseMythic();
-  if(id===null){const amount=randInt(...def.coins);bankVault(amount);reward='🪙 '+amount+' pièces (collection complète)';}
+  if(id===null){const amount=randInt(...def.coins);bankVault(amount);reward=amount+' pièces';rewardIcon='🪙';rewardKind='coins';rewardSub='La collection mythique est complète : tu reçois des pièces à la place.';}
   else{
    chestData.owned.push(id);
    const base=read('cr3_owned',[0,1]);if(!base.includes(id)){base.push(id);localStorage.setItem('cr3_owned',JSON.stringify(base))}
    chestData.failedClassic=0;
-   reward='✨ Skin mythique : '+window.CRMythicNames[id-MYTHIC_START];
+   reward=window.CRMythicNames[id-MYTHIC_START];rewardIcon='🌌';rewardKind='skin';rewardSub='NOUVEAU SKIN · RARETÉ MYTHIQUE';
   }
  }else if(roll<odds.skin+odds.gems){
-  const amount=randInt(...def.gems);gemVault(amount);reward='💎 '+amount+' diamants';
+  const amount=randInt(...def.gems);gemVault(amount);reward=amount+' diamants';rewardIcon='💎';rewardKind='gems';
   if(type==='classic')chestData.failedClassic++;
  }else{
-  const amount=randInt(...def.coins);bankVault(amount);reward='🪙 '+amount+' pièces';
+  const amount=randInt(...def.coins);bankVault(amount);reward=amount+' pièces';rewardIcon='🪙';rewardKind='coins';
   if(type==='classic')chestData.failedClassic++;
  }
  chestData.opened++;
  if(type==='classic'&&!pity&&chestData.failedClassic>=20)toastVault('🛡️ Protection activée : prochain coffre classique = skin garanti !');
- chestData.history.unshift({type,reward,at:new Date().toLocaleDateString('fr-FR')});
+ chestData.history.unshift({type,reward:rewardIcon+' '+reward,at:new Date().toLocaleDateString('fr-FR')});
  chestData.history=chestData.history.slice(0,8);
  saveChestData();window.dispatchEvent(new Event('crV10WalletUpdated'));renderChestVault();
- const result=$('chestResult');
- if(result)result.textContent=reward;
- toastVault(reward);
+ playChestCinematic(type,def,reward,rewardSub,rewardIcon,rewardKind,pity);
 }
+function playChestCinematic(type,def,reward,rewardSub,rewardIcon,rewardKind,pity){
+ const panel=$('chestOpeningPanel'),emoji=$('chestOpeningEmoji'),btn=$('chestOpeningContinue');
+ $('chestOpeningTag').textContent='✦ '+def.name.toUpperCase()+' ✦';
+ $('chestOpeningTitle').textContent='TON COFFRE S’OUVRE…';
+ $('chestOpeningHint').textContent='Il renferme peut-être une belle surprise…';
+ $('chestOpeningRewardName').textContent='';$('chestOpeningRewardSub').textContent='';
+ $('chestOpeningReward').style.opacity='0';btn.disabled=true;btn.textContent='OUVERTURE…';
+ emoji.textContent=def.icon;panel.classList.remove('opening','reveal');
+ showPanel('chestOpening');
+ void panel.offsetWidth;panel.classList.add('opening');
+ setTimeout(()=>{
+  panel.classList.remove('opening');panel.classList.add('reveal');
+  $('chestOpeningTitle').textContent=rewardKind==='skin'?'✨ SKIN MYTHIQUE !':'🎉 RÉCOMPENSE DÉBLOQUÉE !';
+  $('chestOpeningHint').textContent=pity?'La protection a garanti ce skin !':'Voici ce que tu as obtenu :';
+  emoji.textContent='🎁';
+  $('chestOpeningRewardName').textContent=rewardIcon+' '+reward;
+  $('chestOpeningRewardSub').textContent=rewardSub;
+  btn.disabled=false;btn.textContent='RÉCUPÉRER LA RÉCOMPENSE';
+ },1550);
+}
+function closeChestCinematic(){
+ const panel=$('chestOpeningPanel');panel.classList.remove('opening','reveal');
+ showPanel('chestVault');renderChestVault();window.dispatchEvent(new Event('crV10WalletUpdated'));
+}
+
 function bankVault(amount){const n=Math.max(0,Number(read('cr3_coins',0))||0)+amount;localStorage.setItem('cr3_coins',JSON.stringify(n))}
 function gemVault(amount){const n=Math.max(0,Number(read('cr45_gems',0))||0)+amount;localStorage.setItem('cr45_gems',JSON.stringify(n))}
 function toastVault(msg){if(typeof window.toast==='function')window.toast(msg);else{const t=$('toast');if(t){t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}}}
@@ -1071,6 +1124,7 @@ function renderChestVault(){
 function openChestVault(){renderChestVault();showPanel('chestVault')}
 wire('openChestVault',openChestVault);
 wire('chestVaultClose',()=>{showPanel('shop');window.dispatchEvent(new Event('crV10WalletUpdated'))});
+wire('chestOpeningContinue',closeChestCinematic);
 
 refreshHub();
 })();
